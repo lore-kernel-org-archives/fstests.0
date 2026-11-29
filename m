@@ -1,52 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795799491;
-	b=m2AkydL+nULasr/0Nu+AOwO5+j7rAgm6LBs+y5Nh92br16Ip/f3coE4bQ6YzV6i6G2aZ
-	 wMJeN1F8boEDXlK65Yf5KWe7GVMaA77MVASMVnk8JLFN8qzE837DdHsq3/YSspJGwpaJC
-	 F43HS6ZX7yENgkyEViZDapYTv9jNL1HCm4q0428ubuJ6VeiHpeSxvqJg1V7gK9T13jYp5
-	 HgHGoPNXLEshZ8Z7Lfn3iiNv2E/cpKvgJ64BBZf8OtMfr7Xr8ApnWw7ranIP1KCuhrf0q
-	 n5ij5fRtJzKPJ+1jHq2wzL4F/R0Pz15C8Cf/6/fXZ8mSMV5rPjPzceBp2VypR2K61jw==
+	t=1795959802;
+	b=fKTer3IpnDFo9bsox0hSBpZo7+vwX7IMpfqG1hjy3juyPySlULGoyieeH9yNENePg3zI
+	 Vp1VWr759NiJ/JCA3qs3fBNnX/z/6RuuFmUmzrqdntsagHVSqKDfyEj+J+Zi2JXjzLWUo
+	 jb+qkBZcd06oaXDIjQUrVblaWgr1JCH0MwFYykhNXnSqtKgSHJqeNdLgUdx86dd7citk2
+	 ECmyhk7v6uxs8BYV4wW21jkIAQp2p+pa+9DuJcAlwf8yuPGAf9jJ2NIkw3TfmsSTvdrV3
+	 +oYY/yy4P9V7WpHZLBeZwBdaCVoVhbUL10pxIXeWUDtjCxbZSwkqok/rzXZms0dBepQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795799491;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959802;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fo0H51MpKU562jnEmZz1xGJXHhOI3dVjof+GbffXnys=;
-	b=gdNF8uaeZznqJl1Cpi/vHEgHe3WSviECaZSalp+FrVO8fgosJLNp56s+tjFgL7bznDW3
-	 G20QplYfAR5Qz5UUpw8rDDg8icLa57qcZ4PVL5FzbK2xIWUG6cf0S1J2jn2TVNNYk0p2t
-	 XaTwqmN4RB+D0UmdooGrSMeYquWQYUsY78dUltkI35BJsTb/CxKzCBS3SyIy+LA6woYv4
-	 H06UAWNv7H07Q9V6KnqGXEwEdM/mxhI2wsI0WX7NhXXQaf6l71oFR5ZwNR/5u5djpmOs1
-	 GwQ+L/Ipke5QR49qssXYw5qsJ9TaBhMfv+TKMPRb3sAQmfWBiY7jGJvO4Pvzoptgt1g==
+	bh=M7ggJSm0UbvIIrnQhP2IoeFwwb9ojndaoqaM/Snpc2o=;
+	b=AWjcJ3w+dygE0NTzwsR5DPpXYBLYrmPbkpRq1aqLXTiT6xmLSoPalAUKHhKI3mNFF5gN
+	 SQp8+d8pkIFbvo3rLV1uajBA051y0kphEFktt7lb126CnuMI7wctVwr7/YORIKJzkb0TD
+	 FlWyptXPNk+cVAGHi5DYbeKaX8inw2tXyb6BB/oRf2Bb6yI7PR9++0sIjZHYXVTbjj/7F
+	 vRyxguAIUpv+UYrWwIhwr4b8gcYVfjC3uFP7EO6notfUTA94raqPYQe85lHuloDGTIre0
+	 UXfycHm5A5FRTREp5yE8T9ZOQrfS9puJPtfWE8yugMGYivtoZd3nWXAnrIfPvqFfwZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMUJUSN0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F6A606A31C;
-	Fri, 27 Nov 2026 17:11:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMUJUSN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD3C1F00893;
-	Fri, 27 Nov 2026 17:11:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795799490;
-	bh=fo0H51MpKU562jnEmZz1xGJXHhOI3dVjof+GbffXnys=;
-	h=From:To:Cc:Subject:Date;
-	b=RMUJUSN0YW605IPSIni1v6ZNhwjjeswu7r1Dg+QVZYdQUtb8SUrODeOxpvYhA05y9
-	 bC4XR2A7geVfl10EQXN3xqMvGShrxPqGiV8WST+mIJuWYq+OKMNQZabIPR4MBZFNcE
-	 bLUpNl3kQ0fA8Dc8danQ5QzpxDG8+pb2e+x9+EtepKHrZVNcN6Jq2K88nI8vPV3Smi
-	 aQRLVrxC4D2Ux36ikDkkcOmwhy4tL8RqRCcPH3DL69WpEqAgQOGg3Q181I809IJ4gl
-	 dxuycShMPcVNfyGecXfoSUYmoAfmErP3h2FwPhH0SLe1lgxyphzv78CgFxla7FCT+e
-	 SOj36zGq9gWlA==
-From: fdmanana@kernel.org
+	dmarc=pass header.from=iodev.co.uk;
+	spf=pass smtp.mailfrom=iodev.co.uk;
+	arc=none smtp.remote-ip=46.30.189.100
+Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C174C606A323;
+	Sun, 29 Nov 2026 13:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C174C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
+Received: from localhost (unknown [79.116.217.174])
+	by iodev.co.uk (Postfix) with ESMTPSA id 789155F0BBA;
+	Sun, 29 Nov 2026 14:43:18 +0100 (CET)
+From: Ismael Luceno <ismael@iodev.co.uk>
 To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH] btrfs: test rename exchange with subvolume stubs
-Date: Fri, 27 Nov 2026 17:11:21 +0000
-Message-ID: <35ae48a4921b42b89843f00b24608eba25f4647b.1795799439.git.fdmanana@suse.com>
-X-Mailer: git-send-email 2.53.0
+Cc: Ismael Luceno <ismael@iodev.co.uk>,
+	linux-btrfs@vger.kernel.org,
+	Anand Jain <asj@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Qu Wenruo <wqu@suse.com>
+Subject: [PATCH 0/3] btrfs: test that balance frees dead bytes of data extents
+Date: Sun, 29 Nov 2026 14:43:03 +0100
+Message-ID: <20261129134315.11987-1-ismael@iodev.co.uk>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -58,90 +53,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+These three tests check that a data balance frees the bytes of a data
+extent that no file references. Each test runs on a fresh filesystem and
+passes only if no data remains allocated beyond the file size after the
+balance, and the file content is unchanged.
 
-Test rename exchange using subvolume stubs found in snapshots.
-These operations should fail and the filesystem should continue in RW
-mode (no transaction aborts happened).
+  btrfs/361: one 64 MiB extent with 16 dead 1 MiB holes. The test first
+             checks that at least 15 MiB of the holes are dead space.
+  btrfs/362: a 256 MiB file with 600 random 4 KiB overwrites at fixed
+             offsets.
+  btrfs/363: a chunked 64 MiB file, balanced, then the first 80% rewritten
+             and balanced again. The second balance must free the space the
+             first balance kept.
 
-This exercises a bug in btrfs that is fixed by the patch:
+The tests describe the behaviour of the kernel series "btrfs: trim unused
+space when relocating data extents" (6 patches). Without that series, the
+dead bytes stay allocated and the tests fail. Measured on the pre-series
+kernel (base f2805cb) and the series, in a QEMU/KVM guest with a 20 GiB
+test disk and a 20 GiB scratch disk:
 
-  btrfs: reject rename exchange operations with subvolume stubs
+  btrfs/361: base leaves 16 MiB beyond the file size; series leaves 0.
+  btrfs/362: base leaves 2.33 MiB beyond the file size; series leaves 0.
+  btrfs/363: base leaves 8 MiB after the second balance; series leaves 0.
 
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
----
- tests/btrfs/365     | 49 +++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/365.out |  5 +++++
- 2 files changed, 54 insertions(+)
- create mode 100755 tests/btrfs/365
- create mode 100644 tests/btrfs/365.out
+The check is exact: the balance must leave zero bytes beyond the file size.
 
-diff --git a/tests/btrfs/365 b/tests/btrfs/365
-new file mode 100755
-index 00000000..5d493451
---- /dev/null
-+++ b/tests/btrfs/365
-@@ -0,0 +1,49 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 SUSE S.A.  All Rights Reserved.
-+#
-+# FS QA Test 365
-+#
-+# Test rename exchange using subvolume stubs found in snapshots.
-+# These operations should fail and the filesystem should continue in RW mode (no
-+# transaction aborts happened).
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rename subvol snapshot
-+
-+. ./common/renameat2
-+
-+_require_renameat2 exchange
-+_require_scratch
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: reject rename exchange operations with subvolume stubs"
-+
-+_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
-+_scratch_mount
-+
-+_btrfs subvolume create $SCRATCH_MNT/subvol
-+_btrfs subvolume create $SCRATCH_MNT/subvol/inner_subvol
-+
-+mkdir $SCRATCH_MNT/subvol/dir
-+touch $SCRATCH_MNT/subvol/file
-+
-+_btrfs subvolume snapshot $SCRATCH_MNT/subvol $SCRATCH_MNT/snap
-+
-+# Source is a directory, destination is subvolume stub, should fail with -EPERM.
-+$here/src/renameat2 -x $SCRATCH_MNT/snap/dir $SCRATCH_MNT/snap/inner_subvol
-+
-+# Source is a file, destination is subvolume stub, should fail with -EPERM.
-+$here/src/renameat2 -x $SCRATCH_MNT/snap/file $SCRATCH_MNT/snap/inner_subvol
-+
-+# Source is a subvolume stub, destination is directory, should fail with -EPERM.
-+$here/src/renameat2 -x $SCRATCH_MNT/snap/inner_subvol $SCRATCH_MNT/snap/dir
-+
-+# Source is a subvolume stub, destination is file, should fail with -EPERM.
-+$here/src/renameat2 -x $SCRATCH_MNT/snap/inner_subvol $SCRATCH_MNT/snap/file
-+
-+# Test that the filesystem did not turn into RO mode due to a transaction abort.
-+touch $SCRATCH_MNT/foo
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
-new file mode 100644
-index 00000000..390f4458
---- /dev/null
-+++ b/tests/btrfs/365.out
-@@ -0,0 +1,5 @@
-+QA output created by 365
-+Operation not permitted
-+Operation not permitted
-+Operation not permitted
-+Operation not permitted
+Each test is self-contained.
+
+Full btrfs group (tests/btrfs, 363 tests, QEMU/KVM guest, 4 vCPUs, 20 GiB
+test and scratch disks), pre-series f2805cb against the earlier nine-patch
+series b34fa21:
+
+Ismael Luceno (3):
+  btrfs/361: balance frees dead bytes of a partly overwritten extent
+  btrfs/362: balance frees dead bytes after random overwrites
+  btrfs/363: second balance frees space pinned by a balance
+
+ tests/btrfs/361     | 93 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/361.out | 2 +
+ tests/btrfs/362     | 89 +++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/362.out | 2 +
+ tests/btrfs/363     | 85 +++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/363.out | 2 +
+ 6 files changed, 273 insertions(+)
+ create mode 100755 tests/btrfs/361
+ create mode 100644 tests/btrfs/361.out
+ create mode 100755 tests/btrfs/362
+ create mode 100644 tests/btrfs/362.out
+ create mode 100755 tests/btrfs/363
+ create mode 100644 tests/btrfs/363.out
+
 -- 
-2.53.0
+2.56.0
 
