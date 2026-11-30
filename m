@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796031301;
-	b=ibXifyKUq1cdpSJhfYydtec9zObaVl5i/Wn1FsHTNbjdJNCDqTygA4tbArN4gck3rjs3
-	 byMmNJ+FEPfFh/+chKDXOFATVe4FcMyVOINm/RyFZyKvm8xK003/jckx+AMX2Gziy40lt
-	 shWOMCS2czR05oNsEOGibCst9TcP8HNg1ncraZTDUJ4xhOsur5oYFXkl3XYhuAmvR/hPG
-	 s+2aRgi4yAG+9z6yK4Vgyhx2DjLgFcJHBIeVl/4Iisl/pdyKgixALr1uK2CVQaaovk3LK
-	 3i3nkY/tST0WdFCjitwm29jqQjt31hSymtRP/TEQZ5NWpMy6HxY6onB6YaqfQapZsTA==
+	b=2JdSpRdgBms6MMQBU2X7rCL0R2d+frt2A1uDhK63Zj/z4K5BOF1Vt/n/BxvF3Pv5MjzR
+	 9AXpqDSsdkgJh1O4AG7Jg8tMecxnEfk8Ky2Jy5g6sArx3MfQWcaPF2SUIPSM11Tr2J+jc
+	 oDv5DoL4LtcdlScdDjgrqeUaP87bgOHpn2RaxuEZBeQus1yEeVBkpzxzkPZifcnqog6TQ
+	 dbDzxc6THCQWKthlp33Yobsj6WBmAa1NPFZwe/L2GAXUIkene+cOE8ohAPOpt7eVCeeSn
+	 9Bd3ThaXxxp/6pl28u/gs2hgCd5HfiwwUOHvjsvGZ+SnlfO5KfBJBK8OyR91kvmCXlQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796031301;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U8EXRdeCztvp4JKtb9+GTlSzq0jnE3W9dLwmj/EWal0=;
-	b=XdYsc5g5V+IV3chyX5hPydwyuPvxgPmA5DUsLn26SJ5AeSjRP4IqLPGsC9rnSJgh95cH
-	 VamVEFVM67LhYYhQ5u8Z+lkWIUNmTCF1ZedmS/+w5jzjtrpWIU4kVuuDGzWD5UCFXiFEh
-	 kmHExgkuaQ0+TaRV4jp5psqRELo8Gqc8+0go0ttGQh3AIEcSMR+XduD9UxPIBPNJ3FAVW
-	 lst7BwW0Q56niBsCFP3KxHzOlGA6HHIcRmkVkrMkeGuiX9PiWtz9R81hay6PW2m/NbsYl
-	 NXN3lYFnozCgaQ7cUeGnd/LbGkintW+HWZFLGrYjhOHOk1Ga0n0ff5L2tYwbRn/Aeiw==
+	bh=0vM2XXhAenfaz08XijK0fEG2bl848W5S8aco4xPM3Qw=;
+	b=MZu/iLuecBkyqCnXVCIibM5hdA4Wcp9s+8ucWfivry5ySeclFRwiN/9iVrJJg9rg635H
+	 XDy7orJxZzQntjNJDg7zbn6qrhd6U1Tfj6elH//aJnKyN/U5I8Zh2VcdXT/dRtcsxEVSH
+	 kXOFPV1WfxjK7SsKDQh+Q9N+GO28mFaAbF+N3vZQdxT851zsFBLJDvufwKy/voZwPlDtm
+	 M1GlQ11rWHdKB05kvULry3pg+LVRA3CZJwCdXYr/IItQhhNCMYL5KyGYQxuuCZCca2MFy
+	 TJhekDGspZTqR/h021pFzJs1QHaAOsuYVSf1JIeps1ZlwusZf6Vez9n4NZxWYkDhbcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+y6stLD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFY72zao;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A36E606A68D;
-	Mon, 30 Nov 2026 09:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E1D606A68F;
+	Mon, 30 Nov 2026 09:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+y6stLD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFY72zao
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796031300;
-	b=E3Liqm2G5VtQrbXDx3J3nMEvQcBnAIU1yvSwZAv7Nzr0ddxfzkuE6BVaLZK15a3cOD4h
-	 sGYkYVVZTBk1KTmma2Q0o8Cprcq24D2PFtY28vfeM32oC3IVp+B5zWNLEiJfjC7AAJ6aM
-	 7dHl7oMq/oUQIs6Ag4yL5WM7gRNUpNUyDS65bFvHxXhIOqAGASa8bSKU2DkHfXahpUskJ
-	 3+PBtkpDx39Hp8gYiMAA6Qq2zft7HAubYoTC7vOcmh/H97+kV3tu223OgVxWzCNSp05Yg
-	 IiJP3ZCdw7svV4Uw9JDuU/zi5gKD2HDeY23ISnQHJml4PqPGKwb1/YtEICyYSVDxSrA==
+	b=nQ4+u8Q21Y9iNKgJam2WSj+2PHCuTe0Exs8w/YAUs5WwQCbSM0WoQMbfE/TUnuqpsOaS
+	 GePLYokq4aymazyPDr2MdJDha6Ax98QAaugaNVVEBJHQ7LHVDYLBqwlK+bVEQaHznJMLS
+	 /pUJx4tYi7WXGPpPjPv3RvmejvDa8PN8iMSdD9y1nypmfg/gBpvF/zVCDzU7m20Q32ZtZ
+	 Ifs9dS9oxSseQxm+/X0+rgTUgiw3fsMskn15zv1XRx9pSiOh1MDkV8FjmfR00MIYglxCA
+	 uxX3CeU5aln0v0TJvxOIAB42GJDkm/ZHaQqrr5Cg4UiFT+VeBU4QVZrbmqtDnl1Mh1w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796031300;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U8EXRdeCztvp4JKtb9+GTlSzq0jnE3W9dLwmj/EWal0=;
-	b=OZBzhBzi1dGiCUc8jEoOH5RKcJk5IC3Z1NMeIIKdmjZ21CyxgbHohMby3rUeGm9tN5jy
-	 SiEaIWfvev/eDUrOMdDx4DWtBu/MjQKLi7Gya5hrRlLY9jsvQGgDz+XhE/mNurcQ+zrny
-	 7jor6cmsCq/g1lpYB0OypaSRUQnZ3U83D3WzOQFQsOH9diisernv9VkLomyfwnsTA0saE
-	 SVjl6IUzwWGEgRZoHAfHkX8BCyqnlMmRStxIjsxXi/ZTjnl5F8sH5hyTXD7l3NdQId9iC
-	 Zd3NNG2N1w/FGLclSJDdwqyhpWezKEYesWY/HypGAWt3EKiYJ7s+YtPQ/66m+vUb7MQ==
+	bh=0vM2XXhAenfaz08XijK0fEG2bl848W5S8aco4xPM3Qw=;
+	b=AJglAb2NpZIXeNqD9ACht5K9TiyeQWoQWhevmHt/1g5SgT6BDk/ofU4eEh6A+lUxWysh
+	 WgRRGezmSL/VFG3pzImfWOEk3zt6cDQKZOeyS6eDdyL0IPmWcMcvLl752R3bO3v/lNzaQ
+	 a+lasCsQHpPCD1qnQ6ANnPyZaYDr1zXwJhd3qyNCzEqvwEDHcI2yB64p+MC+0QOWN/g4P
+	 KVYsf+jCdNz4K540zjqt8jNeQJwOu2U0npULGI2OWvSDoh5Apq0A1V7Jfg524qSqEz+o2
+	 11MXB2MZHis80xAcPcy4YK7iKgcKTIQ92xvGWYDrWXrPSU9YszByH2Q8bzyc9Y7K/5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 839811F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id C776E1F0089B;
 	Mon, 30 Nov 2026 09:34:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796031300;
-	bh=U8EXRdeCztvp4JKtb9+GTlSzq0jnE3W9dLwmj/EWal0=;
+	bh=0vM2XXhAenfaz08XijK0fEG2bl848W5S8aco4xPM3Qw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=B+y6stLDkWMBEv/ryq9UCCeFi/oQeTrSTAUWAxdm/vrFbkntQtunWP3jYHdRTE3v8
-	 OOwcqjAvqtyeu/jbe1PhVzUxWf5WMTX4A2xjWmI2LzMVIMjUs2Du/VAaXS9Z0q4bh+
-	 L5YfMoK1O2p9YvfRBaPgfipHHfUNJjD9tXG2aAqQmBXFjlCPVNep1OPwyYK2Adai/g
-	 LT/o5dJzjfGkf3ruALC3wUfR1rUnCH8zXvT6pp8q9fJvQu4vHXy0Zs2Mgdi35wEWNU
-	 oK5QFd7f/Cvj8v5Qf+q8ilOf+H/RPjXSAD4Lm9IBHVmFf0pMrdcMl5hXU7XI1BLE/1
-	 LgqKSln09vZ8w==
+	b=kFY72zaob7hC2oQ9/DqdT7wdUmVpqwSabfYN01KZ4ryZ/VeFI+qclVnAuqAnPqSq4
+	 V0mF/3xpajKy5B1cZ4PAm0PIj/vwqtKufXoyWDvYP+89IqDifmOd0fVF8X76GNT8tM
+	 BvIcJwpubqBt5UscEQ8h8cUQUWZeC6x6saJSjYsDo3D0uR/y/+cc2k0jskXM6K7fB1
+	 AbSpmDI08iH/s3QHeVnvSCGCKAIOMSz1+DQhs14YtSeWIDyOBC9FRqFo5eWh0ASCnz
+	 U0gQdvfXFJlObSLJUmWYbjwej5QnA3cly0QbRK3mIehw4wfTAJJgyYMTFNF6Vyqane
+	 cegq/84IWBuSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 16DDE4E798;
+	by lkml.kernel.org (Postfix) with ESMTP id 5AB534E7A0;
 	Mon, 30 Nov 2026 09:34:46 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 10:34:46 +0100
-Subject: [PATCH v3 2/4] generic: check the size after a buffered write runs
- out of space
+Date: Mon, 30 Nov 2026 10:34:48 +0100
+Subject: [PATCH v3 4/4] generic: test a short copy into a hole of reused
+ blocks
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -84,22 +84,21 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ntfs-reproducers-v3-2-11c111ad6b18@proton.me>
+Message-Id: <20261130-ntfs-reproducers-v3-4-11c111ad6b18@proton.me>
 References: <20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me>
 In-Reply-To: <20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me>
 To: fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>
 Cc: ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, 
  Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Baolin Liu <liubaolin@kylinos.cn>, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5183;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7282;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=D3Vjr1aLZvAKSfrMDu9MJ90Bh17oeUeCol0mr40Ip5Y=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxeZxO/dUarz9gtMJ/c2ZX0UevEjq8nN+tfa3+TXxuz0
- fnV2VPNHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZjIvgpGhkNT112auNOFb9fW
- nfOOJR0x0ykSmN8h2bVr/8eZXhdL3iUzMjQ0HX//rbmjjEnXLblvU+12xUd+rzo2KzL+7e2p25d
- 9mQkA
+ bh=wryLUm3S9tl1unKJ8PI3zI1F2HaepzbEHo5IIBNXv1I=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxeZ5NDzvYFPT37Oh5c5i5cuULyfcNnvgWt3Kl+je1eT
+ 2VvLNjYUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIls8WT4X+UYy7K/v+m2Rnpw
+ WoF41adDPXUcQffvpE1+/KOKdRfjREaGye6fuKY/TLl0X39ZtFH5yRfaos7nV1/3DFBwU/Pz/hz
+ ODQA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -110,134 +109,161 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A buffered write that runs out of free space part way returns a short
-count, and the file size has to end at the last byte it wrote. ntfs raises
-the size to the end of the whole request before it copies anything and
-keeps it after the copy stops early, so the file grows by a tail of zeroes
-that the caller never wrote; "ntfs: trim the sizes after a short write" by
-Zhan Xusheng, under review on the ntfs list, fixes that. Fill a 512 MiB
-filesystem, free 256 KiB or more again, write eight times as much to a file
-in one write(2) that starts 64 KiB or one block before the end of the file,
-and check the size before and after a remount and the contents of the file.
-XFS and ext4 reserve space for all of a new range at once, so a write that
-started at the end of the file failed there with nothing written; this one
-stores the part over the old data and comes up short. A write error other
-than ENOSPC fails the test, and a
-write that fails with ENOSPC before storing anything is checked the same
-way but then reported as not run. generic/275 also runs a filesystem out of
-space with writes, but only checks that some data was written.
+When a buffered write into a hole stops part way through a block because
+its source buffer runs into an unreadable page, only the bytes copied
+are dirty. A filesystem that allocates in units larger than the blocks
+it tracks as dirty, as ntfs does, has to zero the rest of the
+allocation, or reads return what the reused clusters held before. On
+ntfs the rest of the cluster read back the old file contents after an
+fsync and a remount, with 4 KiB and with 64 KiB clusters; the fix is
+"ntfs: zero the rest of a new cluster after a short buffered write" from
+the ntfs delayed allocation series, not merged yet. Fill a 512 MiB
+filesystem with data, so that the blocks the hole gets held data before,
+free the blocks of a filled file by truncating it to zero and back,
+write its last byte, write two and a half blocks into the hole from a
+buffer whose readable part ends in the first, second or third block, and
+compare the file with the expected contents after a remount. The write
+has to return a count between one and the readable length. Each fill
+pass has to run out of space and fail in no other way, and each sync has
+to succeed, or some blocks may never have held data. The test does not
+run when the scratch filesystem is mounted with online discard, which
+may zero the freed blocks; it reads the options in effect, as some
+filesystems turn discard on by default.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Link: https://lore.kernel.org/all/20261124-b4-ntfs-delalloc-fixes-v2-0-f394c800ec03@proton.me/
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- tests/generic/816     | 91 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/816.out |  2 ++
- 2 files changed, 93 insertions(+)
+ tests/generic/818     | 114 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/818.out |   2 +
+ 2 files changed, 116 insertions(+)
 
-diff --git a/tests/generic/816 b/tests/generic/816
+diff --git a/tests/generic/818 b/tests/generic/818
 new file mode 100755
-index 00000000..625a8429
+index 00000000..6211c901
 --- /dev/null
-+++ b/tests/generic/816
-@@ -0,0 +1,91 @@
++++ b/tests/generic/818
+@@ -0,0 +1,114 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Ernest Borowski <ernest.borowski.git@proton.me>.  All Rights Reserved.
 +#
-+# FS QA Test No. 816
++# FS QA Test No. 818
 +#
-+# A buffered write that runs out of space part way must leave the file size
-+# at the end of the bytes it wrote.  Fill a small filesystem, free a little
-+# space again, and write more than that to a file in one write(2) that starts
-+# a little before the end of the file and goes past it.  Check that the size
-+# ends at the end of the old data or of the bytes the write returned,
-+# whichever is further, before and after a remount, and that the file holds
-+# the old data with the bytes written over it.
++# A buffered write into a hole whose copy from user space stops part way
++# through a block, because the source buffer runs into an unreadable page,
++# must leave everything it did not write reading as zeroes once the data is on
++# the disk.  The blocks the hole gets may have held data before, so a block
++# that is allocated but only partly written would expose that old data.
++#
++# Fill a small filesystem with data, so that every block the hole can get held
++# data before.  Then fill a file and fsync it, truncate it to zero and back to
++# its size so that its old blocks are free again, write its last byte, and
++# write two and a half blocks at a block boundary from a buffer with only part
++# of it readable.  After an fsync and a remount the file must hold the bytes
++# the write returned and zeroes around them.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick rw enospc
-+
-+. ./common/populate
++_begin_fstest auto quick rw
 +
 +_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: trim the sizes after a short write"
++	"ntfs: zero the rest of a new cluster after a short buffered write"
 +
 +_require_scratch
++# Compressed data would not fill the filesystem.
 +_require_no_compress
++_require_test_program "pwrite-short-copy"
 +
 +_scratch_mkfs_sized $((512 * 1024 * 1024)) >> "$seqres.full" 2>&1
 +_scratch_mount
 +
++# Online discard can make freed blocks read back as zeroes, which hides the
++# missing zeroing.  Some filesystems turn it on by default, so look at the
++# options the filesystem is mounted with, not at MOUNT_OPTIONS.
++if findmnt -rn -o OPTIONS "$SCRATCH_MNT" | tr ',' '\n' | \
++		grep -E -q '^discard(=|$)'; then
++	_notrun "online discard is enabled on the scratch filesystem"
++fi
++
 +blksz=$(_get_file_block_size "$SCRATCH_MNT")
-+unit=$((blksz > 65536 ? blksz : 65536))
-+old=$((4 * unit))
-+len=$((32 * unit))
-+# The write starts inside the old data: a filesystem that reserves space for
-+# all of a new range at once, as XFS does, then still stores the part over
-+# allocated blocks and comes up short instead of failing with nothing written.
-+pos=$((old - unit))
++size=$((32 * blksz))
++off=$((8 * blksz))
++len=$((2 * blksz + blksz / 2))
 +file=$SCRATCH_MNT/file
 +
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x11 0 $old" -c fsync "$file"
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x33 0 $old" -c fsync "$SCRATCH_MNT/spare"
-+_fill_fs $((64 * 1024 * 1024)) "$SCRATCH_MNT/fill" "$blksz" 0 >> "$seqres.full" 2>&1
-+rm -f "$SCRATCH_MNT/spare"
-+_scratch_sync
-+$DF_PROG "$SCRATCH_MNT" >> "$seqres.full"
-+
-+# One write(2) of $len bytes at $pos.  xfs_io prints the count
-+# the write returned, or the error when the write failed.  ENOSPC before the
-+# first byte is checked like a short write of zero bytes, any other error
-+# fails the test.
-+$XFS_IO_PROG -c "pwrite -S 0x22 -b $len $pos $len" "$file" > "$tmp.write" 2>&1
-+cat "$tmp.write" >> "$seqres.full"
-+written=$(sed -n -e 's/^wrote \([0-9]*\)\/.*/\1/p' "$tmp.write")
-+if [ -z "$written" ]; then
-+	grep -q "No space left on device" "$tmp.write" || \
-+		_fail "write failed: $(cat "$tmp.write")"
-+	written=0
-+fi
-+[ "$written" -lt "$len" ] || _notrun "could not run the filesystem out of space"
-+
-+end=$((pos + written > old ? pos + written : old))
-+errors=0
-+check_size()
++# Write file $2 with writes of $1 bytes until the filesystem is full.  A pass
++# that fails in another way, or that does not fill the filesystem, would leave
++# blocks that never held data, and the test would then prove nothing.
++fill_pass()
 +{
-+	local size
++	local out
 +
-+	size=$(_get_filesize "$file")
-+	[ "$size" -eq "$end" ] && return
-+	echo "$1: size $size after writing $written bytes at $pos"
-+	errors=$((errors + 1))
++	out=$($XFS_IO_PROG -f -c "pwrite -S 0xcd -b $1 0 512m" "$2" 2>&1)
++	echo "$out" >> "$seqres.full"
++	# A write that runs out of space part way comes back short, and xfs_io
++	# then stops without an error message; a write with no space left
++	# fails with ENOSPC, and so may creating the file after a full pass.
++	# shellcheck disable=SC2016 # $2 is the awk field, not a shell variable
++	if ! echo "$out" | grep -q -E "^(pwrite|$2): No space left on device\$" &&
++	   ! echo "$out" | $AWK_PROG '/^wrote [0-9]+\/[0-9]+ bytes/ {
++			split($2, n, "/"); if (n[1] + 0 < n[2] + 0) short = 1 }
++			END { exit !short }'; then
++		_fail "writes of $1 bytes to $2 did not run out of space"
++	fi
++	if echo "$out" | grep -E "^(pwrite|$2): " | grep -q -v 'No space left on device'; then
++		_fail "writes of $1 bytes to $2 failed, see $seqres.full"
++	fi
++	_scratch_sync || _fail "syncfs after writes of $1 bytes failed"
 +}
 +
-+check_size "after the write"
-+# shellcheck disable=SC2119 # the mount options argument is optional
-+_scratch_cycle_mount
-+check_size "after remount"
++# Write until ENOSPC, in large and then in single blocks, so that the only free
++# space left is what the file and the spare file free again.  _fill_fs is not
++# used, as it may preallocate, which writes no data.  The syncs let delayed
++# allocation give back what it reserved, so that the next pass writes it.
++$XFS_IO_PROG -f -c "pwrite -q -S 0xab 0 $size" -c fsync "$file"
++$XFS_IO_PROG -f -c "pwrite -q -S 0x33 0 $((2 * size))" -c fsync \
++	"$SCRATCH_MNT/spare"
++fill_pass 1m "$SCRATCH_MNT/fill1"
++fill_pass "$blksz" "$SCRATCH_MNT/fill2"
++rm -f "$SCRATCH_MNT/spare"
++_scratch_sync || _fail "syncfs after removing the spare file failed"
++$DF_PROG "$SCRATCH_MNT" >> "$seqres.full"
 +
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x11 0 $old" "$tmp.expected"
-+[ "$written" -gt 0 ] && \
-+	$XFS_IO_PROG -c "pwrite -q -S 0x22 $pos $written" "$tmp.expected"
-+if ! cmp -s "$file" "$tmp.expected"; then
-+	echo "file contents differ"
-+	errors=$((errors + 1))
-+fi
++# _scratch_cycle_mount sets $ret, so the write's result is kept in $written.
++# Short copies that end in the first, second and third block of the write.
++for copy in $((blksz / 4)) $((blksz + blksz / 4)) $((2 * blksz + blksz / 8)); do
++	$XFS_IO_PROG -f -c "pwrite -q -S 0xab 0 $size" -c fsync \
++		-c "truncate 0" -c "truncate $size" \
++		-c "pwrite -q -S 0x01 $((size - 1)) 1" "$file"
++	written=$("$here/src/pwrite-short-copy" "$file" "$off" "$len" "$copy") || \
++		_fail "pwrite-short-copy failed"
++	echo "copy $copy: write of $len bytes at $off returned $written" >> "$seqres.full"
++	# The first $copy bytes of the buffer are readable, so the write must
++	# store some of them and stop at the first unreadable byte.
++	if [ "$written" -le 0 ] || [ "$written" -gt "$copy" ]; then
++		echo "copy $copy: write of $len bytes at $off returned $written"
++		continue
++	fi
++	$XFS_IO_PROG -c fsync "$file"
++	# shellcheck disable=SC2119 # the mount options argument is optional
++	_scratch_cycle_mount
 +
-+# A write that failed before storing anything must not change the file either,
-+# but it did not test a short write.
-+[ "$written" -eq 0 ] && [ "$errors" -eq 0 ] && \
-+	_notrun "the write failed with ENOSPC before storing anything"
++	rm -f "$tmp.expected"
++	$XFS_IO_PROG -f -c "truncate $size" \
++		-c "pwrite -q -S 0x01 $((size - 1)) 1" \
++		-c "pwrite -q -S 0x5c $off $written" "$tmp.expected"
++	cmp -s "$file" "$tmp.expected" || \
++		echo "copy $copy: file contents differ after a short copy"
++done
 +
 +echo "Silence is golden"
 +_exit 0
-diff --git a/tests/generic/816.out b/tests/generic/816.out
+diff --git a/tests/generic/818.out b/tests/generic/818.out
 new file mode 100644
-index 00000000..a9d8f943
+index 00000000..cb099786
 --- /dev/null
-+++ b/tests/generic/816.out
++++ b/tests/generic/818.out
 @@ -0,0 +1,2 @@
-+QA output created by 816
++QA output created by 818
 +Silence is golden
 
 -- 
