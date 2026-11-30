@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031325;
-	b=AOMdNdcSxtWMerM9JW1q36ZMvKRjOCDA0daFmLW7IZ8w/BUMxaLXBpOGgR/3/hloxyDm
-	 Zsr/PLQgk5vTixm3Xy0+FUTvaEWgiHxFZWtMYA+BQ1/2bMTqSDMisxs7EjYh4d+xpGCaF
-	 E/O1tkZaz3Lh9dh6QvhDXZmYQO0Y8nikauTHOVkie8qZrfv42PymQFNLPnzOD4LFlxrX7
-	 Fn21qfBHo3pAT8P5mbHue5bBpe8Do6DURkDzw2qOEt1obzd+7+GPOJDUZoXbdDkuwlEnK
-	 yVJYkzZv3w9zFDb/I5CkugixW3XQUWBUHrghajRdbFimV+0YTujmsNRvu2aNIfnMevg==
+	t=1796036619;
+	b=nDrou8NaUNXILW6PkcFp0dt5aGZ7W9z7NMUh9vyx/yRM4aPsQBN5h+zLW8snvxbBgNU+
+	 wPgwJMPFo3rFMu8jiiwGSWAzbi/lIymnSWKL4qCPjspy+gMTT8eOUSeTkPZ4VwHzExwbu
+	 cP5rEmlDUTYRv+9+/c/Lk7pl56b7fHNNHX5wpbzKLPyiEhsXXBZz51X5tceVPvbbVGsgi
+	 TPr1CqskouSQlYHiupm4gkGVpzFhcWE7pwzXoYVZxidhBuqWWsRotNSOcDYC2i2+Zztmy
+	 iCIXmbU7DdYWCLOLV1sIwm87KxYd3zUCN2vTelQ/5tQDbdD4FQbl16V7b7fh8C3x4Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031325;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
-	b=L00Pw+CIeMcEwcRaKvptv0j1lyNKLuXUdD3bG0rbt8hLFo2nK1y5QPWL6XnzslKMeMYQ
-	 E8FGO3mu8hDpej5bY0BFt3pvXbpZj/w7lNVo+tAX6JLYsNXjvH2triEoawNZhfRxxS8Nz
-	 AMw+Ghq+d8Tdaf7uZpQXnoFPKWhg5rVn6ZXRVEdTONB9Pmt94fDktlxIv8IuJ1p2kUIj5
-	 7UErCAKNY9jPWLXVxY1AABzIWgIRInMVPmNB5g+BSIZpBhpK/7khg3JAoBa2e6F0LpxRc
-	 q67F9Fsdg+mg/TbTd275eCepi+x11mNRhymq40ZhSy7SZFeJ+Fmy91Np8yVUzDURUpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036619;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
+	b=fXchKKPEJodDcwdIxHE7mhmhYBVgtmNx39Skuk2XND3SMCSwtnBEUckgr6ZF+szfrqzm
+	 XnbPjjzVH+0r7OkUQu87eF06AZzIeyNLez+urczoBq6otEHKm2szK4nzkO+fuKhIIlvlA
+	 TDikXihL4WeB6M3p9AEd9HsDdZvMvvEb/PVB3zYNOona9JMUOm4WMeCNPvHp2IKLEnIB1
+	 a6TZA24FhcYYCrSWF/4MXwEpONrKxfVK7ka8yxsv2jpNO/MG/WvQ6TDy69p2dxI/TaGEr
+	 LBlhZZ8MMQ2vHrvocHUwp6VEwXP9Lnam9XMs60hKlGxkTagsyYKJjk6/7nfP+xemDmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FAC606A683
-	for <fstests@vger.kernel.org>; Mon, 30 Nov 2026 09:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FAC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A55606A31C;
+	Mon, 30 Nov 2026 11:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796031321; x=1796290521;
-	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mHg3NLuK0JQrbMpdqXa4uOm6rWVBc4/PO3+n1Y5N7Y0vvHN+xuSDzINMUlp/d3PCV
-	 rPmHleTop5YXBvFi6wiaE8e6m25oOLr2Bdqzqz2HoB2MWj3rcP6vBRwxFHUeFzID52
-	 llqSdPodESBXqdWZXk0q9eVQ/a52PD+pi8QeGJZbT9G+kL9D32VoSGcCicYSJqQ8v6
-	 q08WKAsE8LWqmKnZTiHmTWDtxwp9hIIZpiL6OAZjX0CR0uo/y2lAJAxJfPk2S8xvWg
-	 x3iil2uGeuPz3EFJlJHTcqFh4P8oRqUy02tYBJ/xjeD88s+Xkt0zxKXMz0GqOFgQLq
-	 48tQ8A8fgFhiA==
-Date: Mon, 30 Nov 2026 09:35:15 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>, ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>
-Subject: Re: [PATCH v2 4/4] generic: test a short copy into a hole of reused blocks
-Message-ID: <179603130921.1743548.12366239856922820564.b4-reply@b4>
-In-Reply-To: <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
-References: <20261126-ntfs-reproducers-v2-0-7d5fa5a688b9@proton.me> <20261126-ntfs-reproducers-v2-4-7d5fa5a688b9@proton.me> <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 6397773488af2b7ec90fe58e1e43f798d609f593
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E2E1F00896;
+	Mon, 30 Nov 2026 11:03:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036619;
+	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
+	h=From:To:Cc:Subject:Date;
+	b=oYpghWhsLGXYNf3rzULC+/05RgmN9UyBV+6yssY0YVq1MMZFjIDi7bweX/u/KTXQ6
+	 DJJ36bu+291q1k01a/wpSTV9ZDuJBoa6NU/drIp0tg/VfOfO72BCQIr+tHLUdRpTaK
+	 8o+N+6yxnNb0jlGGa2Ku2+jIV0GcZ4/WDYsQK/qmkeWQretck7nzWaH35qLx3jLH/q
+	 gGhNzkR/OTdCcGmtSYmpgj+3R4HJNXYNJGLXJr0S1XnimZzA6p8XzuQgjhpqrG9Tu+
+	 IsA0lk+ZUkaYVc+gFEsuQkcmcRSBfhmt5C2SMj5LO9pyMHVT7FxDR90NJ1coauAanI
+	 zXHYdcUliYlng==
+From: Anand Jain <asj@kernel.org>
+To: fstests@vger.kernel.org
+Cc: zlang@kernel.org,
+	linux-btrfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: [PATCH v2 00/20] fstests: tests for cloned filesystem validation and f_fsid v2
+Date: Mon, 30 Nov 2026 19:03:02 +0800
+Message-ID: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -64,57 +59,71 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 07:43:23PM +0800, liubaolin wrote:
-> > +# Online discard can make freed blocks read back as zeroes, which hide=
-s the
-> > +# missing zeroing.
-> > +_exclude_scratch_mount_option "discard"
->
->     This helper checks MOUNT_OPTIONS using a substring match, so it also
-> matches "nodiscard" and skips the test when discard is explicitly disable=
-d.
->     It also misses discard enabled by default.
-[...]
->     Could we check the effective mount options after _scratch_mount inste=
-ad,
-> matching "discard" or "discard=3D..." as a complete option so that
-> "nodiscard" is not excluded?
+This series adds tests validating cloned filesystem behavior and f_fsid
+handling across filesystems and VFS/notification/security interfaces.
 
-Yes. In v3, the test reads the options of the mounted scratch
-filesystem with findmnt after _scratch_mount, splits them on commas, and
-skips only if an option is "discard" or starts with "discard=3D". So
-"nodiscard" no longer causes a skip, and a filesystem that enables
-discard by default is skipped (for example btrfs since Linux 6.2, on
-devices that support discard).
+Changes since v1:
+- Addressed Zorro's review comments:
+  - Replace umount calls with _unmount.
+  - Fix whitespace/spacing issues.
+  - Drop the IMA patches ("fstests: introduce _require_security_ima()
+    helper" and "fstests: verify IMA isolation on cloned filesystems").
+  - Rename _require_fanotify_function() to _require_fanotify().
+  - Remove the temp_dev=() array in _create_cloned_loop_devs().
+  - Check kernel support via fanotify_init().
+  - Use $SEMANAGE_PROG instead of a hardcoded binary.
 
-> > +$XFS_IO_PROG -f -c "pwrite -S 0xcd -b 1m 0 512m" "$SCRATCH_MNT/fill1" =
-\
-> > +=09>> "$seqres.full" 2>&1
-> > +_scratch_sync
-[...]
->     Could we check the results of these fill writes and fail on errors
-> other than the expected ENOSPC? The _scratch_sync results should also be
-> checked.
+v1: https://lore.kernel.org/fstests/awSPgGGZv7u6_SGM@zlang-mailbox/T/#t
 
-Done in v3. Both fill passes now use a small helper that captures the
-xfs_io output, still writes it to $seqres.full, and checks two things.
-First, the pass must run out of space: a write fails with ENOSPC, the
-fill file cannot be created because the filesystem is full, or the last
-write is short (xfs_io stops without printing an error when a large
-write hits a full filesystem). Second, no write and no file creation
-may fail with any other error. The _scratch_sync calls after each pass
-and after removing the spare file now fail the test if syncfs returns
-an error. So a fill that stops early on EIO now fails the test instead
-of continuing to the short-copy checks.
+Signed-off-by: Anand Jain <asj@kernel.org>
+---
+Anand Jain (20):
+      fstests: introduce _require_clone_mount() helper
+      fstests: introduce _create_cloned_loop_devs() helper
+      fstests: add _clone_mount_options() helper
+      fstests: add FSNOTIFYWAIT_PROG
+      fstests: add _require_fanotify
+      fstests: add _require_unique_f_fsid() helper
+      fstests: add SEMANAGE_PROG
+      fstests: verify fanotify isolation on cloned filesystems
+      fstests: introduce helper _scratch_mkfs_uuid()
+      fstests: add helpers to verify the expected f_fsid
+      fstests: verify statfs f_fsid is derived from the filesystem UUID
+      fstests: verify libblkid resolution of duplicate UUIDs
+      fstests: verify exportfs file handles on cloned filesystems
+      fstests: introduce _require_metadata_uuid() helper
+      fstests: add _change_metadata_uuid helper
+      fstests: test UUID consistency for clones with metadata_uuid
+      fstests: generic/744: use new helper _require_clone_mount()
+      fstests: generic/744: migrate to _create_cloned_loop_devs()
+      fstests: _create_loop_device_like_bdev() remove unused variable
+      fstests: verify f_fsid for cloned filesystems
 
-With these checks, the results are the same as in v2. generic/818 fails
-on ntfs-next at 512-byte, 4 KiB and 64 KiB clusters, and with 4 KiB
-sectors (the file shows old data after the short copy). It passes with
-the delalloc series, and on XFS and ext4 with 1k and 4k blocks.
+ common/config         |   2 +
+ common/rc             | 248 +++++++++++++++++++++++++++++++++++++++++++++++---
+ src/Makefile          |   1 +
+ src/feature.c         |  42 ++++++++-
+ tests/generic/744     |  72 ++++++---------
+ tests/generic/901     | 143 +++++++++++++++++++++++++++++
+ tests/generic/901.out |   7 ++
+ tests/generic/902     |  38 ++++++++
+ tests/generic/902.out |   2 +
+ tests/generic/903     |  71 +++++++++++++++
+ tests/generic/903.out |   6 ++
+ tests/generic/905     |  79 ++++++++++++++++
+ tests/generic/905.out |   2 +
+ tests/generic/906     |  74 +++++++++++++++
+ tests/generic/906.out |   6 ++
+ tests/generic/908     |  88 ++++++++++++++++++
+ tests/generic/908.out |   2 +
+ 17 files changed, 821 insertions(+), 62 deletions(-)
+---
+base-commit: 71641219a506ac62bfa231592394265ca812670e
+change-id: 20261130-f_fsid-4b6af701a1f2
 
-Thanks,
-Ernest
-
+Best regards,
+-- 
+Anand Jain <asj@kernel.org>
