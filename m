@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036619;
-	b=nDrou8NaUNXILW6PkcFp0dt5aGZ7W9z7NMUh9vyx/yRM4aPsQBN5h+zLW8snvxbBgNU+
-	 wPgwJMPFo3rFMu8jiiwGSWAzbi/lIymnSWKL4qCPjspy+gMTT8eOUSeTkPZ4VwHzExwbu
-	 cP5rEmlDUTYRv+9+/c/Lk7pl56b7fHNNHX5wpbzKLPyiEhsXXBZz51X5tceVPvbbVGsgi
-	 TPr1CqskouSQlYHiupm4gkGVpzFhcWE7pwzXoYVZxidhBuqWWsRotNSOcDYC2i2+Zztmy
-	 iCIXmbU7DdYWCLOLV1sIwm87KxYd3zUCN2vTelQ/5tQDbdD4FQbl16V7b7fh8C3x4Gw==
+	t=1796036621;
+	b=w5A1NqX9gq05Nszfn05oTdLL5HiU01djynJ71p1ViykBAA14HOD+r33B2JaDnFWmsYqZ
+	 tiMR2SUZspRk8nZlQnA4feTxsrsXMz1F6CaaAIE6t4qaOZgFRnIoTmkYqslIUU0sewuXd
+	 7w/p+9cs5z6dnUK33uOc3AdYbe03mSbfAGMYCzrLSvLfc/pl2txMkeeiXM5CU0S+87hdC
+	 L64h6D2++6sjbwgApsDt3KHGP/wVva90NjRu56H4isHuhPK2U8EwXprYVlCns6diRdOg7
+	 2iDb4MS5PRHq6+LP6FQgrHw+VAcMG2iaB3IwU9s7zKE4UNxapCpSnoaKCfWmTgFuLbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
-	b=fXchKKPEJodDcwdIxHE7mhmhYBVgtmNx39Skuk2XND3SMCSwtnBEUckgr6ZF+szfrqzm
-	 XnbPjjzVH+0r7OkUQu87eF06AZzIeyNLez+urczoBq6otEHKm2szK4nzkO+fuKhIIlvlA
-	 TDikXihL4WeB6M3p9AEd9HsDdZvMvvEb/PVB3zYNOona9JMUOm4WMeCNPvHp2IKLEnIB1
-	 a6TZA24FhcYYCrSWF/4MXwEpONrKxfVK7ka8yxsv2jpNO/MG/WvQ6TDy69p2dxI/TaGEr
-	 LBlhZZ8MMQ2vHrvocHUwp6VEwXP9Lnam9XMs60hKlGxkTagsyYKJjk6/7nfP+xemDmg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+	b=UG+NcyBYmMbBwfSIy+CzR7xJBf3c4YbTTOMyj+fSfNoUWa3wD79IIeXyNEV+82vc6/Ru
+	 uww/QpdgbLRvF0vGlk0Nozvo11trJWOPfG+eaLaDPGVgcxbkqBweKstF+M2UTDsGPeNjk
+	 Md3p57oC4lYu1qiRd5Mr5rySkQtg8CnYINaItNW1omk1RtNsuToLlwH0HeN/dwoXmtGCh
+	 /lXCNSYubxB9l1g7xG2Plu+B235a8LYI1Wfb2NI1qPFeEUUb9uq0urp0yKO+OCsAgOSyx
+	 Ycwzvy0+G9fCdaooOIz4Au7iHyeYuT+KA6zlyKPg/jh33BayKoPn+BBgtBYV3N3arUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DadsJCzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A55606A31C;
-	Mon, 30 Nov 2026 11:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8148C606A32A;
+	Mon, 30 Nov 2026 11:03:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E2E1F00896;
-	Mon, 30 Nov 2026 11:03:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DadsJCzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB88C1F00896;
+	Mon, 30 Nov 2026 11:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036619;
-	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
-	h=From:To:Cc:Subject:Date;
-	b=oYpghWhsLGXYNf3rzULC+/05RgmN9UyBV+6yssY0YVq1MMZFjIDi7bweX/u/KTXQ6
-	 DJJ36bu+291q1k01a/wpSTV9ZDuJBoa6NU/drIp0tg/VfOfO72BCQIr+tHLUdRpTaK
-	 8o+N+6yxnNb0jlGGa2Ku2+jIV0GcZ4/WDYsQK/qmkeWQretck7nzWaH35qLx3jLH/q
-	 gGhNzkR/OTdCcGmtSYmpgj+3R4HJNXYNJGLXJr0S1XnimZzA6p8XzuQgjhpqrG9Tu+
-	 IsA0lk+ZUkaYVc+gFEsuQkcmcRSBfhmt5C2SMj5LO9pyMHVT7FxDR90NJ1coauAanI
-	 zXHYdcUliYlng==
+	s=k20260515; t=1796036621;
+	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DadsJCzMu7tYnHJLdqE9Dml++YO9CX3hkluJFS9wTuVT6iRNPu9ZDfO/1G+1S/V87
+	 A+hJgpH8cY3a81/wzQlQMnluI20KRyXresla4KbIioAURbR4dV9FbpLdm2APxrKjXa
+	 Yo4u21JgHJDt6nfBSGJQO3x4QJBQl/jLaKjrzngKJVZvqzA8SpVHI8BNsFAWNekrAm
+	 aDFQZczQNiCHJQ3izzWgHGELbFTbRDZyAl2TuzTHaG+WkQqNqPM5jKaa+VXTFS3G50
+	 XY27hq/QGpO+aCgvgxcnQZs4w0a0tbU7NSDb0vWNNxuRx6IfySXqFoZzfTQcTkJvrm
+	 mp0lpLGX89SgQ==
 From: Anand Jain <asj@kernel.org>
 To: fstests@vger.kernel.org
 Cc: zlang@kernel.org,
@@ -46,10 +47,12 @@ Cc: zlang@kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: [PATCH v2 00/20] fstests: tests for cloned filesystem validation and f_fsid v2
-Date: Mon, 30 Nov 2026 19:03:02 +0800
-Message-ID: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+Subject: [PATCH v2 01/20] fstests: introduce _require_clone_mount() helper
+Date: Mon, 30 Nov 2026 19:03:03 +0800
+Message-ID: <20261130-f_fsid-v2-1-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -62,68 +65,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-This series adds tests validating cloned filesystem behavior and f_fsid
-handling across filesystems and VFS/notification/security interfaces.
+Add _require_clone_mount() to common/rc to check whether the filesystem
+supports mounting cloned block devices simultaneously. For Btrfs, it
+verifies kernel support for the temp_fsid feature, while skipping
+unsupported filesystem types with _notrun.
 
-Changes since v1:
-- Addressed Zorro's review comments:
-  - Replace umount calls with _unmount.
-  - Fix whitespace/spacing issues.
-  - Drop the IMA patches ("fstests: introduce _require_security_ima()
-    helper" and "fstests: verify IMA isolation on cloned filesystems").
-  - Rename _require_fanotify_function() to _require_fanotify().
-  - Remove the temp_dev=() array in _create_cloned_loop_devs().
-  - Check kernel support via fanotify_init().
-  - Use $SEMANAGE_PROG instead of a hardcoded binary.
-
-v1: https://lore.kernel.org/fstests/awSPgGGZv7u6_SGM@zlang-mailbox/T/#t
-
+Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
-Anand Jain (20):
-      fstests: introduce _require_clone_mount() helper
-      fstests: introduce _create_cloned_loop_devs() helper
-      fstests: add _clone_mount_options() helper
-      fstests: add FSNOTIFYWAIT_PROG
-      fstests: add _require_fanotify
-      fstests: add _require_unique_f_fsid() helper
-      fstests: add SEMANAGE_PROG
-      fstests: verify fanotify isolation on cloned filesystems
-      fstests: introduce helper _scratch_mkfs_uuid()
-      fstests: add helpers to verify the expected f_fsid
-      fstests: verify statfs f_fsid is derived from the filesystem UUID
-      fstests: verify libblkid resolution of duplicate UUIDs
-      fstests: verify exportfs file handles on cloned filesystems
-      fstests: introduce _require_metadata_uuid() helper
-      fstests: add _change_metadata_uuid helper
-      fstests: test UUID consistency for clones with metadata_uuid
-      fstests: generic/744: use new helper _require_clone_mount()
-      fstests: generic/744: migrate to _create_cloned_loop_devs()
-      fstests: _create_loop_device_like_bdev() remove unused variable
-      fstests: verify f_fsid for cloned filesystems
+ common/rc | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
- common/config         |   2 +
- common/rc             | 248 +++++++++++++++++++++++++++++++++++++++++++++++---
- src/Makefile          |   1 +
- src/feature.c         |  42 ++++++++-
- tests/generic/744     |  72 ++++++---------
- tests/generic/901     | 143 +++++++++++++++++++++++++++++
- tests/generic/901.out |   7 ++
- tests/generic/902     |  38 ++++++++
- tests/generic/902.out |   2 +
- tests/generic/903     |  71 +++++++++++++++
- tests/generic/903.out |   6 ++
- tests/generic/905     |  79 ++++++++++++++++
- tests/generic/905.out |   2 +
- tests/generic/906     |  74 +++++++++++++++
- tests/generic/906.out |   6 ++
- tests/generic/908     |  88 ++++++++++++++++++
- tests/generic/908.out |   2 +
- 17 files changed, 821 insertions(+), 62 deletions(-)
----
-base-commit: 71641219a506ac62bfa231592394265ca812670e
-change-id: 20261130-f_fsid-4b6af701a1f2
+diff --git a/common/rc b/common/rc
+index 750a8d836ccd..e6d2acf84dc6 100644
+--- a/common/rc
++++ b/common/rc
+@@ -6193,6 +6193,21 @@ _force_inplace_writes()
+ 	esac
+ }
+ 
++_require_clone_mount()
++{
++	case "$FSTYP" in
++	xfs|ext4|f2fs)
++		# No kernel-side restriction; always supported
++		;;
++	btrfs)
++		_require_fs_sysfs_feature_attr temp_fsid
++		;;
++	*)
++		_notrun "$FSTYP does not support mounting cloned devices simultaneously"
++		;;
++	esac
++}
++
+ # Test that a filesystem can do writes to a file in place (without allocating
+ # new extents, without Copy-On-Write semantics).
+ _require_inplace_writes()
 
-Best regards,
 -- 
-Anand Jain <asj@kernel.org>
+2.43.0
