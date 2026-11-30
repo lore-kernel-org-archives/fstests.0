@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031301;
-	b=lTDjmBMMI0tgMqArLsxN9uxu56GP0eWiaLab/adiOF1bvaGZziheCZEdk/qmFSqmZLfa
-	 M8g+FMxFSeBW1F0mJgvu9JuS3RrlqO1yZzD2ahfBPYhZkCvuqc+jX2fmUOiih8+8GLsOj
-	 E/NivyC/04yJfMwYClbe2vtK9sQYILfUyyme9ZSFJnxkmDnpTkVFsy1r0w6PJ5WvfT2T0
-	 LXeXc7DJM48+pOmuZ42d2UTivb96JppkuycocLOfBwJfHq+auNgSV/EmBClvB9sCdf1r6
-	 W3g/VcHajO9LPfAvDCWjOTUetUtAZySLQEss/wQQKXeYmsKO9CSAYGWLwUeqCyBN4BA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031301;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KCjWiZiwXp5sJmT9pw/lHFyVaUG6to6r2YGXNlsYx/0=;
-	b=L7Sd43HnIafIi4Zhc3Sgfkws+m2qB+OzZy6ECeIpulC8tADKXpk9j0c1XkutagnEcddq
-	 5PRdSHuuIDhktOnHfnyPWuZMppjlIYBdP6aVSmDY8sbaVi4pmUkMdXlU97ltmnSj02ues
-	 D7vyN0ROburfbYhGP1eZnvUVq5imqrtJMqFuaG442cW7cPYK77XKvbdyhUHZ+hSWq8Lwc
-	 BfVVGe66t06ci8JIeu4LMc6Ig8XOcv3MjFUj5vANhoe888DGwlt440meOFPjQB6QbG19E
-	 EqW9Cdxj4ZOxmHrgQOGQ4t7bVpit3riuPNdYbGEO1IUgQmJXc+8GUr9IhVtQcvCyDfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VndrBhYi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B641606A68B;
-	Mon, 30 Nov 2026 09:35:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VndrBhYi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796031301;
-	b=rjcDlsWva1TVbTg4OvGLtki7YtaODerMU11MgGjoVYdWqTTI8ValJkG6F246w24boxyh
-	 +WBDGJssVZ0VFHL0H9H4D2FqtvhxVzsXQoKMxyYVZIQKm7u7B4OvBa+NtvHDoA8JjyuYv
-	 LrFuqNlY6+ssH4wQebSLr4gof2UAcRgztmbRXQ8HBxJcSq3QQB3ptDrzzPHL04UGh7f2/
-	 hNQR7izidunoL5HaKe7VsCVtOYFxK1V8m3Fudf4AfL4R7FhnpsRyRU4IjYwey2ojNyq7j
-	 CjxG0Ke/tzihMwuj0ZqJYrFnAeUp+8Rg8h0zs/QOItsBKP+y/RXlpoGQQHQZTCIljjg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796031301;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KCjWiZiwXp5sJmT9pw/lHFyVaUG6to6r2YGXNlsYx/0=;
-	b=VbfI/gfXGMbpS/A62qwPIAsuMzSiGbcqNc3JD124vEJFdAw4wRJZuhxtV0dFQUGjHLB5
-	 6swyaI1UUDhgwJtXLXDqlVuU7Zfhenc3TucJ92vUyCU2XXTvF3oBPm2STuKLo5prE0jxu
-	 gB7T/w623RvQWwbEnwyG4MatEuPZu31KQby6BgUzDcxa0uTpUpsR/AKOzrDlCIGsG8WIn
-	 Y0iFgJLndn8NXz5kycso4rbnGwERdG6o1ZybBgKq7S/LqnqF7h5rdF9iQhOqo06KGtc8X
-	 sHBv6UbsB+6z0XWlS1NIjV53w3SaVGYIRq0OgAVZxfo6R/+RiT3BQ4h5NnuaVfQAWIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796031325;
+	b=AOMdNdcSxtWMerM9JW1q36ZMvKRjOCDA0daFmLW7IZ8w/BUMxaLXBpOGgR/3/hloxyDm
+	 Zsr/PLQgk5vTixm3Xy0+FUTvaEWgiHxFZWtMYA+BQ1/2bMTqSDMisxs7EjYh4d+xpGCaF
+	 E/O1tkZaz3Lh9dh6QvhDXZmYQO0Y8nikauTHOVkie8qZrfv42PymQFNLPnzOD4LFlxrX7
+	 Fn21qfBHo3pAT8P5mbHue5bBpe8Do6DURkDzw2qOEt1obzd+7+GPOJDUZoXbdDkuwlEnK
+	 yVJYkzZv3w9zFDb/I5CkugixW3XQUWBUHrghajRdbFimV+0YTujmsNRvu2aNIfnMevg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031325;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
+	b=L00Pw+CIeMcEwcRaKvptv0j1lyNKLuXUdD3bG0rbt8hLFo2nK1y5QPWL6XnzslKMeMYQ
+	 E8FGO3mu8hDpej5bY0BFt3pvXbpZj/w7lNVo+tAX6JLYsNXjvH2triEoawNZhfRxxS8Nz
+	 AMw+Ghq+d8Tdaf7uZpQXnoFPKWhg5rVn6ZXRVEdTONB9Pmt94fDktlxIv8IuJ1p2kUIj5
+	 7UErCAKNY9jPWLXVxY1AABzIWgIRInMVPmNB5g+BSIZpBhpK/7khg3JAoBa2e6F0LpxRc
+	 q67F9Fsdg+mg/TbTd275eCepi+x11mNRhymq40ZhSy7SZFeJ+Fmy91Np8yVUzDURUpQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6DC71F0089A;
-	Mon, 30 Nov 2026 09:34:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031301;
-	bh=KCjWiZiwXp5sJmT9pw/lHFyVaUG6to6r2YGXNlsYx/0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VndrBhYiDJxw9F6L8+vbiJx4Cimlc4YJh/qBKggzyXltcg7LU4ADxhEDmdvIv4vlb
-	 q6TZqV7tmSYsAc9XUJYCfQRuIlKWzdNAVRcMgd1x3u5ZAQw/ZlBlBtG8kln3j6CYT9
-	 VTFnTHtktDB5SR4k8p59PYosn6wkdeRzh5sG8QbvrpA8DjXukbzFdNoit074bgLQDQ
-	 PDKcAk7bAJIlszuCdD1ueWOKOS4nLDq+0yLBbKj0KxOeY91OqtSZIaKr6MuMSwUqoY
-	 QHmAiEP6JfvnujS/cBnzQr0Dkaldi+aPwKGwwWLWhlqHsrt9DXe/yDciVJsRCxMfzo
-	 9EX9+lkBLxoRg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3885E4E79C;
-	Mon, 30 Nov 2026 09:34:46 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 10:34:47 +0100
-Subject: [PATCH v3 3/4] generic: test fallocate after a buffered write that
- faulted
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FAC606A683
+	for <fstests@vger.kernel.org>; Mon, 30 Nov 2026 09:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FAC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796031321; x=1796290521;
+	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=mHg3NLuK0JQrbMpdqXa4uOm6rWVBc4/PO3+n1Y5N7Y0vvHN+xuSDzINMUlp/d3PCV
+	 rPmHleTop5YXBvFi6wiaE8e6m25oOLr2Bdqzqz2HoB2MWj3rcP6vBRwxFHUeFzID52
+	 llqSdPodESBXqdWZXk0q9eVQ/a52PD+pi8QeGJZbT9G+kL9D32VoSGcCicYSJqQ8v6
+	 q08WKAsE8LWqmKnZTiHmTWDtxwp9hIIZpiL6OAZjX0CR0uo/y2lAJAxJfPk2S8xvWg
+	 x3iil2uGeuPz3EFJlJHTcqFh4P8oRqUy02tYBJ/xjeD88s+Xkt0zxKXMz0GqOFgQLq
+	 48tQ8A8fgFhiA==
+Date: Mon, 30 Nov 2026 09:35:15 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>, ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>
+Subject: Re: [PATCH v2 4/4] generic: test a short copy into a hole of reused blocks
+Message-ID: <179603130921.1743548.12366239856922820564.b4-reply@b4>
+In-Reply-To: <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
+References: <20261126-ntfs-reproducers-v2-0-7d5fa5a688b9@proton.me> <20261126-ntfs-reproducers-v2-4-7d5fa5a688b9@proton.me> <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 6397773488af2b7ec90fe58e1e43f798d609f593
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -83,291 +64,57 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ntfs-reproducers-v3-3-11c111ad6b18@proton.me>
-References: <20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me>
-In-Reply-To: <20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me>
-To: fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>
-Cc: ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, 
- Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8466;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=4Ajtj39huvflL8CVUGDgddPJ399OWHnl/RfumozQ4Aw=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxeZ5Np9tlmbNcCXzalup58KlAW9TwlKer694+sZSU75
- nzkPHipo5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABPZ/oaRYdEz27mTTj011WUV
- bL96v7SsWDY86fLTjfPaghvyF8YKJjEyPGMqfepd8H+/s8gyxpCzEla62r+/mP3l2+rr8/upheN
- LTgA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Fri, Nov 27, 2026 at 07:43:23PM +0800, liubaolin wrote:
+> > +# Online discard can make freed blocks read back as zeroes, which hide=
+s the
+> > +# missing zeroing.
+> > +_exclude_scratch_mount_option "discard"
+>
+>     This helper checks MOUNT_OPTIONS using a substring match, so it also
+> matches "nodiscard" and skips the test when discard is explicitly disable=
+d.
+>     It also misses discard enabled by default.
+[...]
+>     Could we check the effective mount options after _scratch_mount inste=
+ad,
+> matching "discard" or "discard=3D..." as a complete option so that
+> "nodiscard" is not excluded?
 
-A buffered write into a hole may reserve or map space before it copies from
-the user buffer, and when the copy faults on the first byte the write fails
-with EFAULT and must leave nothing behind. On ntfs the delayed allocation
-run it set up stayed in the runlist without any dirty data, and punching,
-collapsing or inserting a range through it shifted the run onto clusters of
-other files, so the file read their contents and ntfsck found the cluster
-bitmap inconsistent. The fixes are "ntfs: punch out the delalloc
-reservation of a failed buffered write" and "ntfs: do not shift the cluster
-number of a delalloc run on split" from the ntfs delayed allocation series,
-not merged yet. Fail a write over the first half of a sparse file, then
-punch, collapse, insert or write a range inside that half, and compare each
-file with its expected contents after a remount. The new helper
-src/pwrite-short-copy calls pwrite(2) once from a buffer whose readable
-part ends a given number of bytes in, and prints what it returned.
+Yes. In v3, the test reads the options of the mounted scratch
+filesystem with findmnt after _scratch_mount, splits them on commas, and
+skips only if an option is "discard" or starts with "discard=3D". So
+"nodiscard" no longer causes a skip, and a filesystem that enables
+discard by default is skipped (for example btrfs since Linux 6.2, on
+devices that support discard).
 
-Link: https://lore.kernel.org/all/20261124-b4-ntfs-delalloc-fixes-v2-0-f394c800ec03@proton.me/
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- .gitignore              |   1 +
- src/Makefile            |   2 +-
- src/pwrite-short-copy.c | 101 ++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/817       |  84 ++++++++++++++++++++++++++++++++++++++++
- tests/generic/817.out   |   2 +
- 5 files changed, 189 insertions(+), 1 deletion(-)
+> > +$XFS_IO_PROG -f -c "pwrite -S 0xcd -b 1m 0 512m" "$SCRATCH_MNT/fill1" =
+\
+> > +=09>> "$seqres.full" 2>&1
+> > +_scratch_sync
+[...]
+>     Could we check the results of these fill writes and fail on errors
+> other than the expected ENOSPC? The _scratch_sync results should also be
+> checked.
 
-diff --git a/.gitignore b/.gitignore
-index cdcfa06e..afce03d4 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -123,6 +123,7 @@ tags
- /src/preallo_rw_pattern_reader
- /src/preallo_rw_pattern_writer
- /src/punch-alternating
-+/src/pwrite-short-copy
- /src/pwrite_mmap_blocked
- /src/randholes
- /src/readdir-while-renames
-diff --git a/src/Makefile b/src/Makefile
-index a1fc38d8..0b031620 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -38,7 +38,7 @@ LINUX_TARGETS = dirstress fill fill2 getpagesize holes lstat64 \
- 	detached_mounts_propagation ext4_resize t_readdir_3 splice2pipe \
- 	uuid_ioctl t_snapshot_deleted_subvolume fiemap-fault min_dio_alignment \
- 	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof \
--	xfs-exchange-to-dirty-eof xfs-swapext-reflink
-+	xfs-exchange-to-dirty-eof xfs-swapext-reflink pwrite-short-copy
- 
- EXTRA_EXECS = dmerror fill2attr fill2fs fill2fs_check scaleread.sh \
- 	      btrfs_crc32c_forged_name.py popdir.pl popattr.py \
-diff --git a/src/pwrite-short-copy.c b/src/pwrite-short-copy.c
-new file mode 100644
-index 00000000..2f1c36a3
---- /dev/null
-+++ b/src/pwrite-short-copy.c
-@@ -0,0 +1,101 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2026 Ernest Borowski <ernest.borowski.git@proton.me>.  All Rights Reserved.
-+ *
-+ * Call pwrite(2) once with a source buffer that ends in an inaccessible page,
-+ * so that the copy from user space stops after a given number of bytes: the
-+ * write comes up short, or fails with EFAULT when no byte is readable.
-+ *
-+ * usage: pwrite-short-copy [-p pattern] file offset length readable
-+ *
-+ * The first "readable" bytes of the buffer hold the pattern byte (default
-+ * 0x5c), and the page after them is PROT_NONE.  The program prints what
-+ * pwrite(2) returned: the number of bytes written, or minus the errno.
-+ * It exits 0 in both cases, and 1 on a usage or setup error.
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+static void usage(const char *prog)
-+{
-+	fprintf(stderr,
-+		"usage: %s [-p pattern] file offset length readable\n", prog);
-+	exit(1);
-+}
-+
-+static long long parse(const char *s, const char *prog)
-+{
-+	char *end;
-+	long long v;
-+
-+	errno = 0;
-+	v = strtoll(s, &end, 0);
-+	if (errno || *end || v < 0)
-+		usage(prog);
-+	return v;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	long long offset, length, readable;
-+	size_t pagesize = getpagesize();
-+	size_t npages;
-+	int pattern = 0x5c;
-+	char *map, *buf;
-+	ssize_t ret;
-+	int fd, c;
-+
-+	while ((c = getopt(argc, argv, "p:")) != -1) {
-+		switch (c) {
-+		case 'p':
-+			pattern = parse(optarg, argv[0]) & 0xff;
-+			break;
-+		default:
-+			usage(argv[0]);
-+		}
-+	}
-+	if (argc - optind != 4)
-+		usage(argv[0]);
-+
-+	offset = parse(argv[optind + 1], argv[0]);
-+	length = parse(argv[optind + 2], argv[0]);
-+	readable = parse(argv[optind + 3], argv[0]);
-+
-+	fd = open(argv[optind], O_WRONLY);
-+	if (fd < 0) {
-+		perror(argv[optind]);
-+		return 1;
-+	}
-+
-+	/* the readable bytes end where the last, inaccessible page starts */
-+	npages = (readable + pagesize - 1) / pagesize + 1;
-+	map = mmap(NULL, npages * pagesize, PROT_READ | PROT_WRITE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (map == MAP_FAILED) {
-+		perror("mmap");
-+		return 1;
-+	}
-+	buf = map + (npages - 1) * pagesize - readable;
-+	memset(buf, pattern, readable);
-+	if (mprotect(map + (npages - 1) * pagesize, pagesize, PROT_NONE)) {
-+		perror("mprotect");
-+		return 1;
-+	}
-+
-+	ret = pwrite(fd, buf, length, offset);
-+	if (ret < 0)
-+		printf("%d\n", -errno);
-+	else
-+		printf("%zd\n", ret);
-+
-+	if (close(fd)) {
-+		perror("close");
-+		return 1;
-+	}
-+	return 0;
-+}
-diff --git a/tests/generic/817 b/tests/generic/817
-new file mode 100755
-index 00000000..0f87b389
---- /dev/null
-+++ b/tests/generic/817
-@@ -0,0 +1,84 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski <ernest.borowski.git@proton.me>.  All Rights Reserved.
-+#
-+# FS QA Test No. 817
-+#
-+# A buffered write into a hole that fails with EFAULT, because not one byte of
-+# its source buffer is readable, must not leave anything behind that later
-+# operations trip over.  After such a write over the first half of a sparse
-+# file, punch a hole through that range, collapse a range out of it, insert a
-+# range into it or write into it, and check that after a remount the file
-+# reads back as zeroes, apart from the data written.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rw punch collapse insert
-+
-+_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: punch out the delalloc reservation of a failed buffered write"
-+_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: do not shift the cluster number of a delalloc run on split"
-+
-+_require_scratch
-+_require_test_program "pwrite-short-copy"
-+_require_xfs_io_command "fpunch"
-+_require_xfs_io_command "fcollapse"
-+_require_xfs_io_command "finsert"
-+
-+_scratch_mkfs >> "$seqres.full" 2>&1
-+_scratch_mount
-+
-+blksz=$(_get_file_block_size "$SCRATCH_MNT")
-+unit=$((blksz > 65536 ? blksz : 65536))
-+size=$((16 * unit))
-+piece=$((2 * unit))
-+
-+# Data in other files, so that blocks a broken mapping points to are not zero.
-+for i in 1 2 3 4; do
-+	$XFS_IO_PROG -f -c "pwrite -q -S 0x3$i 0 $((8 * unit))" \
-+		"$SCRATCH_MNT/other$i"
-+done
-+_scratch_sync
-+
-+for op in none punch collapse insert write; do
-+	file=$SCRATCH_MNT/$op
-+	$XFS_IO_PROG -f -c "truncate $size" -c fsync "$file"
-+
-+	# EFAULT is errno 14
-+	ret=$("$here/src/pwrite-short-copy" "$file" 0 $((size / 2)) 0)
-+	[ "$ret" = "-14" ] || \
-+		echo "$op: write from an unreadable buffer returned $ret"
-+
-+	newsize=$size
-+	case $op in
-+	punch)
-+		$XFS_IO_PROG -c "fpunch $piece $piece" "$file"
-+		;;
-+	collapse)
-+		$XFS_IO_PROG -c "fcollapse $piece $piece" "$file"
-+		newsize=$((size - piece))
-+		;;
-+	insert)
-+		$XFS_IO_PROG -c "finsert $piece $piece" "$file"
-+		newsize=$((size + piece))
-+		;;
-+	write)
-+		$XFS_IO_PROG -c "pwrite -q -S 0x77 $piece $unit" "$file"
-+		;;
-+	esac
-+
-+	$XFS_IO_PROG -f -c "truncate $newsize" "$tmp.$op"
-+	[ "$op" = write ] && \
-+		$XFS_IO_PROG -c "pwrite -q -S 0x77 $piece $unit" "$tmp.$op"
-+done
-+
-+# Read everything back from the disk.
-+# shellcheck disable=SC2119 # the mount options argument is optional
-+_scratch_cycle_mount
-+for op in none punch collapse insert write; do
-+	cmp -s "$SCRATCH_MNT/$op" "$tmp.$op" || \
-+		echo "$op: file contents differ after the failed write"
-+done
-+
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/generic/817.out b/tests/generic/817.out
-new file mode 100644
-index 00000000..86920a4f
---- /dev/null
-+++ b/tests/generic/817.out
-@@ -0,0 +1,2 @@
-+QA output created by 817
-+Silence is golden
+Done in v3. Both fill passes now use a small helper that captures the
+xfs_io output, still writes it to $seqres.full, and checks two things.
+First, the pass must run out of space: a write fails with ENOSPC, the
+fill file cannot be created because the filesystem is full, or the last
+write is short (xfs_io stops without printing an error when a large
+write hits a full filesystem). Second, no write and no file creation
+may fail with any other error. The _scratch_sync calls after each pass
+and after removing the spare file now fail the test if syncfs returns
+an error. So a fill that stops early on EIO now fails the test instead
+of continuing to the short-copy checks.
 
--- 
-2.56.1
+With these checks, the results are the same as in v2. generic/818 fails
+on ntfs-next at 512-byte, 4 KiB and 64 KiB clusters, and with 4 KiB
+sectors (the file shows old data after the short copy). It passes with
+the delalloc series, and on XFS and ext4 with 1k and 4k blocks.
 
+Thanks,
+Ernest
 
