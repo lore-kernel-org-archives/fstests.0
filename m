@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796127524;
-	b=gmmuUCnYCuQmLVET0BzS4kJphS+eY0Z+Ux1LMhy4emhJyygbQlxmgS+TJSCRIeOEACGI
-	 JthPSTGMs7uWvAwOztSqoKYXhqcfm8liXdkbOB4+ILr75ScSI74bbI7ZRkbnBXoTVK0N9
-	 jXwLifbq2Yg5GaEiZRjJaAWorJcKJwJrQBz2lnqF3LMdAR8kHfANXmo2K5F6riULQC3/9
-	 XsgI+7iC1iRqIjBJ6BuwABa5YXAbj2F6Q143hL8pphG63qZoqR8qlguaWAVAf/7jxjVLh
-	 tnH1Az1zDqGSX8hmuW2KXSyupyHyFpFt4K5M1rPd6lDCAI9wM9/bLONglaGd1+xpjBQ==
+	b=dyyZ7gDzBXatpmrTdxMDR/GBWCsP0nX+jg3pMEdMU+OdBPJ4JfTR58wQ/we6AtOouO5g
+	 QX2BwE8Xo5so1bpY+ALCTGsTZqs69k6rHoON1WBq0e8RkY4kAHFl+eZiZRCzUO02YyiNw
+	 j4dfCAuW3OO5+PXNzie49TRj2mtXMZpMcIv7shf88IrlpgIf9r2vhku+vkEx6DPUilfiS
+	 uNpD7cb4mAG3iEEdR7r/3imHh3k3WslrcGXZT+UinJMogkyh18YhAviTjV0fOmvzprYMX
+	 82KYKLCBuVgqcvA1JeorSbUSUXESp8vkjwqPcE9fdKUgXOzEnWbFdFVIL6xAxlf2LUw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796127524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PiG+Ooi6fGCD4Epi2z+3aQhMHwC2mjqSk0fXkyy3/B4=;
-	b=3C9WXFmOyN6IF1dg0MAQtEMOePksrne6yX+xNcMLHBQHN360C05bJXjvyKfFgzcR1Ww9
-	 FiSnurut1brJH8Hsn8IvVCaj1n+eNinUKXoAylA+W3OeArMV9PyBybSR3q+TO/SmGR9UD
-	 f8os3b+9ZY5ihdV7Al4KXnTtKD8IIc7577rQT59K9MrPaNevYoNvq62KfmGBD1Lo8pwNE
-	 PNGLBYXUvQEqMB0ICRp/FUXw3CNTlVrG6WDIJwD9Di8Sov2qQwJ+pcfGEGwxY7iQhfCSW
-	 YG2hIRZqF25auz9ANVQDHVRmf8N6u95V2PulUZc2eY0B0/yasPdKQ8FfirZxLFp4IAA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hPSKccqicQ3NIfktlWwyX36GFaqcO5HgLTVrDr19sVE=;
+	b=ztpg9NT1kcs8pO1Q6uk7r2UHGuuWdJB52YyyKVaOnCzJXHw5VaZ6jvQtqrzyy+833F6u
+	 EQ1BMMAfy5JNqhBJ4MC+oI0eAShwz0RF4o/v7YNIpwTuR1gWPedRu7LLsmHW0rrK8UbnP
+	 8RY9O3AYsHWUK+Zd00iGyY3aLe7TTAylrvIbTTXrujRPt7dXvAhMeNTYgeKh7IviZNYjc
+	 4yLCvomoX4LrS5iRi4EtNfy6du8jZXEaR21J/zY+5NbYiKQuRtBNQJzx4X2qNrOVuFQmz
+	 a+oL3fYB7cN1vn9O382y5lZUSMvLroFJTSdCJbKa2AM8HyMMaSFFcoaNAKoMLIKntmg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRsY8djC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbDZaAY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D2A606A31A;
-	Tue,  1 Dec 2026 12:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B77A606A32A;
+	Tue,  1 Dec 2026 12:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRsY8djC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbDZaAY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796127523;
-	b=llUhZwwrDNNU3WGOIok8Dau4/jYO+V8kcJUn3cncs1mUYqHe8SeOyXQIwNqCIO9VNUIj
-	 38G2wkcNCsh1QQZhODq0WMrCxO/YOvGxZ9g8CwolruXcVx9z62G4WBS1ZJvjx95KvQtR1
-	 4997lY2arMC37SjSqpeh1df9uFOVRZnO3wW6K0fb95mQcnOd39AToiuOfKznoh8vQ+b/R
-	 imzAVo2MSaTja1vOUfjUaBEkBQw1rUcxgberPrnXifsgE4KnLuLYVEkqvyKx6dt/XzVFZ
-	 yA7CSzuDQbi/xqXarZJFROrZ+r1koapt0/a/JhAkdL0xylA4MCWj5W9ZYbUIDA2QXOA==
+	b=Io66pOpdpgFQRlUoWplajpB8Y6sEjYydsJ6I3eJIwyt2sOxFoQ/3Od+J49iPte8okN3j
+	 gg7HeAjgSFeoFW75HpvJYrcaodSRCuzsZtGMg/4DF/NQKzcwxxjhkjaLMiBBCtISGuDwI
+	 XUSWvMW/FNFyw2xBq3S+4EqPmu6ndv4nfrMsHf5wtTFy8z6nfb1sRiciMDfLFdfUubiOP
+	 ar3bzEDP/bQ0oSd+AexnFTv1z5vbpsaCxeWyv4amwdPk6/e3taYPBWBRGZZpZ6O3U76Eg
+	 B6fGmhLsy2ncSCgI41q8gLzwyneP5lgq39JiLFMjGvzsNNClTYmILGL5XrZQYignEtw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796127523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PiG+Ooi6fGCD4Epi2z+3aQhMHwC2mjqSk0fXkyy3/B4=;
-	b=WQKXM2Y/B5DhYYiQ5SQkj1Gisw3Ji9mXOtUkofJCrgVlpg2NiKDCONkTZvCfbD37MzN9
-	 +cl3Cef0tywodBdrd6emCxZIvD5zD/Zy/MvbVfLca/ISBGqwJZ3rxa9wgzaal80rbtOij
-	 vSE6vOx8nCZK/I9vOMFPmsMrnsoVpYIs8JA5QrrY/JcRpUcVUvnxOtfEKA+YuUbGtkN0d
-	 Gcw8Qp9kYaRC6f8oiZLtc8BK5O7r0wKmIziAIgmKPL4VmQMq53ptmt6yi3p8nr1mG+vzF
-	 +V7rwQ4ktdLVxYYKyeIhMFWgadEJqppwavgUut94TUeigX/lZPzaU8vXEjbcgMCOBZA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hPSKccqicQ3NIfktlWwyX36GFaqcO5HgLTVrDr19sVE=;
+	b=NsqRYLbjHqcfNikvR1gGmDwEfVBWxCJFkRMOW+srWCPt29L8p/hRerIai9D01f4fY3zB
+	 Vdm7uMgD705mtPnYWnNbG1JViQMCWRnPLEjuMv1DMVSEgSO7zLNFdezsBdU/NagrfWjV2
+	 Wvi8DE2UWkUesM9fMpZKPmy2USOwMbHK79P6POGhI8fu4elvUJ56C3mMZjD9Nm7OTkabF
+	 vCsOIHHiagS8acqK7xaqxqaWJUf4AeWmiPgSZS9w3WGvj0Vbw5QKinRwtYzvOc2Jmjrdw
+	 ozlF/DF3h1Aqi0+w2LwWahGX4Ip9AyCQQ3aIsxCsLGpdjeW0/NScKLJdPyoF2WC1iaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC8D81F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id A29621F00899;
 	Tue,  1 Dec 2026 12:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796127523;
-	bh=PiG+Ooi6fGCD4Epi2z+3aQhMHwC2mjqSk0fXkyy3/B4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dRsY8djChYqPgwYbLBO5NVx50rrK0NpCySjwjWeXThfiuD8uTtR/ZS6qEqkAUrXbH
-	 iMm8Z0WkRV264Dr4V5fM5QDIZXAe8pXbF1RpJ8r+VfY2j6MojMtzVFjD9g4Rq9EpSa
-	 GQyxyWfaYIHlC70dyEyCJJpsTYe16wTml+8APftojzV1tzfeAQzAy1EyP/HTO8opGS
-	 eCS/XZ9lZGj9oZi0768XtNJ9UJyyNKQ3W23SX66g5uTfBwJf2gvbM34crsUuTkSYte
-	 8j0P0s42rzOBOMbWJ7KZZbs+Xe+LyHqigKrLnt8bbxmTsTH3wREKGHIjhYOmUJ5Fv9
-	 Y/WbMVC9Le4mg==
+	bh=hPSKccqicQ3NIfktlWwyX36GFaqcO5HgLTVrDr19sVE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jWbDZaAYGLhliMOiGByN5JhHIGdT9gwYlV+sXOn1ncG/KaRKsKRKykMfxfju+ZoxL
+	 LHP0zja6TFXfRC97S45gnQsg5Y4u0xnSjzHm3TrkDmfWLn3xXgVF33/RZj7n4h6NIf
+	 9E9M5qG5fV0g0T7vdMe+x74d7jywihAAdoc1Lead5iIBKmoe0PcTw//jyHse7ODFAt
+	 zf1wvmtMLIg7CS5sTmmvxyKOghI0rEDoM71nFHbeAyN15RlpmGij/di/aFv62u8nHn
+	 6hWC/ZOjJQcy7nQtegL18k1fnpSOXmVLCIbEKGoVCV7HS/fdY+9ytZbv7S3Shinm92
+	 cvaDTzoaDtKAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B03B4EDA7;
-	Tue,  1 Dec 2026 12:18:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 01EAF4EDA4;
+	Tue,  1 Dec 2026 12:18:32 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 01 Dec 2026 13:18:33 +0100
-Subject: [PATCH v4 2/4] generic: check the size after a buffered write runs
- out of space
+Subject: [PATCH v4 0/4] fstests: ntfs support and three buffered write
+ tests
+Date: Tue, 01 Dec 2026 13:18:31 +0100
+Message-Id: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -84,165 +85,132 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-ntfs-reproducers-v4-2-a4ba02e7444b@proton.me>
-References: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
-In-Reply-To: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ6CMBAF0KuQrq3ptFKKK+9hXJR2kJpYSAtEQ
+ 7i7BTfEEJc/8/+biUQMDiM5ZxMJOLroWp/C6ZAR02h/R+psyoQzLgF4Tn1fRxqwC60dDIZILUO
+ oGJRMgiZp1gWs3Wslr7dvjkP1QNMvztJoXOzb8F5/jrD0/vAjUEaZMbLIhbCKiUu69a0/PpEs/
+ Mi3gNwBeAIKm9c611KpqvwFxAYQbAcQCQAwAKCtrEBtgXmeP2Qpk8REAQAA
+X-Change-ID: 20261125-ntfs-reproducers-d0e1b019061a
 To: fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>
 Cc: ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, 
  Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  Baolin Liu <liubaolin@kylinos.cn>, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5011;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5152;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=jaNKLkdhIFRLX3+SPsnBGLwH4YU1MTZiUtphfiiJWQc=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmy+3eKbj0+5sv4U76PsYhfpv+9TKpXztjStfTeTQfqad
- dhc7Yt9HaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiIgC0jw+THClfbd84UE2K4
- 5vLkwL9lqyx//LU7xNdg3dn00fPHD3uG/342u8xYo3vEWeNOrZ8u1f45OWRbssoNZtmkzxIaIpr
- qnAA=
+ bh=Y8HpuVVe2j4Uj89byEmoB2ltKqM7e/YdbOlcHVrkQd8=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmy+3eL+fG1iRVmi+5LMHR9KSrdOf19W/MPo/HX7IFHN/
+ W4PVRd1lLIwiHExyIopsnT8vxHiE/Lt07I4rT6YOaxMIEMYuDgFYCJp4owMLS/a58tOWX8mk/dJ
+ q3hWjw5LTUtibsnirbteCZ9yXCkwi+E3C4NA+d59H9b/T930SF23+vK7Xztlds83CBO9Hfbr+j1
+ 1FgA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
  with auth_id=1589
 X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
 Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+This series lets fstests run on the ntfs driver in fs/ntfs and adds three
+generic tests for buffered write bugs found in it.
 
-When a buffered write runs out of space part way through, it returns a
-short count and must leave the file size at the end of the bytes it
-wrote. ntfs raised the size to the end of the whole request before
-copying and kept it after the copy stopped early, so the file grew by
-zeroes that were never written. Zhan Xusheng's "ntfs: trim the sizes
-after a short write", now in ntfs-next, fixes this.
+Patch 1 adds FSTYP=ntfs for the kernel driver. Volumes are made with
+mkfs.ntfs and checked with fsck.ntfs from ntfsprogs-plus [1]. Mounts pass
+-i, so that mount(8) always uses the kernel driver.
 
-Add a test that fills a small filesystem, frees a little space, and
-issues one larger buffered write. Unlike generic/275, which only checks
-that some data was written, it checks the file size before and after a
-remount and compares the file contents.
+Patches 2-4 add the tests. Each names its fix with _fixed_by_fs_commit.
+None of the fixes is in mainline yet:
 
-The write starts inside the existing data rather than at EOF. XFS and
-ext4 reserve space for a whole new range at once, so a write starting
-at EOF fails without writing anything instead of returning a short
-count. If the write still fails with ENOSPC before storing any bytes,
-the test checks that the file is unchanged and reports notrun.
+- generic/816 checks the size after a buffered write runs out of space.
+  Fixed by "ntfs: trim the sizes after a short write" from Zhan Xusheng,
+  now in ntfs-next [2].
+- generic/817 runs fallocate, punch hole, collapse and insert range after
+  a buffered write that faulted. Fixed by patches 7 and 8 of the ntfs
+  delalloc series [3], at v3 and still under review.
+- generic/818 makes a short copy into a hole over freed blocks and checks
+  that no old data shows. Fixed by patch 10 of the same series.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+The tests need only xfs_io and one small helper, src/pwrite-short-copy.c.
+I ran them on ntfs-next at cluster sizes 512, 4096 and 65536, and with
+4096 byte sectors and clusters. On ntfs-next, which now has Zhan's fix,
+816 passes and 817 and 818 fail. With the delalloc series v3 on top all
+three pass. On XFS and ext4 (mounted with buffered_iomap), with 1k and 4k
+blocks, all three pass.
+
+[1] https://github.com/ntfsprogs-plus/ntfsprogs-plus
+[2] https://lore.kernel.org/r/20261127031053.3695758-1-zhanxusheng1024@gmail.com
+[3] https://lore.kernel.org/r/20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me
+
 ---
- tests/generic/816     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/816.out |  2 ++
- 2 files changed, 94 insertions(+)
+Changes in v4:
+- generic/817: write the last byte of each file before the failing
+  write. With Zhan's fix in ntfs-next, a failed write that moves the
+  initialized size is rolled back by zeroing its range, and 817 then
+  passed without the delalloc fixes.
+- Rewrite the commit messages in short paragraphs (Christoph)
+- Write the copyright lines in the fstests format, without the e-mail
+  address (Christoph)
+- Wrap the lines over 80 columns in common/rc, generic/816 and
+  generic/818, which changes nothing in what they do.
+- patch 4: add Baolin's Reviewed-by, given for all of v3
+- patches 3 and 4 and the cover: link to v3 of the ntfs delalloc
+  series. Zhan's fix for generic/816 is in ntfs-next now.
+- Link to v3: https://patch.msgid.link/20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me
 
-diff --git a/tests/generic/816 b/tests/generic/816
-new file mode 100755
-index 00000000..624b5373
---- /dev/null
-+++ b/tests/generic/816
-@@ -0,0 +1,92 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+#
-+# FS QA Test No. 816
-+#
-+# A buffered write that runs out of space part way must leave the file size
-+# at the end of the bytes it wrote.  Fill a small filesystem, free a little
-+# space again, and write more than that to a file in one write(2) that starts
-+# a little before the end of the file and goes past it.  Check that the size
-+# ends at the end of the old data or of the bytes the write returned,
-+# whichever is further, before and after a remount, and that the file holds
-+# the old data with the bytes written over it.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rw enospc
-+
-+. ./common/populate
-+
-+_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: trim the sizes after a short write"
-+
-+_require_scratch
-+_require_no_compress
-+
-+_scratch_mkfs_sized $((512 * 1024 * 1024)) >> "$seqres.full" 2>&1
-+_scratch_mount
-+
-+blksz=$(_get_file_block_size "$SCRATCH_MNT")
-+unit=$((blksz > 65536 ? blksz : 65536))
-+old=$((4 * unit))
-+len=$((32 * unit))
-+# The write starts inside the old data: a filesystem that reserves space for
-+# all of a new range at once, as XFS does, then still stores the part over
-+# allocated blocks and comes up short instead of failing with nothing written.
-+pos=$((old - unit))
-+file=$SCRATCH_MNT/file
-+
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x11 0 $old" -c fsync "$file"
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x33 0 $old" -c fsync "$SCRATCH_MNT/spare"
-+_fill_fs $((64 * 1024 * 1024)) "$SCRATCH_MNT/fill" "$blksz" 0 \
-+	>> "$seqres.full" 2>&1
-+rm -f "$SCRATCH_MNT/spare"
-+_scratch_sync
-+$DF_PROG "$SCRATCH_MNT" >> "$seqres.full"
-+
-+# One write(2) of $len bytes at $pos.  xfs_io prints the count
-+# the write returned, or the error when the write failed.  ENOSPC before the
-+# first byte is checked like a short write of zero bytes, any other error
-+# fails the test.
-+$XFS_IO_PROG -c "pwrite -S 0x22 -b $len $pos $len" "$file" > "$tmp.write" 2>&1
-+cat "$tmp.write" >> "$seqres.full"
-+written=$(sed -n -e 's/^wrote \([0-9]*\)\/.*/\1/p' "$tmp.write")
-+if [ -z "$written" ]; then
-+	grep -q "No space left on device" "$tmp.write" || \
-+		_fail "write failed: $(cat "$tmp.write")"
-+	written=0
-+fi
-+[ "$written" -lt "$len" ] || _notrun "could not run the filesystem out of space"
-+
-+end=$((pos + written > old ? pos + written : old))
-+errors=0
-+check_size()
-+{
-+	local size
-+
-+	size=$(_get_filesize "$file")
-+	[ "$size" -eq "$end" ] && return
-+	echo "$1: size $size after writing $written bytes at $pos"
-+	errors=$((errors + 1))
-+}
-+
-+check_size "after the write"
-+# shellcheck disable=SC2119 # the mount options argument is optional
-+_scratch_cycle_mount
-+check_size "after remount"
-+
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x11 0 $old" "$tmp.expected"
-+[ "$written" -gt 0 ] && \
-+	$XFS_IO_PROG -c "pwrite -q -S 0x22 $pos $written" "$tmp.expected"
-+if ! cmp -s "$file" "$tmp.expected"; then
-+	echo "file contents differ"
-+	errors=$((errors + 1))
-+fi
-+
-+# A write that failed before storing anything must not change the file either,
-+# but it did not test a short write.
-+[ "$written" -eq 0 ] && [ "$errors" -eq 0 ] && \
-+	_notrun "the write failed with ENOSPC before storing anything"
-+
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/generic/816.out b/tests/generic/816.out
-new file mode 100644
-index 00000000..a9d8f943
---- /dev/null
-+++ b/tests/generic/816.out
-@@ -0,0 +1,2 @@
-+QA output created by 816
-+Silence is golden
+Changes in v3:
+- generic/818: check discard in the options the scratch filesystem is
+  mounted with, as a whole option, so that nodiscard does not skip the
+  test and discard turned on by default does (Baolin)
+- generic/818: fail when a fill pass ends with an error other than
+  ENOSPC or does not run out of space, and when a sync fails (Baolin)
+- patches 1-3: add Baolin's Reviewed-by
+- Link to v2: https://patch.msgid.link/20261126-ntfs-reproducers-v2-0-7d5fa5a688b9@proton.me
 
--- 
-2.56.1
+Changes in v2:
+- common: pass -i in _mount(), so that it also reaches mounts with
+  MOUNT_OPTIONS or TEST_FS_MOUNT_OPTS set (Baolin)
+- common: count the size for _scratch_mkfs_sized in sectors of the -s
+  size when MKFS_OPTIONS gives one (Baolin)
+- generic/816: fail on write errors other than ENOSPC, and report "not
+  run" after the checks when the write stored nothing (Baolin); start the
+  write one unit before the end of the file, so that XFS and ext4 come up
+  short instead of failing with nothing written
+- generic/817: add Baolin's Reviewed-by
+- generic/818: check the helper's exit status and that the write returns
+  between one byte and the readable length; fill the filesystem with data
+  first, so that the hole gets blocks that held data; skip with the
+  discard mount option and with compression (Baolin)
+- all: the added lines pass shellcheck; variables in arguments are
+  quoted, and each line that keeps a warning on purpose (MKFS_OPTIONS
+  split into words, _scratch_cycle_mount without its optional argument)
+  has a disable comment with the reason
+- Link to v1: https://patch.msgid.link/20261125-ntfs-reproducers-v1-0-0cc67533d803@proton.me
+
+---
+Ernest Borowski (4):
+      common: add support for the ntfs driver
+      generic: check the size after a buffered write runs out of space
+      generic: test fallocate after a buffered write that faulted
+      generic: test a short copy into a hole of reused blocks
+
+ .gitignore              |   1 +
+ common/config           |   9 ++++
+ common/rc               |  58 ++++++++++++++++++++++--
+ src/Makefile            |   2 +-
+ src/pwrite-short-copy.c | 101 +++++++++++++++++++++++++++++++++++++++++
+ tests/generic/816       |  92 +++++++++++++++++++++++++++++++++++++
+ tests/generic/816.out   |   2 +
+ tests/generic/817       |  89 ++++++++++++++++++++++++++++++++++++
+ tests/generic/817.out   |   2 +
+ tests/generic/818       | 117 ++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/818.out   |   2 +
+ 11 files changed, 471 insertions(+), 4 deletions(-)
+---
+base-commit: 71641219a506ac62bfa231592394265ca812670e
+change-id: 20261125-ntfs-reproducers-d0e1b019061a
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
 
 
