@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796174332;
-	b=Iihy55Bq8RxNKqSDouxlnNiWHXnz6ijhRTMllITvtF/pdLw0VbcFBL7k0HUg4qlTd13w
-	 y6yUi7aumGAfQMJ3YJZnh4SYCd7PBsrLbqt5yJ4C6ioN3ZmNrKL09oz024Omq+3b5Lj9f
-	 +jrImgOKrWFZOPG7yTjNGLrmd80b+vHsj1YjsJof6xoJJNayDnacLQ2ahHAWmB4VHjEiF
-	 OEPi0wiXc/HpmBXFVbF0niMWgbo7ce6u3UZFoMHkcs+4lMa3ABxmZDp5CyA5rkp8mgzR0
-	 /A12ga53oIy3V7uEEZEudcG4m1xF95xg/4bpx9v5+Bj8A1cpvCBvhAagJjr8HaI09fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174332;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jCjZnSrnLa4mXcf9Ui2RgfsXhx1QFrFPd+HM8XmvpHY=;
-	b=Ut4/Bhnz6bjuQvivvSjVZFpNVUUkCvfWxaz3f3ZF8ms/RzKfwALNqR1vCfTOjhxIxjFN
-	 MR2Rk/5YplHBNQdxQrKzp/yiRsuXTtJ4OpsJNBc62X/upIkQ3OI8E5/G8ecklZiySvoNC
-	 LjTcghRs4J9tvTWAm9MYD3wythYrFKtS+JdUWe135DUj9V87eKQNghI99FcnB9prU/NZW
-	 FSzxW8yM7JZE0NvwxYaq6k/KhPuAAPKEt8Qs2X78xlexvAuNmKpQvMAEfqF7k0bE1iGx7
-	 V6W560v8ofmTatJyMN0xswFhiHbfckO7/TGqMwvbOE15bkSw7jB137px5iuhtnYxa5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMCKusir;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE0B606A31A
-	for <fstests@vger.kernel.org>; Wed,  2 Dec 2026 01:18:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMCKusir
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796174332;
-	b=k6D4E2zIuV8+Bk/BMKN15WmADKUmBxmw1kOujMu3hkhZy/DpDpi7R9OET9yPoVUh1D5Z
-	 oCkdB5NMXkuW/2naAIkcNawmgdCLIMKGYWCDeDY8WgMDrbSNvG4mf8nJ8EuMGV2kynL2I
-	 g04B5dkSXG96IcSWfK9d4TQSd2Hugi3vC6PrrHSD+KB3ti4keio5NdNURGhOJpMD2BvGj
-	 0+iSOG98yEaLrBwrmv39U4K80jn3hiVdWUvWQEEb0ptx9Aj6d9exUrDB1ldoJbypZyaKL
-	 sjdsqG6rV3Z0j7oRaYF0qsVQ/kl/bi8VGFoClIG6pyWla/ACGXZo/hqh3YFSXoFL1hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796174332;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jCjZnSrnLa4mXcf9Ui2RgfsXhx1QFrFPd+HM8XmvpHY=;
-	b=ZWtzIMMtmeyWRiBkUfFKh0g7FFojnCMMck0q4Nuc1egwfQbMSQmEmlnEg0B12Dun3eUI
-	 pv/XUhGzf0b9abIxHJJV8XAhk0MOrc1io7XHskxgShHXVsuZ47tN5q/OdSM/ziQ64iT8U
-	 xdOr+AbCkR9aqBC8BrffI0SlHodxaM4kxTvQaqP6oZGAmWG+/FHtLwTQd4MQd3XPtwciU
-	 yMJxp7fekdPIHzMtlsyHRmdFtuuBdTaKBZVuTIMDsnlOEgBEGsYiMdJQdsSp0CCg9Aokd
-	 7IUKfJqIqEM6wIiouWSB3PorJv0+ea9wrAx533twhgK/qZnl6vdZJhsIUBsGsdKvijg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245726;
+	b=o79IA87kwJ/4LMUAI+zIvmfpj11BepWpK2Jy3OXj0g9VN1SK5xAmvkJlJL+BceHsl9bn
+	 nuZSeLN51s7pIOKbkQ9+CCLfrt1cjnn6UlmmN2AXqpi6B4M7Ap2ZQOC5cQm0rPLdbURnF
+	 6Q5BfJQkn9VFLMqp/6fNrsLxWYPiZk3ulssqp8WECHRTSANT9MsefJZbiIm8lM7E0CTwQ
+	 kJtNNqJEkaxdlVGV9Cx8yCh1fPLLfO2iLEbfEBK/sIDIz68JP/aaj80K/VoOWGsdl4Nmi
+	 +zlATFOh4nR06gm6cC7bh0ldF2nC05SIMl/a4zQer6LLJnQCi3/vuvs/rlXJ8A6XY1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
+	b=bYGy8gwkB/jrjHmydMx/I39eO5eHqWb4PYlrXK9JI5IDWuLpNjQCTC4gxJ+CsEaGCTGe
+	 OxPE35Od49anYu+TjKRxYLMXzVC6SQSGF7r367AHn/oZgOMv+vXz6ZRcMkiAyripUALpn
+	 5BrYFj8Ivzg8nT/++ZKH5GvZvrREDpH/J9o8tkkbUAgNL/xNmcLZdvM4Wq6pDFpVjDodI
+	 4NDRvGX6z1OdcspVfGsfLNaLyw+pE5tZ9CSS0AcUDS8lJzh08qLDV8eG5hOK3tTfuAGvL
+	 q6tlTWxPrCDSvYhvCC64GupD2aYqUMc1TI4SlyztQNrIVm6cv4W3XMntw+WNh4L7/KA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMfYTpzA;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E13C01F00896;
-	Wed,  2 Dec 2026 01:18:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796174332;
-	bh=jCjZnSrnLa4mXcf9Ui2RgfsXhx1QFrFPd+HM8XmvpHY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aMCKusirttbZ2DxPVAHI99jr1RbttvY/QrMV3j8457szIpc7TivsO9u0Z7bMDQOmW
-	 1DyQTWU9mhGwItlwSKZjLdGEmZpp7d0UFBBBmAQdCSspXTxnuupK6/JZhWS3E85LdO
-	 90ifzOaCK7G0VteHb3Gitf/7Uc9uqX7bAVmtK67Ku2KqWnfPvZnCv94w6b4UKDdRMY
-	 Qk5BLbXl5VpYDik97UqYd6gQSa+6/wm3VcZfh1R959HXFMFixJk/FIiz+GQMyMO4k0
-	 Yc1Vq1yBIBIsdq6uj1t8Fhg6oK2rz7tyzq8AthTM1JKXibio4A0V3mFaDAYoYbf9AR
-	 0WN/LAeSfrfNA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 400B34F19D;
-	Wed,  2 Dec 2026 01:18:48 +0000 (UTC)
-From: Karthick Kumaran via B4 Relay <devnull+karthickkumaran.asv.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:18:38 -0800
-Subject: [PATCH fstests] btrfs: test lost inode flag updates between
- writeback and fileattr_set
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EDA606A330
+	for <fstests@vger.kernel.org>; Wed,  2 Dec 2026 21:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17EDA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMfYTpzA
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-536c8f958d7so102983511cf.1
+        for <fstests@vger.kernel.org>; Wed, 02 Dec 2026 13:08:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796245725; x=1796850525; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
+        b=TMfYTpzAZJmETmWlGdKs9DEYAkJAgx674Z4754zpds9E0bDv1FqGaTTHM0i1b2i75p
+         IcK+XbImQtoUqyj0fMu3kZDQQxP9hfYoPetxbTIO3ESfiAvTgVc5O7JK2lVHK4ba3Y/A
+         c1tqg/Wq9DKeEdxrTkC9Pvf2uqYaX8dX+LyqiSV3kRhd+3No54OxYrmc3Gzphxa3L8rQ
+         pIErZ/ijSdCQt/vYgYpB7Izsci67q66hBLX1M8QLmT1zL/22O0PJZjV2zIHjsQ1s2Il2
+         FnsBonppPv8MaX0hg9h6fpu6JWxsx3ZE1uj2FGpsngKxVWCdvhDMepP3Qmo4MvRTt07S
+         IZIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245725; x=1796850525;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
+        b=2L6YYZ+hBABbAb6fengTMKhVx8HfwtPJyW3xc7zmzw9lUR1WFZPsOtiuYhGmeeL0xa
+         zijyWMvrEu26J03sftgNmPSNcS/ffqh7rio1fg2X9ao0hLpE4fGt3h12tEKyfC37vg8w
+         P7SPU9o5Z822Pv6AfZ1BVxrCHrFOvh72+74jYmtEHUnFyGi6830DeZQwmQkfKLxwWSKq
+         Z3a/56SO1iIuCdFQNbQL5QeVXcbdAdiw7tS+IqyR0WmGXyrM5JPPxYC5bT1BdrrXgqlF
+         lRy/Ev+N2mEt0vtf0SzFmJugZoYYa+e4Kx4WDIojdO7adPKX82ZRcb+U9lGShb2MPwfu
+         yPAQ==
+X-Gm-Message-State: APuU4Z/osn7lfkw4kyzPjYHIrQPyo8SwtPsW7XgwbCzRAS9C5qPqF6n8
+	VHMG58nS53prJPxOMdJIVHOak/lKb2y9/hCJ4cO+X5gYxizU1LN6dszvcc4wH+eP
+X-Gm-Gg: AZFdTZfrL9drf0dVH1iXwb0pQOS5zpn4Oehs0ZOTkjTggJQcJqpa+on4KRxqBQowdt0
+	2KmNpdrI741d8hCbE7zEFKa/gNcgiaqXdGu3xfaco4RmdRfv3sgN0pQ8z6ikL5P69v0sqJRxMqi
+	siQE3gj2i+q2IJpFoRcgqGgT712t3j/3ESQoRpEuq6lprrf6rpiGFMTBxcKU3En/QurK63qBkC/
+	f7pvXWHNnOkEWfXwfbxh9P3am9dcqacZs5bY7ugXRJ4FMT95LZfrWlwz5q/GHIShPGaGxKhNToh
+	6/f7nM3wMIcuJeJXOrBQzAAndGzkPN2UV8F0Omv/iLecMF9WpRJ3z1OSQeZm84y4AJMEkQryflF
+	DbN2GCnUy4yGSUTsYaxUlJ2zi58lPtcN7JdAUXZfAtWx2myRbR/aIMF/lw6lwlJGE69fx5vyxHe
+	O7aMt+ZFEJyTeJuMccLSnM9VQIb2oMNm+oH3DD6ONPsxVURLWp/RihfcqW8Vs4Y8OmNyy2EqL8A
+	bg4Y6Ub8MxXaDOCXX69I5H5660070ApeLrE09tIq4MLFAmq6XR3I4+uzG5jKopuyERA9A/9nTcx
+	HwgKFdJO1vxIH3wZvmdM2l5nbRem8M59Qje0GEjJ21eSnMaxuURiVDSjEJaH1sbBmgii+fTIgIf
+	1ZfBPWYxQBuvy2gNcC43xaeS6FAcRjLOD71hRxvbK
+X-Received: by 2002:ac8:59d4:0:b0:533:3af3:43b9 with SMTP id d75a77b69052e-55d76a1c9a7mr839115341cf.44.1796245724131;
+        Wed, 02 Dec 2026 13:08:44 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm360928166d6.37.2026.12.02.13.08.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 13:08:43 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: fstests@vger.kernel.org
+Cc: Zorro Lang <zlang@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] xfs: test that a remount keeps inode32
+Date: Wed,  2 Dec 2026 13:08:37 -0800
+Message-Id: <20261202210837.24902-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -83,269 +97,88 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-btrfs-nocompress-race-v1-1-347927b91ad0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MwQrCMBAFf6Xs2YUmpaX4K+Ihbl/qHkxkN4hQ+
- u8Gj8Mwc5DDFE7X4SDDR11r6RAuA8kzlR2sW2eKY1xCHAM/mmXnUqW+3gZ3tiTgaUsrJsGyzkK
- 97Srr9/+9UfYGb0738/wBCCyLtnAAAAA=
-X-Change-ID: 20261201-btrfs-nocompress-race-3da8e3ce685c
-To: fstests@vger.kernel.org
-Cc: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796174328; l=7968;
- i=karthickkumaran.asv@gmail.com; s=20261201; h=from:subject:message-id;
- bh=EF68WtTVf0rMaEDE5IRm0EqciH5xVhYgfeXZnwekZZg=;
- b=KBvamTaq5GVOFEZ6yqTwHADImsUER2b58DVA5aMNHw6kjpUlIkcmlo9Fd6a7UbP7agQ/ETK+A
- 1CXTSk6REs6BnH01Z/YfOjWiXAuLqt3I7N3feQ92e+4MFckqtd/wHYj
-X-Developer-Key: i=karthickkumaran.asv@gmail.com; a=ed25519;
- pk=HwK16Nrj8POCgNqn86RsHS7oXoo+y5CTJNTtHf95UBQ=
-X-Endpoint-Received: by B4 Relay for karthickkumaran.asv@gmail.com/20261201
- with auth_id=1715
-X-Original-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-Reply-To: karthickkumaran.asv@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+A remount that named neither inode32 nor inode64 switched an inode32
+mount to inode64.  Check the option that /proc/mounts shows after a
+remount with an unrelated option and after a read-only/read-write
+cycle, and check that remount,inode64 and remount,inode32 still switch
+the mode.
 
-Race FS_IOC_FSSETXATTR (toggling FS_XFLAG_NODUMP) against compressed
-writeback of data that passes the btrfs compression heuristic but does
-not compress, so writeback marks the inode NOCOMPRESS from a worker.
-
-Before the kernel fix, btrfs_fileattr_set() wrote back a stale copy of
-the inode flags and the NOCOMPRESS bit was lost in about 20% of the
-iterations on a 4 CPU VM.  The test checks that the file ends up with
-FS_NOCOMP_FL set and with the NODUMP value last set by the ioctl.
-
-Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- .gitignore                  |   1 +
- src/Makefile                |   2 +-
- src/btrfs_nocompress_race.c | 135 ++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/365             |  34 +++++++++++
- tests/btrfs/365.out         |   2 +
- 5 files changed, 173 insertions(+), 1 deletion(-)
+Fails on 7.4-rc4 ("remount,noatime: inode64") and passes with the kernel patch, https://lore.kernel.org/r/20261130001917.56901-1-evanfengff@gmail.com . Asked for by Christoph Hellwig in the review of that patch.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/.gitignore b/.gitignore
-index cdcfa06e1119..1dd67d1f9204 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -219,6 +219,7 @@ tags
- /src/truncate
- /src/t_btrfs_received_uuid_ioctl
- /src/btrfs_ioctl
-+/src/btrfs_nocompress_race
- /src/dio-read-into-mmap
- 
- # Symlinked files
-diff --git a/src/Makefile b/src/Makefile
-index a1fc38d88b8a..cb2356933137 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -37,7 +37,7 @@ LINUX_TARGETS = dirstress fill fill2 getpagesize holes lstat64 \
- 	fscrypt-crypt-util bulkstat_null_ocount splice-test chprojid_fail \
- 	detached_mounts_propagation ext4_resize t_readdir_3 splice2pipe \
- 	uuid_ioctl t_snapshot_deleted_subvolume fiemap-fault min_dio_alignment \
--	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof \
-+	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof btrfs_nocompress_race \
- 	xfs-exchange-to-dirty-eof xfs-swapext-reflink
- 
- EXTRA_EXECS = dmerror fill2attr fill2fs fill2fs_check scaleread.sh \
-diff --git a/src/btrfs_nocompress_race.c b/src/btrfs_nocompress_race.c
-new file mode 100644
-index 000000000000..7307b278ce62
---- /dev/null
-+++ b/src/btrfs_nocompress_race.c
-@@ -0,0 +1,135 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2026 Karthick Kumaran
-+ *
-+ * Race FS_IOC_FSSETXATTR against compressed writeback that marks the inode
-+ * NOCOMPRESS, and check that neither update of the inode flags is lost.
-+ *
-+ * usage: btrfs_nocompress_race <dir> [iterations] [file_kb]
-+ * exit: 0 no lost update, 1 lost update detected, 2 setup error
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/fs.h>
-+#include <pthread.h>
-+#include <stdatomic.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <unistd.h>
-+
-+/*
-+ * Random data alone is rejected by btrfs_compress_heuristic() and never
-+ * reaches mark_incompressible.  The heuristic samples 16 bytes every 256
-+ * bytes of each 128K chunk and says "compress" if the second half of the
-+ * sample equals the first half.  So copy each sampled 16-byte block of the
-+ * first 64K into the matching position of the second 64K: the heuristic
-+ * passes, but zstd can save only ~3K per 128K (less than one 4K block),
-+ * so compress_file_range() takes the mark_incompressible path.
-+ */
-+#define CHUNK (128 * 1024)
-+static void make_heuristic_bait(char *buf, size_t size)
-+{
-+	for (size_t c = 0; c + CHUNK <= size; c += CHUNK)
-+		for (size_t off = 0; off < CHUNK / 2; off += 256)
-+			memcpy(buf + c + CHUNK / 2 + off, buf + c + off, 16);
-+}
-+
-+static atomic_int stop;
-+static int cur_fd;
-+static int last_nodump;		/* last NODUMP value successfully set */
-+static unsigned long toggles;
-+
-+static void *attr_thread(void *arg)
-+{
-+	(void)arg;
-+	while (!atomic_load(&stop)) {
-+		struct fsxattr fa;
-+
-+		if (ioctl(cur_fd, FS_IOC_FSGETXATTR, &fa)) {
-+			perror("FSGETXATTR");
-+			exit(2);
-+		}
-+		fa.fsx_xflags ^= FS_XFLAG_NODUMP;
-+		if (ioctl(cur_fd, FS_IOC_FSSETXATTR, &fa)) {
-+			perror("FSSETXATTR");
-+			exit(2);
-+		}
-+		last_nodump = !!(fa.fsx_xflags & FS_XFLAG_NODUMP);
-+		toggles++;
-+	}
-+	return NULL;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (argc < 2) {
-+		fprintf(stderr, "usage: %s <dir> [iterations] [file_kb]\n", argv[0]);
-+		return 2;
-+	}
-+	const char *dir = argv[1];
-+	int iters = argc > 2 ? atoi(argv[2]) : 1000;
-+	size_t size = (argc > 3 ? atoi(argv[3]) : 256) * 1024UL;
-+	char *buf = malloc(size), path[4096];
-+	int lost_nocomp = 0, lost_user = 0;
-+
-+	int ur = open("/dev/urandom", O_RDONLY);
-+
-+	if (ur < 0 || read(ur, buf, size) != (ssize_t)size) {
-+		perror("urandom");
-+		return 2;
-+	}
-+	close(ur);
-+	make_heuristic_bait(buf, size);
-+
-+	for (int i = 0; i < iters; i++) {
-+		pthread_t t;
-+		unsigned int flags;
-+
-+		snprintf(path, sizeof(path), "%s/f%06d", dir, i);
-+		cur_fd = open(path, O_CREAT | O_TRUNC | O_RDWR, 0644);
-+		if (cur_fd < 0) {
-+			perror(path);
-+			return 2;
-+		}
-+		/* different data per file (not a sampled byte) */
-+		memcpy(buf + 32, &i, sizeof(i));
-+		if (pwrite(cur_fd, buf, size, 0) != (ssize_t)size) {
-+			perror("pwrite");
-+			return 2;
-+		}
-+
-+		last_nodump = 0;
-+		atomic_store(&stop, 0);
-+		pthread_create(&t, NULL, attr_thread, NULL);
-+		/* compress + mark NOCOMPRESS */
-+		if (fsync(cur_fd)) {
-+			perror("fsync");
-+			return 2;
-+		}
-+		atomic_store(&stop, 1);
-+		pthread_join(t, NULL);
-+
-+		if (ioctl(cur_fd, FS_IOC_GETFLAGS, &flags)) {
-+			perror("GETFLAGS");
-+			return 2;
-+		}
-+		if (!(flags & FS_NOCOMP_FL)) {
-+			if (lost_nocomp++ < 5)
-+				printf("iter %d: NOCOMPRESS lost (flags=0x%x)  <- ioctl overwrote writeback's update\n",
-+				       i, flags);
-+		}
-+		if (!!(flags & FS_NODUMP_FL) != last_nodump) {
-+			if (lost_user++ < 5)
-+				printf("iter %d: NODUMP=%d but user last set %d  <- writeback overwrote the ioctl's update\n",
-+				       i, !!(flags & FS_NODUMP_FL), last_nodump);
-+		}
-+		close(cur_fd);
-+		unlink(path);
-+	}
-+	printf("nocomp_race: iterations=%d ioctl_toggles=%lu lost_NOCOMPRESS=%d lost_user_update=%d => %s\n",
-+	       iters, toggles, lost_nocomp, lost_user,
-+	       (lost_nocomp || lost_user) ? "RACE REPRODUCED" : "no lost updates");
-+	return (lost_nocomp || lost_user) ? 1 : 0;
-+}
-diff --git a/tests/btrfs/365 b/tests/btrfs/365
+ tests/xfs/842     | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/842.out |  7 +++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100755 tests/xfs/842
+ create mode 100644 tests/xfs/842.out
+
+diff --git a/tests/xfs/842 b/tests/xfs/842
 new file mode 100755
-index 000000000000..ec3d48e9abe8
+index 0000000..fd0365c
 --- /dev/null
-+++ b/tests/btrfs/365
-@@ -0,0 +1,34 @@
++++ b/tests/xfs/842
+@@ -0,0 +1,44 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Karthick Kumaran
++# Copyright (c) 2026 Yifan Feng.  All Rights Reserved.
 +#
-+# FS QA Test No. 365
++# FS QA Test 842
 +#
-+# Race an inode attribute change (FS_IOC_FSSETXATTR toggling NODUMP) against
-+# compressed writeback of data that passes the compression heuristic but does
-+# not compress.  Writeback marks such inodes NOCOMPRESS from a worker thread,
-+# without the inode lock, while btrfs_fileattr_set() used to write back a stale
-+# copy of the inode flags, so one of the two updates could be lost.
++# Check that a remount which names neither inode32 nor inode64 keeps the
++# inode allocation mode of the mount.
 +#
 +. ./common/preamble
-+_begin_fstest auto compress attr
-+
-+_require_scratch
-+_require_test_program "btrfs_nocompress_race"
++_begin_fstest auto quick mount remount
 +
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: fix lost inode flag updates between writeback and fileattr_set"
++	"xfs: don't drop inode32 on a remount without inode32 or inode64"
++
++_require_scratch
++_exclude_scratch_mount_option "inode32" "inode64"
++
++# Remount with one option, then print which of inode32 and inode64
++# /proc/mounts shows.
++remount_and_show()
++{
++	local mode
++
++	_scratch_remount $1
++	mode=$(_fs_options $SCRATCH_DEV | grep -oE 'inode(32|64)')
++	echo "remount,$1: $mode"
++}
 +
 +_scratch_mkfs >> $seqres.full 2>&1
-+# Plain "compress" (not compress-force), so failed compression sets NOCOMPRESS.
-+_scratch_mount -o compress
++_scratch_mount -o inode32
 +
-+iterations=$((500 * TIME_FACTOR))
-+$here/src/btrfs_nocompress_race $SCRATCH_MNT $iterations 256 >> $seqres.full 2>&1
-+ret=$?
-+[ $ret -eq 1 ] && echo "lost inode flag update detected, see $seqres.full"
-+[ $ret -eq 2 ] && _fail "test helper setup error, see $seqres.full"
++# A remount with an unrelated option keeps inode32.
++remount_and_show noatime
++remount_and_show ro
++remount_and_show rw
 +
-+echo "Silence is golden"
-+status=0
-+exit
-diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
++# A remount that names inode64 switches to it, and inode64 is kept as well.
++remount_and_show inode64
++remount_and_show relatime
++remount_and_show inode32
++
++# success, all done
++_exit 0
+diff --git a/tests/xfs/842.out b/tests/xfs/842.out
 new file mode 100644
-index 000000000000..70cc2c64d767
+index 0000000..34e40a1
 --- /dev/null
-+++ b/tests/btrfs/365.out
-@@ -0,0 +1,2 @@
-+QA output created by 365
-+Silence is golden
-
----
-base-commit: 71641219a506ac62bfa231592394265ca812670e
-change-id: 20261201-btrfs-nocompress-race-3da8e3ce685c
-
-Best regards,
++++ b/tests/xfs/842.out
+@@ -0,0 +1,7 @@
++QA output created by 842
++remount,noatime: inode32
++remount,ro: inode32
++remount,rw: inode32
++remount,inode64: inode64
++remount,relatime: inode64
++remount,inode32: inode32
 -- 
-Karthick Kumaran <karthickkumaran.asv@gmail.com>
-
+2.39.3 (Apple Git-146)
 
