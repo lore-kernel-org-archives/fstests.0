@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245726;
-	b=o79IA87kwJ/4LMUAI+zIvmfpj11BepWpK2Jy3OXj0g9VN1SK5xAmvkJlJL+BceHsl9bn
-	 nuZSeLN51s7pIOKbkQ9+CCLfrt1cjnn6UlmmN2AXqpi6B4M7Ap2ZQOC5cQm0rPLdbURnF
-	 6Q5BfJQkn9VFLMqp/6fNrsLxWYPiZk3ulssqp8WECHRTSANT9MsefJZbiIm8lM7E0CTwQ
-	 kJtNNqJEkaxdlVGV9Cx8yCh1fPLLfO2iLEbfEBK/sIDIz68JP/aaj80K/VoOWGsdl4Nmi
-	 +zlATFOh4nR06gm6cC7bh0ldF2nC05SIMl/a4zQer6LLJnQCi3/vuvs/rlXJ8A6XY1A==
+	t=1796278995;
+	b=mb3F7BUoBw7ciJALGqge8yFp60tXlGldoY8jbd40rXGoltnkSqpzJ8sHlUg7AasWtSri
+	 SY3H/fsbqgOc0ULkSKcnKWrNUIKQl7iKme2I4ZEm5EC6GqboTsYjkj5FXBuk1EmNWMLsK
+	 J02yk7ra9t4IQNdZ0sRyALhjs9bW3FZdE/5qALhsKYD6yk9WUZI73eVyQAOVnJOFzRRSQ
+	 unEJrElpYr5mK7Uz379XcK8rvkZS9zRo2RMZgK1RNwSguFEzDlcCveZk3Ofg7JvjD1lYC
+	 drNMVGcft42QIi5xWCkZge9eepPO3XN6o9kWJVr5MqGWHXQIIj8vN01n+doTn/BJYDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245726;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
-	b=bYGy8gwkB/jrjHmydMx/I39eO5eHqWb4PYlrXK9JI5IDWuLpNjQCTC4gxJ+CsEaGCTGe
-	 OxPE35Od49anYu+TjKRxYLMXzVC6SQSGF7r367AHn/oZgOMv+vXz6ZRcMkiAyripUALpn
-	 5BrYFj8Ivzg8nT/++ZKH5GvZvrREDpH/J9o8tkkbUAgNL/xNmcLZdvM4Wq6pDFpVjDodI
-	 4NDRvGX6z1OdcspVfGsfLNaLyw+pE5tZ9CSS0AcUDS8lJzh08qLDV8eG5hOK3tTfuAGvL
-	 q6tlTWxPrCDSvYhvCC64GupD2aYqUMc1TI4SlyztQNrIVm6cv4W3XMntw+WNh4L7/KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278995;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=ry7jYSgEa2sPMIt0QssDHE0rjmkpo4ZAhm4hqKHVqtY=;
+	b=rEEjWFKebeCK/vXiEMXhqf9IqWjYo3sBbxxlaU6ubzTD9YrWgSkQ3wRGjWiIbmHrXDvn
+	 89F63xnHh2Bbd9WhBWJPBfHrR7CvAq0eF2nmfgoZTGEjWODB4kQvVDu09L0N/f/pp6lCX
+	 CEuNxYnhLC9Z+6iAkFdcCXfm1Wa6wm0jF2K2ufBEE7cdlNwJNbCBJDO2jB+qaOxCulKyD
+	 t7vQN8eio1qBtXvVn80TBDzxoN6IFQKFOoEqQXFr8ZeGr/USUpzdnWHh4wN3LKFF4uDYy
+	 VZj09+sco8k50mu53jilkWRmZz4+zhlfnjiMuMjOLYI02/kZzJVyMUNONwEHQmTBydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMfYTpzA;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kHS2kbp2;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EDA606A330
-	for <fstests@vger.kernel.org>; Wed,  2 Dec 2026 21:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17EDA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFF8606A322
+	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 06:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAFF8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMfYTpzA
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-536c8f958d7so102983511cf.1
-        for <fstests@vger.kernel.org>; Wed, 02 Dec 2026 13:08:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245725; x=1796850525; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
-        b=TMfYTpzAZJmETmWlGdKs9DEYAkJAgx674Z4754zpds9E0bDv1FqGaTTHM0i1b2i75p
-         IcK+XbImQtoUqyj0fMu3kZDQQxP9hfYoPetxbTIO3ESfiAvTgVc5O7JK2lVHK4ba3Y/A
-         c1tqg/Wq9DKeEdxrTkC9Pvf2uqYaX8dX+LyqiSV3kRhd+3No54OxYrmc3Gzphxa3L8rQ
-         pIErZ/ijSdCQt/vYgYpB7Izsci67q66hBLX1M8QLmT1zL/22O0PJZjV2zIHjsQ1s2Il2
-         FnsBonppPv8MaX0hg9h6fpu6JWxsx3ZE1uj2FGpsngKxVWCdvhDMepP3Qmo4MvRTt07S
-         IZIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245725; x=1796850525;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X7F6OGhaxFIbJChgtbhlCJqbHZDarVV0utr4U3Ec0xI=;
-        b=2L6YYZ+hBABbAb6fengTMKhVx8HfwtPJyW3xc7zmzw9lUR1WFZPsOtiuYhGmeeL0xa
-         zijyWMvrEu26J03sftgNmPSNcS/ffqh7rio1fg2X9ao0hLpE4fGt3h12tEKyfC37vg8w
-         P7SPU9o5Z822Pv6AfZ1BVxrCHrFOvh72+74jYmtEHUnFyGi6830DeZQwmQkfKLxwWSKq
-         Z3a/56SO1iIuCdFQNbQL5QeVXcbdAdiw7tS+IqyR0WmGXyrM5JPPxYC5bT1BdrrXgqlF
-         lRy/Ev+N2mEt0vtf0SzFmJugZoYYa+e4Kx4WDIojdO7adPKX82ZRcb+U9lGShb2MPwfu
-         yPAQ==
-X-Gm-Message-State: APuU4Z/osn7lfkw4kyzPjYHIrQPyo8SwtPsW7XgwbCzRAS9C5qPqF6n8
-	VHMG58nS53prJPxOMdJIVHOak/lKb2y9/hCJ4cO+X5gYxizU1LN6dszvcc4wH+eP
-X-Gm-Gg: AZFdTZfrL9drf0dVH1iXwb0pQOS5zpn4Oehs0ZOTkjTggJQcJqpa+on4KRxqBQowdt0
-	2KmNpdrI741d8hCbE7zEFKa/gNcgiaqXdGu3xfaco4RmdRfv3sgN0pQ8z6ikL5P69v0sqJRxMqi
-	siQE3gj2i+q2IJpFoRcgqGgT712t3j/3ESQoRpEuq6lprrf6rpiGFMTBxcKU3En/QurK63qBkC/
-	f7pvXWHNnOkEWfXwfbxh9P3am9dcqacZs5bY7ugXRJ4FMT95LZfrWlwz5q/GHIShPGaGxKhNToh
-	6/f7nM3wMIcuJeJXOrBQzAAndGzkPN2UV8F0Omv/iLecMF9WpRJ3z1OSQeZm84y4AJMEkQryflF
-	DbN2GCnUy4yGSUTsYaxUlJ2zi58lPtcN7JdAUXZfAtWx2myRbR/aIMF/lw6lwlJGE69fx5vyxHe
-	O7aMt+ZFEJyTeJuMccLSnM9VQIb2oMNm+oH3DD6ONPsxVURLWp/RihfcqW8Vs4Y8OmNyy2EqL8A
-	bg4Y6Ub8MxXaDOCXX69I5H5660070ApeLrE09tIq4MLFAmq6XR3I4+uzG5jKopuyERA9A/9nTcx
-	HwgKFdJO1vxIH3wZvmdM2l5nbRem8M59Qje0GEjJ21eSnMaxuURiVDSjEJaH1sbBmgii+fTIgIf
-	1ZfBPWYxQBuvy2gNcC43xaeS6FAcRjLOD71hRxvbK
-X-Received: by 2002:ac8:59d4:0:b0:533:3af3:43b9 with SMTP id d75a77b69052e-55d76a1c9a7mr839115341cf.44.1796245724131;
-        Wed, 02 Dec 2026 13:08:44 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm360928166d6.37.2026.12.02.13.08.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 13:08:43 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: fstests@vger.kernel.org
-Cc: Zorro Lang <zlang@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] xfs: test that a remount keeps inode32
-Date: Wed,  2 Dec 2026 13:08:37 -0800
-Message-Id: <20261202210837.24902-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kHS2kbp2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=ry7jYSgEa2sPMIt0QssDHE0rjmkpo4ZAhm4hqKHVqtY=;
+	b=kHS2kbp2UvwOqhfmWb3VhlYZr9oPG0McUdVaVpLufaf2t7yz50V7Aj3rRgcKXm
+	CLdUMj0MoAmSdOzLuAhnbzCs19fiLxhamWQq82d2iF1xgxSnGrq4iptphz/ueAUa
+	O4e8Hhao8iOMNZ3dBjT3hfStnuDYpUKNllLQmWrj3CWJ8=
+Received: from [IPV6:2409:8900:1fd9:2502:909d:3ac8:6e83:4036] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDHPqKwChFrvY0RLw--.6481S2;
+	Thu, 03 Dec 2026 14:22:41 +0800 (CST)
+Message-ID: <3f05bd62-a300-465f-82c2-263d3a8ae297@163.com>
+Date: Thu, 3 Dec 2026 14:22:39 +0800
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -97,88 +54,133 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] fstests: ntfs support and three buffered write
+ tests
+To: ernest.borowski.git@proton.me, fstests@vger.kernel.org,
+ Zorro Lang <zlang@kernel.org>
+Cc: ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHPqKwChFrvY0RLw--.6481S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AFyrAF1kCF1fGr13Cry3urg_yoW7WF4kpF
+	Z5Kr15tr4kJr17JFsakr47Xrn5Zw4fJay5JF1xWr9F9a1qqr47uw4jqrWUXr1DGryxWr4j
+	vF4rCas7GF1UArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UsJ5wUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hPNmGsRCrPD6wAA3H
 
-A remount that named neither inode32 nor inode64 switched an inode32
-mount to inode64.  Check the option that /proc/mounts shows after a
-remount with an unrelated option and after a read-only/read-write
-cycle, and check that remount,inode64 and remount,inode32 still switch
-the mode.
 
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-Fails on 7.4-rc4 ("remount,noatime: inode64") and passes with the kernel patch, https://lore.kernel.org/r/20261130001917.56901-1-evanfengff@gmail.com . Asked for by Christoph Hellwig in the review of that patch.
-Found and written with the help of an AI coding assistant.
 
- tests/xfs/842     | 44 ++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/842.out |  7 +++++++
- 2 files changed, 51 insertions(+)
- create mode 100755 tests/xfs/842
- create mode 100644 tests/xfs/842.out
+在 2026/12/1 20:18, Ernest Borowski via B4 Relay 写道:
+> This series lets fstests run on the ntfs driver in fs/ntfs and adds three
+> generic tests for buffered write bugs found in it.
+> 
+> Patch 1 adds FSTYP=ntfs for the kernel driver. Volumes are made with
+> mkfs.ntfs and checked with fsck.ntfs from ntfsprogs-plus [1]. Mounts pass
+> -i, so that mount(8) always uses the kernel driver.
+> 
+> Patches 2-4 add the tests. Each names its fix with _fixed_by_fs_commit.
+> None of the fixes is in mainline yet:
+> 
+> - generic/816 checks the size after a buffered write runs out of space.
+>    Fixed by "ntfs: trim the sizes after a short write" from Zhan Xusheng,
+>    now in ntfs-next [2].
+> - generic/817 runs fallocate, punch hole, collapse and insert range after
+>    a buffered write that faulted. Fixed by patches 7 and 8 of the ntfs
+>    delalloc series [3], at v3 and still under review.
+> - generic/818 makes a short copy into a hole over freed blocks and checks
+>    that no old data shows. Fixed by patch 10 of the same series.
+> 
+> The tests need only xfs_io and one small helper, src/pwrite-short-copy.c.
+> I ran them on ntfs-next at cluster sizes 512, 4096 and 65536, and with
+> 4096 byte sectors and clusters. On ntfs-next, which now has Zhan's fix,
+> 816 passes and 817 and 818 fail. With the delalloc series v3 on top all
+> three pass. On XFS and ext4 (mounted with buffered_iomap), with 1k and 4k
+> blocks, all three pass.
+> 
+> [1] https://github.com/ntfsprogs-plus/ntfsprogs-plus
+> [2] https://lore.kernel.org/r/20261127031053.3695758-1-zhanxusheng1024@gmail.com
+> [3] https://lore.kernel.org/r/20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me
+> 
+> ---
+> Changes in v4:
+> - generic/817: write the last byte of each file before the failing
+>    write. With Zhan's fix in ntfs-next, a failed write that moves the
+>    initialized size is rolled back by zeroing its range, and 817 then
+>    passed without the delalloc fixes.
+> - Rewrite the commit messages in short paragraphs (Christoph)
+> - Write the copyright lines in the fstests format, without the e-mail
+>    address (Christoph)
+> - Wrap the lines over 80 columns in common/rc, generic/816 and
+>    generic/818, which changes nothing in what they do.
+> - patch 4: add Baolin's Reviewed-by, given for all of v3
+> - patches 3 and 4 and the cover: link to v3 of the ntfs delalloc
+>    series. Zhan's fix for generic/816 is in ntfs-next now.
+> - Link to v3: https://patch.msgid.link/20261130-ntfs-reproducers-v3-0-11c111ad6b18@proton.me
+> 
+> Changes in v3:
+> - generic/818: check discard in the options the scratch filesystem is
+>    mounted with, as a whole option, so that nodiscard does not skip the
+>    test and discard turned on by default does (Baolin)
+> - generic/818: fail when a fill pass ends with an error other than
+>    ENOSPC or does not run out of space, and when a sync fails (Baolin)
+> - patches 1-3: add Baolin's Reviewed-by
+> - Link to v2: https://patch.msgid.link/20261126-ntfs-reproducers-v2-0-7d5fa5a688b9@proton.me
+> 
+> Changes in v2:
+> - common: pass -i in _mount(), so that it also reaches mounts with
+>    MOUNT_OPTIONS or TEST_FS_MOUNT_OPTS set (Baolin)
+> - common: count the size for _scratch_mkfs_sized in sectors of the -s
+>    size when MKFS_OPTIONS gives one (Baolin)
+> - generic/816: fail on write errors other than ENOSPC, and report "not
+>    run" after the checks when the write stored nothing (Baolin); start the
+>    write one unit before the end of the file, so that XFS and ext4 come up
+>    short instead of failing with nothing written
+> - generic/817: add Baolin's Reviewed-by
+> - generic/818: check the helper's exit status and that the write returns
+>    between one byte and the readable length; fill the filesystem with data
+>    first, so that the hole gets blocks that held data; skip with the
+>    discard mount option and with compression (Baolin)
+> - all: the added lines pass shellcheck; variables in arguments are
+>    quoted, and each line that keeps a warning on purpose (MKFS_OPTIONS
+>    split into words, _scratch_cycle_mount without its optional argument)
+>    has a disable comment with the reason
+> - Link to v1: https://patch.msgid.link/20261125-ntfs-reproducers-v1-0-0cc67533d803@proton.me
+> 
+> ---
+> Ernest Borowski (4):
+>        common: add support for the ntfs driver
+>        generic: check the size after a buffered write runs out of space
+>        generic: test fallocate after a buffered write that faulted
+>        generic: test a short copy into a hole of reused blocks
+> 
+>   .gitignore              |   1 +
+>   common/config           |   9 ++++
+>   common/rc               |  58 ++++++++++++++++++++++--
+>   src/Makefile            |   2 +-
+>   src/pwrite-short-copy.c | 101 +++++++++++++++++++++++++++++++++++++++++
+>   tests/generic/816       |  92 +++++++++++++++++++++++++++++++++++++
+>   tests/generic/816.out   |   2 +
+>   tests/generic/817       |  89 ++++++++++++++++++++++++++++++++++++
+>   tests/generic/817.out   |   2 +
+>   tests/generic/818       | 117 ++++++++++++++++++++++++++++++++++++++++++++++++
+>   tests/generic/818.out   |   2 +
+>   11 files changed, 471 insertions(+), 4 deletions(-)
+> ---
+> base-commit: 71641219a506ac62bfa231592394265ca812670e
+> change-id: 20261125-ntfs-reproducers-d0e1b019061a
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-diff --git a/tests/xfs/842 b/tests/xfs/842
-new file mode 100755
-index 0000000..fd0365c
---- /dev/null
-+++ b/tests/xfs/842
-@@ -0,0 +1,44 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Yifan Feng.  All Rights Reserved.
-+#
-+# FS QA Test 842
-+#
-+# Check that a remount which names neither inode32 nor inode64 keeps the
-+# inode allocation mode of the mount.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick mount remount
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"xfs: don't drop inode32 on a remount without inode32 or inode64"
-+
-+_require_scratch
-+_exclude_scratch_mount_option "inode32" "inode64"
-+
-+# Remount with one option, then print which of inode32 and inode64
-+# /proc/mounts shows.
-+remount_and_show()
-+{
-+	local mode
-+
-+	_scratch_remount $1
-+	mode=$(_fs_options $SCRATCH_DEV | grep -oE 'inode(32|64)')
-+	echo "remount,$1: $mode"
-+}
-+
-+_scratch_mkfs >> $seqres.full 2>&1
-+_scratch_mount -o inode32
-+
-+# A remount with an unrelated option keeps inode32.
-+remount_and_show noatime
-+remount_and_show ro
-+remount_and_show rw
-+
-+# A remount that names inode64 switches to it, and inode64 is kept as well.
-+remount_and_show inode64
-+remount_and_show relatime
-+remount_and_show inode32
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/xfs/842.out b/tests/xfs/842.out
-new file mode 100644
-index 0000000..34e40a1
---- /dev/null
-+++ b/tests/xfs/842.out
-@@ -0,0 +1,7 @@
-+QA output created by 842
-+remount,noatime: inode32
-+remount,ro: inode32
-+remount,rw: inode32
-+remount,inode64: inode64
-+remount,relatime: inode64
-+remount,inode32: inode32
--- 
-2.39.3 (Apple Git-146)
+The v4 changes look good to me.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
