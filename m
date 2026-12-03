@@ -1,90 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295220;
-	b=Y+7ZEQL4xfZSkXSXe81MTNpS62SQf/T41igHLZ3NCxnnpg7UHbTCl7otpnj/xse3YIMo
-	 JboGTp2AZdJzo+vqSP3+l4Tk0QrWmL6BsoLiH2up9qi6eLJXNAYvlwCAzZQDPxlTA5P36
-	 YwjWlvY17sdrWG2YNBcQKO371ixFO9RTAG1sxlzaHe4BIppNkSrQR54AUiPLUL/z9jJZO
-	 7XsHchDTbSQUurOaSaiaZjqsfvhJgKpMV8sPuFVCZHGJiSnkOulm53cPL7hWtC1KwnPBI
-	 4YSctUgYPFkh/3ROkM4/XUS//D0MCiTPA1Hox9FpS+JrZCZS6p2z1utB4jXFjWvH3dA==
+	t=1796298754;
+	b=nLlT/d/VC/98LEjCHQwgM7bNnBQaqCpox0kechbd/G9QXH+nho/ifuG3DvtdDi6IOBue
+	 SRj3y+lWVMCOOnAfgiql6OIY01EPmfdEcda9Ew35ncOXJhhbJR/gv31JROfu19dN85aGo
+	 gLGZe24ShARcP8wXMMhkgioAxWpzuWV0ieDiuopbN7GP7uSLzq2AfymgO42B/kQkAn8p7
+	 kTY81PVIkyQ/bzWxWLym1fMKJUKwajk1vDz1iDj0nBYi5Bo5fPMKHbhdp2vilSBba22//
+	 LQg9O1PzpR4YX508JFOwQGXkvaoKGvVHaG/XVI10Y0rQ+UtO52RX1vjfjUfPQPwYWFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CxKm6zqn1UcYkZGA2K9y+SmgYidjRSCGlCftjccqFAc=;
-	b=Vx6R9Jzk7szW6J4XOHgVUb0WqTokpekgOsEUcfUuPnVvDL8wLiZ6VEaSNY9duMXVT0Ix
-	 zkf3p24yI/5bjx+kzs29agjSL8IOTZ2e5khHzcvx6ScrstpT92h8kZejC2wLQ3RykQji7
-	 1vLfGj1q0REX+8ButlnHgBgXLz2NYGAZpXZR6zhV/dXcIHCePKOFhyhPHAG+YmBwE4XDb
-	 bn9C7NP5hmLHp80fCJ0ORqfV1AE+zJUxhRKw3OgJk9oSt8JQRIxuyYO5D3gzRn0de+K6Z
-	 mayrh2Vmcje24E1h6wAy64V8oXdJEnlXnoIQtnVR0352kfoWspQ4UWi3fR/QNei6BYg==
+	bh=I/PBOhVav5WA76KeVjLooE87+EOWGSv/KUzaPdN6gdY=;
+	b=yQ3SUZXWxvyvzO2hGrXgjPm68Nt05mwPIV9uRFitHjmhmyQilKZr0ftH3lIIGi1UfGYl
+	 3n6tZxzuzFZHcL3xMOnUxa+IASw9Gt+dyTPVSMk2r7JQtZj8TQ1cNnD1Xf1FbxzyTAyg7
+	 KwNyR5NgtSsDo3pSpQgTeDugAc9He6Tk9xZxiAAj33mrTzL82vKUyfZA/40km8731bqjD
+	 93AIokV55eRAVXeBt7q6fGPKfsxYJxwtf/FL77yTQXIBXEjuwV6zCmCcn7UNpx4wB77DM
+	 l+V/1x9hZXyfgVGGtqB6btZjQaqDJ9drcGQcadC/XH2PqXVmJJrz25ZUVejARlAM24w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="a+N0/QBg";
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjSyJmuz;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB68606A32C
-	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 10:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB68606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FCE606A33D
+	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 11:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FCE606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+N0/QBg
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so8984599a91.0
-        for <fstests@vger.kernel.org>; Thu, 03 Dec 2026 02:53:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjSyJmuz
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso3199444a91.1
+        for <fstests@vger.kernel.org>; Thu, 03 Dec 2026 03:52:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796295220; x=1796900020; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796298754; x=1796903554; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CxKm6zqn1UcYkZGA2K9y+SmgYidjRSCGlCftjccqFAc=;
-        b=a+N0/QBg2JX7qwqWQW+flGtwKC7/JtD2QuxYReQwOpxSxW49z4KrUH8kw/a0swNDED
-         HG8B6DtC44KFtTTLNYLFliLHwPLknje6Q40l2l/2Ot5Kmo1OpP3Z3eyOdLw2oaZ/6I1s
-         uYTxcOVX/Dga/EIvaizl/lzZt38VJFwbeDIdZl381Aum1YuHtK6jT45aLBwoq/M5/hqD
-         BCihoYpG4ynqWjDkUKq6Cae1oejMl89b0N/v+X2jHeSwwkxj0cZjWUr2dJTsuG8B0Gel
-         gZU5Ny2vMnNs009qABKzOk/adeNjs9YyPdJg510RcWDzdgtWOsn0g7DpOF1q+PV3UfIy
-         OQvA==
+        bh=I/PBOhVav5WA76KeVjLooE87+EOWGSv/KUzaPdN6gdY=;
+        b=bjSyJmuz6Qh3NRDpT0kQHyweZPxVL5taZ9sTiizdzo+ev6HErkVEQWQ4Qr37A7gkmd
+         riJ/i9d1ITeSizN1HY9zA/jc3vHIFxydFoaKOmxOijpSig6HuT/osFdMaWtxIPE8yv9Z
+         uLNNzd/PnWfUdnMrzMGMSQ8W/GHTWQOLjHAAxZZQse5wh1dSeCAy1nFudBhATLAMndi0
+         TPNqTdMjsKdguI2RG5xUsZr8jiutGZospulZPzuxWCdCD4AuRc2ornre1yc8iwduCNCJ
+         hpS+As+soAHurizohHfbjAB2EgbsZjiwPtP6Rnzcbpgc60KzdSnKcfzCNsl1WoSXaTuD
+         fcQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295220; x=1796900020;
+        d=1e100.net; s=20260707; t=1796298754; x=1796903554;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CxKm6zqn1UcYkZGA2K9y+SmgYidjRSCGlCftjccqFAc=;
-        b=XlJEk/pMnTEB6oIvIwKwEnl8bFONKHX5uLTWxW/kGmF7B2nbf8c1wlvvui7GujWZ2j
-         FC10M1zL2JzOS4wtw6rquDa3vyWDBVNDRDHHgxERtv5yG4kK7D4bQ9mUXErFcYK2M57s
-         kH6bLzYsVNwNb303uWAYSwB7A3LTKg458pimWojGzeAlzZmcjrlomBfVXM61axGl4nis
-         ahmL04/fSYtPlPmSG9gIXi+p+v67GVsacI+7wDCVVUjAkkRWUEVF+nwg8DuR37k9ThfG
-         prqHFpISHvTnFvM+TXjQQ6j9iuUCij0pkZuhP4F7YUHOXmhuEBbVso3Fx/MS0KEET5MI
-         rGzA==
-X-Gm-Message-State: APuU4Z/FTXmZqUCFh5shVGrITS7l9dHj/cnvKVJgZoeTXAyU885UNcaa
-	CupANyTDuxM8aYoCDnR/3QtBSJAhdpNle79fhwpt0wxijtiT0gdjsO/EcpUyqQ==
-X-Gm-Gg: AZFdTZc2xMe6iXFcuyJE860Ifa41SNlsaE4BnU3uvIFaGd5EUuocSuGhddpO03C7eGP
-	QJOkMryfo+epsTYSqO9qJ222vGwhewruEzZmVOUQJCZHAyUI5OeK5MeVmUhHvOSPWfSOpcmtPMP
-	GIgP7+xM/AzqWFxyTH40Vy3tiTHn6+iVImFqyw4GS/vowH+ncxqaZjukAmGdJkfV52Klwh/xmls
-	bRIWXbcCLwaQclXTPeD1ohsGXuSf2leO7SZgTqLJG0KjP50PLejrISmp+Sk4UcejIKHTCvYy4+q
-	for0ai/5BPxw/v789eTJYmW9zFnSPqIdnF/OTmQ8a9voeblHefLC7ve+3FPNFOlWunTfX04OqLC
-	O+z5JYNMBXzclx40Tdsk0ohN5ZtuTGTBKM/+nxOMuLkJom06aF/QBx7xDGdqnx8Vzy0+O1SQE00
-	vKkHlyvTwZkh+6cmNAtfiUPosH+kpNNZIQLV2qcfqqyKe1gTtI3ggySoDfBL94IeL5sA7g0r/It
-	tGa+iNsuFvk6npNIpG1ATFEFIb4a5tVrAnsH4LxzpKnyAUYXJLGC3DqOiijKpkd+unCPIhnN8yb
-	072w63mJHcuVugqMQorErjx66CGmQiYyI4Knodg=
-X-Received: by 2002:a17:90b:3891:b0:3b4:127a:2bc2 with SMTP id 98e67ed59e1d1-3b41c8d9bfamr42943711a91.14.1796295219545;
-        Thu, 03 Dec 2026 02:53:39 -0800 (PST)
+        bh=I/PBOhVav5WA76KeVjLooE87+EOWGSv/KUzaPdN6gdY=;
+        b=YuP6CjVK7q2UJ4bH3CTlluN3q5yoryAvddSsIoY1SvnG6F2MCLzpl1cNqgSzG74Cw6
+         wgEG5YkBMh+HnrmFgSSWZGT9xeBUwCHVzUCCgEWYy94mYgUlhf9+OvlSiu1RV6ioefkP
+         495Z+IjXjbqms6YxL2brGETn3nBw0l4YKM7FwszB6bZzUhUh7LBfYH5gNqLPms5C3X7h
+         9g09P8n81hZfF+3ATiWbA2DhEluqOCsJLiWkFdBDXz1d2Kj0vdD8tb7dsaH/0bUBxpJu
+         jaef5ahns43PYRxKHgCI/OyTBwS3560A0oxXUMqT+LkeVEeF2hgeTp38OxujAQ6aqpcl
+         QmWg==
+X-Gm-Message-State: APuU4Z8tWz0kGcsPQMmeWlrT24rZFIR7NO5kGzm/tUqrk/sP9/PMsY/W
+	U5Psyd2mrFCEqx6lHBa7Sfppe1xv17aJAbLQCD5Gk1wpWAsS+ZSAiLeSaWLO4A==
+X-Gm-Gg: AZFdTZdUKBPMHLcS+Trv/HeffOaZA98c3iK+FAtzXmvOvvrtCe0axG6Iw/mBCAIcOIj
+	14+iB9+AeesanJvX49dvj6P1x8omA1BDEln/Yb2CfBzfhPgNwbQ2F2veErBr3WUqy+R7lwjrsee
+	iOtl+49aDgHRELGGroQYKW+VqMrbGaNAU0AkKmNM08FEVkyJU0tP+quA6QqpF83NEPvyRcOtGLr
+	UmwHuO9t7Np13stmlEHnYH3eF1l7tL/1WjaWm7k9EHgCcQWBx/K3gL82Cb01tWDpDCjcLexH8Ye
+	s+iRPmT383oVE60NYQ6EvJvcvvkkDo0+5/BRcZ3YhrYQSUonkfWyKmaszc3+56o57iP8IAjkPaH
+	4+DEAznqddC8q4QzWms1akd8oliDV70ei2GDGIQScr6Nr9kZEOdIIbKKFjP+BIwkVndkipAN2ld
+	RxHjm3xjdfL7YWFwMVTIXPg/i9SNlnKRnh8XGERdyl+f1/LtMvdTMmocQDu51P2E4Ge7Gx66fTU
+	tNhkwM+My3EHSjXUNldEUf8AqYQ60WvpYpyCekWArcJuaBgdCrhboLOSNEp4NjD3LMjFvs5QzyB
+	yb/h4S4ko14edJ9ktf7SACl/8a/+gCemSQiylww=
+X-Received: by 2002:a17:90b:1d03:b0:3ab:31e6:12fc with SMTP id 98e67ed59e1d1-3b41c5574f0mr44461103a91.0.1796298753587;
+        Thu, 03 Dec 2026 03:52:33 -0800 (PST)
 Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784e74esm3862724a91.6.2026.12.03.02.53.36
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fe711sm30960221a91.1.2026.12.03.03.52.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 02:53:39 -0800 (PST)
+        Thu, 03 Dec 2026 03:52:33 -0800 (PST)
 From: Ding Feng <dingf3ng@gmail.com>
-To: fstests@vger.kernel.org
-Cc: zlang@kernel.org,
-	hch@infradead.org,
-	jack@suse.cz,
-	dennylin0707@gmail.com,
+To: zlang@kernel.org
+Cc: fstests@vger.kernel.org,
 	linux-ext4@vger.kernel.org
-Subject: [PATCH] generic: test that insert range respects RLIMIT_FSIZE
-Date: Thu,  3 Dec 2026 18:53:30 +0800
-Message-ID: <20261203105330.65937-1-dingf3ng@gmail.com>
+Subject: [PATCH v2] generic: punch a hole past EOF over preallocated blocks
+Date: Thu,  3 Dec 2026 19:52:29 +0800
+Message-ID: <20261203115229.50163-1-dingf3ng@gmail.com>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
@@ -97,97 +94,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-FALLOC_FL_INSERT_RANGE grows a file by the length of the range, so it
-must fail with EFBIG once the new size would exceed RLIMIT_FSIZE, as
-truncate and extending fallocate do (generic/394, generic/228). XFS
-refuses such an insert; ext4 checks only s_maxbytes and grows the file
-past the limit.
+Blocks that fallocate(FALLOC_FL_KEEP_SIZE) allocates past EOF should be
+freed by a later FALLOC_FL_PUNCH_HOLE over them; fallocate(2) says whole
+blocks in the range are removed. XFS and tmpfs do so. ext4 returns
+early for a hole that starts at or past i_size and leaves them allocated.
 
-Start from a 2-block file: inserting one block under a 2-block limit
-must fail and leave the size unchanged, and the same insert under a
-3-block limit must succeed.
+Write one block, preallocate 16 blocks with KEEP_SIZE, punch the 15
+blocks past EOF, and check with fiemap that no extent is left there, and
+that the size and the data below EOF are unchanged.
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
 Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
-Tested on v7.4-rc5, x86_64 under QEMU:
+v2, from the Sashiko review [1]:
+- Look for extents past EOF with fiemap instead of reading st_blocks,
+  which also counts xattr and extent tree blocks.
+- Size the write, the preallocation and the punch in file blocks, and
+  skip the test when falloc -k allocates nothing past EOF.
+- Remove the test file on exit.
+- Renumbered to 811: 810 is "generic: test that insert range respects
+  RLIMIT_FSIZE".
 
-  ext4  fails: the insert under the 2-block limit succeeds, size 3
-  ext4 with "ext4: check RLIMIT_FSIZE in insert range" [1]  passes
-  xfs   passes, with and without that patch
+On v7.4-rc5, x86_64 under QEMU, it fails on ext4 (an unwritten extent
+stays past EOF), passes with v2 of "ext4: punch hole beyond i_size",
+and passes on XFS with and without it.
 
-[1] https://lore.kernel.org/all/20261116185810.82581-1-dennylin0707@gmail.com/
+v1: https://lore.kernel.org/all/20261203091452.74081-1-dingf3ng@gmail.com/
+[1] https://lore.kernel.org/all/sashiko-outbox-247464@kernel.org/
 
- tests/generic/810     | 46 +++++++++++++++++++++++++++++++++++++++++++
- tests/generic/810.out |  6 ++++++
- 2 files changed, 52 insertions(+)
- create mode 100755 tests/generic/810
- create mode 100644 tests/generic/810.out
+ tests/generic/811     | 52 +++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/811.out |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100755 tests/generic/811
+ create mode 100644 tests/generic/811.out
 
-diff --git a/tests/generic/810 b/tests/generic/810
+diff --git a/tests/generic/811 b/tests/generic/811
 new file mode 100755
-index 00000000..25f5ece4
+index 00000000..b8ec6a2e
 --- /dev/null
-+++ b/tests/generic/810
-@@ -0,0 +1,46 @@
++++ b/tests/generic/811
+@@ -0,0 +1,52 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Ding Feng.  All Rights Reserved.
 +#
-+# FS QA Test No. 810
++# FS QA Test No. 811
 +#
-+# Check that FALLOC_FL_INSERT_RANGE respects RLIMIT_FSIZE: an insert range
-+# grows the file by its length, so it must fail with EFBIG when the new size
-+# exceeds the limit, and leave the file size unchanged.
++# Punch a hole past EOF over blocks preallocated with FALLOC_FL_KEEP_SIZE
++# and check that the blocks are freed while the size and the data below
++# EOF stay unchanged.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick insert prealloc
++_begin_fstest auto quick punch prealloc
++
++# Override the default cleanup function.
++_cleanup()
++{
++	cd /
++	rm -f $tmp.* $file
++}
 +
 +_fixed_by_fs_commit ext4 xxxxxxxxxxxx \
-+	"ext4: check RLIMIT_FSIZE in insert range"
++	"ext4: punch hole beyond i_size"
 +
 +_require_test
-+_require_xfs_io_command "finsert"
++_require_xfs_io_command "falloc" "-k"
++_require_xfs_io_command "fpunch"
++_require_xfs_io_command "fiemap" "ranged"
 +
 +file=$TEST_DIR/$seq.file
++bs=$(_get_file_block_size $TEST_DIR)
 +
-+# Insert range works in whole file blocks, and ulimit -f in 1 KiB units.
-+unit=$(_get_file_block_size $TEST_DIR)
-+[ $unit -lt 4096 ] && unit=4096
-+
-+# Run "finsert 0 $unit" on $file under an FSIZE limit of $1 units.  SIGXFSZ is
-+# ignored so that the call fails with EFBIG instead of killing xfs_io.
-+insert_under_limit()
++# Print the extents of $file in [$bs, 16 * $bs), holes left out.
++extents_past_eof()
 +{
-+	bash -c "ulimit -f $(($1 * unit / 1024)); trap '' SIGXFSZ; \
-+		$XFS_IO_PROG -c 'finsert 0 $unit' $file"
-+	echo "size: $(($(stat -c %s $file) / unit)) units"
++	$XFS_IO_PROG -c "fiemap $bs $((15 * bs))" $file | tail -n +2 | grep -v hole
 +}
 +
 +rm -f $file
-+$XFS_IO_PROG -f -c "pwrite -S 0x61 0 $((2 * unit))" $file >> $seqres.full
++$XFS_IO_PROG -f -c "pwrite -S 0x61 0 $bs" -c "falloc -k 0 $((16 * bs))" \
++	-c fsync $file >> $seqres.full
++[ -n "$(extents_past_eof)" ] || _notrun "falloc -k allocated nothing past EOF"
++before=$(md5sum < $file)
 +
-+echo "Insert one unit into a 2-unit file under a 2-unit limit. This should fail."
-+insert_under_limit 2
++$XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
 +
-+echo "Insert one unit into a 2-unit file under a 3-unit limit. This should succeed."
-+insert_under_limit 3
++extents_past_eof
++[ $(stat -c %s $file) -eq $bs ] || echo "size changed to $(stat -c %s $file)"
++[ "$(md5sum < $file)" = "$before" ] || echo "data below EOF changed"
 +
-+# success, all done
++echo "Silence is golden"
 +status=0
 +exit
-diff --git a/tests/generic/810.out b/tests/generic/810.out
+diff --git a/tests/generic/811.out b/tests/generic/811.out
 new file mode 100644
-index 00000000..7542704d
+index 00000000..cf30f69b
 --- /dev/null
-+++ b/tests/generic/810.out
-@@ -0,0 +1,6 @@
-+QA output created by 810
-+Insert one unit into a 2-unit file under a 2-unit limit. This should fail.
-+fallocate: File too large
-+size: 2 units
-+Insert one unit into a 2-unit file under a 3-unit limit. This should succeed.
-+size: 3 units
++++ b/tests/generic/811.out
+@@ -0,0 +1,2 @@
++QA output created by 811
++Silence is golden
 -- 
 2.55.0
 
