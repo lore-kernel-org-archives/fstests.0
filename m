@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327438;
-	b=mn+xg0huFHQbEvtmtimCIQC88R0oLc3TqMBbbTwMDYcet7Vl6wlNGj/JOngNGVwJEcd8
-	 hm8gC4tqT93AhCLq/v84QfIvVtdehkt5mzGiMtT2LXePFs4OoXjvqLnKAqureQ/Um8MTF
-	 DSNs+Ab0LQCvjoXcBeKwELYsxCxU6OIUHkKzkM+sW5ANtYnpLlxnNQiLXIdkT8ShE7Fdh
-	 i2tC8uShpqr6Z6UrGRlXsDvN+g9ekluQi+ILjY0es66lC0YP+bO4/lyhzptScKZheBiKh
-	 BVlDOkyNf74+1QsnKht806r+mQR2ZAvJ0as7ruL7q3lwhzfWDzFhfHgGwzf37cYjpMQ==
+	t=1796338337;
+	b=q0aLMVhVydgmqlZVg2BkqbZxPtw3BvKZEAvS5W2WWcZ7Ts8aaABBQpuIDBfy2n6J8sHU
+	 +Z0JvNe9mZ37Sd5q/IhqEhcrzrZy5na2ehMN55Trxcr3i/UAeEPkevSg1v1gg1bL07tQj
+	 9n9VBoH4LQCmCQKtxLOOP4rxpVYpoNs+nRPQpDNTqPL9vSIyx5PXbwp7VrYKS0sTR4lnw
+	 Kp+CtUzu8ckTkxL6e++IAos9iGUZSVMJVKCzV/Lrjur6nSFOq1lXus/mU+JxQvY5MfxRs
+	 7owIX47++dWRwunGy5jZK/3QIgTEqkqgCC9ZcIDurqdesBtFLq6eFg83Tp7/XSXOXFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327438;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D7Moe6o12co/egQNRIAI2DfQ9otLJn1fVBkcz5xqTZE=;
-	b=eoBgTyznmbtpKs4gu09SA+unjCRk+Iok03SlgiZmj1RwsfxtjavtirFSuMW0JOorLb2K
-	 og31P9vHnTQwp3PCNzei7aw2cTuHiON/Q5CZLXjP1L/HjS9aA2DoLKo5fpoOe/XuwDdw0
-	 YUasrO+SSxyfGxWxWOCeDzP6skiL2/AMb+REs5Z/sjgPqW/vRVGOWPyIlNite7f+it6q2
-	 I7QDUj1SrK6VwS6E7dPYaFX2qcaRo9zwLF20ZCvLUNj9gP2Z3MBJlUj9XOdlPC8KQn0a8
-	 rkp5lbrQ9hzJGNnEukj0l+pJBKNkyMhos8S6ckr09ZIog/pJE9KCOlRVyOa0GNcV93w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vqnHbyg/MUJwO2U5lDKwN2g7FcKuCuzs/i5IXsJf64s=;
+	b=MF+BRjBx1/9+OTa2/yExkPFCL873VHtbZu5CV8DRwCBKjBr/gdwmJght7GQefwlXtCt1
+	 3n7sKKRxXuTee+HO75MPgV+cuP4wpYPraMftWDj8RO2KPCHypquSwEYiDTTt0FEu3U34V
+	 /Lzv7w09tTceb9g38kHe+0SvNzCXRPD2RMjeqXskbzWLzy+1nJq2dbH0O0SWg7FnzHWiu
+	 mwZ5TaYzFdH2xFF2INpVg/Tloh8pz5l+dvYjv262yqxjQkiUEkEcj0HhBnZ6a4vVLMMoZ
+	 aFasbYM2Z7oe+9x+gtst2Kh+u/mKD3Wdkn6D1YjhBhm8uIKDDE+JuGEblG4JMJajS2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8GB2njA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNCRc+py;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D198A606A32C;
-	Thu,  3 Dec 2026 19:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5534606A32C
+	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 22:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5534606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8GB2njA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95BDB1F0092C;
-	Thu,  3 Dec 2026 19:50:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327438;
-	bh=D7Moe6o12co/egQNRIAI2DfQ9otLJn1fVBkcz5xqTZE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h8GB2njA8Hx9EbAx7PxfKY0wSvnz4383IHjM3u/VH8FrXV+j7Y2hOOiOAd5lx+CaD
-	 hP4X1JySJN+XYISo+7ExZTJraTAuotl4dybcRdZWAv2MLvkYZuLUFX043rc4IMoaNl
-	 TsZh+OMT1oQleu+QB9rZVsObGSxjSChkdbW4Vq2F8phQxrcBAVGeXAAiY0uR5bjsAB
-	 1sExBDDQZaNM/dHdWTWUNeap/RYA0kgFkyh+/BkIW2PpQgtoXo/iR4JPEANTFHwMrL
-	 TMdw2aiXTHQk0sxedeWHIAhYmY+paofvI7TlpjTgcopO3L2i0+kKLEPU61BvlLK8l9
-	 EKxLkHmkbP2+A==
-From: fdmanana@kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNCRc+py
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921d59aa5d2so2827486d6.0
+        for <fstests@vger.kernel.org>; Thu, 03 Dec 2026 14:52:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796338336; x=1796943136; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vqnHbyg/MUJwO2U5lDKwN2g7FcKuCuzs/i5IXsJf64s=;
+        b=dNCRc+pykYfY0zes24vf3wxOlnGbbj2pKcuZMgS2mJyrlpQt+jXW1ydkev4dp389aC
+         Yw6G/7VWMXmL6xwxfvbY33VNV8Vp0fSHs85CEm5cEuooQC7D6cnKcPDDDKtvzAaXpwWI
+         5WLU29ErCbmTE6PQ9XRisoGcYL8qe/g3RmxezPcr2cpduanEp+BCEvEyuIrwBs/DiZ+C
+         dGpaTp62GLkvHliX5hWUZan+AXQn2SgrfntUFw/EwKGBDP4zGBOz6FLzKajoFQXCVhl3
+         Oco/bfZOrt8TI3rJZ2++G8HNiFXBY/krf0WqyeCuIMo5/Yg2cxqlCFcSgcA5+4C6aS40
+         IAKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796338336; x=1796943136;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vqnHbyg/MUJwO2U5lDKwN2g7FcKuCuzs/i5IXsJf64s=;
+        b=UXvr/gq10RygFb7qkjb1d/1NAVNHJIdnIZbwmZnkh28oRCXo9HwTtC8HyfQNhvpeXs
+         APQK50OFhXCus38H3Zw1EtBKbyHmLnbzNc1u/i0yc3HEqnrxqeO6cwWBw5mwl4Gz2WKL
+         8VWmOZx3W9ZQ+k0i1d8ycJ+NsVMR1Czdt+p0qQuIv8uOrwNo1ipr6RMYVJ+ES5pIL5Mj
+         L+Mwqksj1pHj4F7bsRY2PW7znS04gJ+GrcUZA/mco2blESgDY28XP29EPmqMTPs9Qy45
+         g4kRCoiU91JiGMRGimriccvjEylulylU1N/feTU8v0EmwLGFVglqQIivM0BF7Gb/w4UK
+         0yTQ==
+X-Gm-Message-State: APuU4Z/CFvP4O5xtJB6G3jklMNn/dAFJtNrG4Gc2LRbbcPAzWdsHpWFx
+	+169ObZATe5q+8c/pubUE0RrlLRnpxusdMnKjRAR7qvP+/Eq+55GMMM+jrxN+Itj
+X-Gm-Gg: AZFdTZevdpN6GKemX79ID9aA86F2WKqA7FsLwasqw2RqXuSDKgeH4VlDMc+rlI2eHug
+	L2hlU1P3cnYhnlbWNkRMIOQ3sLAhXycd8nhN9x6rVhq+TUNZ1CwhwAehHh/MFsr/T+dFa9wggtN
+	J8Sx13UA+WFj1dKsROptbf2cI/yEC/h00tvCCRhLAx2pGMqBh7WTEAiBJAYPOPzuxdvQJOL0CBy
+	DARt/XdaTLYtlk9lSKpIPYytyqv2Mli88KiM9BVutNf37G7gppQOk749L2J6BDozBzAovCNKM+O
+	L8c6F2RYi3VOgbJgHnyc2HjwVNlifCa8o703y5pS/xbezSCTQnBLPR07zZsJRcbvS9Z9WvbYXtw
+	/8lzWPl8vqxGzABYI84Y2RX/qXNy7H8HCf/oxpbDiTqCG5sl2e+OY9DCTJwk1aA51PHsjFG8iEj
+	B8w/qe/e1rkdvwK8y8D5X5rf4zGjftkGNBNzUWbh+AV3ZBRy2KB8IhuDHtvl0tkKHyH1bMH+2MV
+	g7s8oiOBt94NOSFa2tyNex/gZb0gxbmePTaSj5W9trxixkl3RM87gBiiyFBCkYa/07JY9Y5v5yb
+	fxS2b4uPrnaNwrasmU4bGie35Ub2pKz3Z/cexXhNqQd2OIPVMl0VWlOD6j+SXTJhSrztH9Z0GX6
+	JyLHqPgKXAyzdATTPqIMQ7yB3E4O8MSUUfRlAA3BpL19SS9uPlIVYu1EkL1Vi
+X-Received: by 2002:a05:6214:19ef:b0:921:1955:6578 with SMTP id 6a1803df08f44-921e23b039bmr3176116d6.7.1796338335580;
+        Thu, 03 Dec 2026 14:52:15 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e0577b24sm6254256d6.16.2026.12.03.14.52.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 14:52:14 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
 To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH v2] generic: test fsync of file written with direct IO after inode eviction
-Date: Thu,  3 Dec 2026 19:50:30 +0000
-Message-ID: <ccf7ea4b1f1b955a83525cd91b3702ecba35bfef.1796327047.git.fdmanana@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6b753eda6aa996301d0ed075f305f1927459046a.1796305225.git.fdmanana@suse.com>
-References: <6b753eda6aa996301d0ed075f305f1927459046a.1796305225.git.fdmanana@suse.com>
+Cc: Zorro Lang <zlang@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2] xfs: test that a remount keeps inode32 and max_atomic_write
+Date: Thu,  3 Dec 2026 14:52:10 -0800
+Message-Id: <20261203225210.52237-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -60,123 +99,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+A remount that named neither inode32 nor inode64 switched an inode32
+mount to inode64, and a remount that did not name max_atomic_write
+reset that limit to the default.  Mount with both options and check
+what /proc/mounts shows after a remount with an unrelated option and
+after a read-only/read-write cycle.  Also check that a remount which
+names one of the two options changes that one only.
 
-Test writing data to a new file with direct IO, then evict its inode
-from memory while its parent directory's inode is still in memory (not
-evicted), then fsync the directory and the file. After a power failure
-we expect the data we wrote before to be in the file.
-
-This exercises a bug in btrfs fixed by the following kernel patch:
-
-  btrfs: fix fsync of an evicted file logged only as existing
-
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
+v2: also checks max_atomic_write, as suggested by Christoph Hellwig.
+v1: https://lore.kernel.org/r/20261202210837.24902-1-evanfengff@gmail.com
 
-v2: Pass -b 64K to the direct IO write, otherwise it could fail on
-    some fses when their block size is greater than 4K.
+On 7.4-rc4 the first line is "remount,noatime: inode64". With the inode32 patch, https://lore.kernel.org/r/20261130001917.56901-1-evanfengff@gmail.com , it is "remount,noatime: inode32". With v2 of the max_atomic_write patch on top the test passes. It is not run where max_atomic_write=64k cannot be mounted (kernels before 6.16, no reflink).
+Found and written with the help of an AI coding assistant.
 
-    Close the file descriptor in the _cleanup function, necessary
-    in case the test is interrupted.
+ tests/xfs/842     | 49 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/842.out |  8 ++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100755 tests/xfs/842
+ create mode 100644 tests/xfs/842.out
 
- tests/generic/901     | 72 +++++++++++++++++++++++++++++++++++++++++++
- tests/generic/901.out |  7 +++++
- 2 files changed, 79 insertions(+)
- create mode 100755 tests/generic/901
- create mode 100644 tests/generic/901.out
-
-diff --git a/tests/generic/901 b/tests/generic/901
+diff --git a/tests/xfs/842 b/tests/xfs/842
 new file mode 100755
-index 00000000..ac407316
+index 0000000..a07aa95
 --- /dev/null
-+++ b/tests/generic/901
-@@ -0,0 +1,72 @@
++++ b/tests/xfs/842
+@@ -0,0 +1,49 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 SUSE S.A.  All Rights Reserved.
++# Copyright (c) 2026 Yifan Feng.  All Rights Reserved.
 +#
-+# FS QA Test 901
++# FS QA Test 842
 +#
-+# Test writing data to a new file with direct IO, then evict its inode from
-+# memory while its parent directory's inode is still in memory (not evicted),
-+# then fsync the directory and the file. After a power failure we expect the
-+# data we wrote before to be in the file.
++# Check that a remount keeps the inode32 and max_atomic_write mount options
++# when it does not name them.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick log
++_begin_fstest auto quick mount remount
 +
-+_cleanup()
-+{
-+	exec 73<&-
-+	_cleanup_flakey
-+	cd /
-+	rm -r -f $tmp.*
-+}
-+
-+. ./common/filter
-+. ./common/dmflakey
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: don't drop inode32 on a remount without inode32 or inode64"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: don't reset max_atomic_write on a remount without the option"
 +
 +_require_scratch
-+_require_odirect
-+_require_dm_target flakey
++_exclude_scratch_mount_option "inode32" "inode64" "max_atomic_write"
 +
-+_fixed_by_fs_commit btrfs xxxxxxxxxxxx \
-+	"btrfs: fix fsync of an evicted file logged only as existing"
++# Remount with one option, then print what /proc/mounts shows for the
++# options under test.
++remount_and_show()
++{
++	local opts
 +
-+_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
-+_require_metadata_journaling $SCRATCH_DEV
-+_init_flakey
-+_scratch_mount
++	_scratch_remount $1
++	opts=$(_fs_options $SCRATCH_DEV | \
++		grep -oE 'inode(32|64)|max_atomic_write=[^,]*' | xargs)
++	echo "remount,$1: $opts"
++}
 +
-+# Create our test directory and persist it.
-+mkdir $SCRATCH_MNT/testdir
-+_scratch_sync
++_scratch_mkfs >> $seqres.full 2>&1
++_try_scratch_mount -o inode32,max_atomic_write=64k || \
++	_notrun "mount with max_atomic_write=64k failed"
 +
-+# Create a file with some data inside the test directory.
-+# We use direct IO to trigger the original bug in btrfs, because it ensures
-+# that when we fsync the file later, there will be no ordered extents.
-+$XFS_IO_PROG -f -d -c "pwrite -S 0xab -b 64K 0K 64K" \
-+	$SCRATCH_MNT/testdir/foo | _filter_xfs_io
++# A remount with an unrelated option keeps both.
++remount_and_show noatime
++remount_and_show ro
++remount_and_show rw
 +
-+# Keep an open file descriptor on our directory while we evict inodes. We just
-+# want to evict the file's inode, the directory's inode must not be evicted.
-+exec 73< $SCRATCH_MNT/testdir
-+
-+# Evict all inodes, except the test directory since it's open / being in use.
-+echo 2 > /proc/sys/vm/drop_caches
-+
-+# Fsync the directory first.
-+$XFS_IO_PROG -c "fsync" $SCRATCH_MNT/testdir
-+
-+# Now fsync the file, it should persist the data we wrote and the previous fsync
-+# against the parent directory should not skip persisting the data.
-+$XFS_IO_PROG -c "fsync" $SCRATCH_MNT/testdir/foo
-+
-+exec 73<&-
-+
-+# Simulate a power failure and replay the log/journal.
-+# Our file should exist and with all the data we wrote.
-+_flakey_drop_and_remount
-+
-+echo "File data after power failure:"
-+_hexdump $SCRATCH_MNT/testdir/foo
++# A remount that names one of them changes only that one.
++remount_and_show inode64
++remount_and_show relatime
++remount_and_show inode32
++remount_and_show max_atomic_write=0
 +
 +# success, all done
 +_exit 0
-diff --git a/tests/generic/901.out b/tests/generic/901.out
+diff --git a/tests/xfs/842.out b/tests/xfs/842.out
 new file mode 100644
-index 00000000..bb9f8d3c
+index 0000000..6e053c5
 --- /dev/null
-+++ b/tests/generic/901.out
-@@ -0,0 +1,7 @@
-+QA output created by 901
-+wrote 65536/65536 bytes at offset 0
-+XXX Bytes, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
-+File data after power failure:
-+000000 ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab  >................<
-+*
-+010000
++++ b/tests/xfs/842.out
+@@ -0,0 +1,8 @@
++QA output created by 842
++remount,noatime: inode32 max_atomic_write=64k
++remount,ro: inode32 max_atomic_write=64k
++remount,rw: inode32 max_atomic_write=64k
++remount,inode64: inode64 max_atomic_write=64k
++remount,relatime: inode64 max_atomic_write=64k
++remount,inode32: inode32 max_atomic_write=64k
++remount,max_atomic_write=0: inode32
 -- 
-2.53.0
+2.39.3 (Apple Git-146)
 
