@@ -1,52 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305295;
-	b=J2V/YnMbZdOnNgJfmxUwIEc14SwZpOfAIiiWCJsE0yxt7B9fWo2AVwr45GZRguKfWaW/
-	 rdimJ4Wt2IQZu6W+zqkbOWbAFxD0OL2D2sgyf3vs4lIdbmf+ig8D/73k7jrPJiVS/bkji
-	 hLafcE9IJy6TDrAANeFPYtTnkrZj4u2TnNzpjcUjecEGOhAjCigLxfxc/3KgG/pVG5Gic
-	 12pa6E6EIIxoTuKhwM6k2bLwshLgL+qZ4Ji0mCImK+msMo7IK0F+NVIRqrymcpsSj20V9
-	 joqfCcrXJa8sQS0pUApTDmHw5U0nlszFTziF31CIJHESJfl77BmUXroz8cbDx4Hm71Q==
+	t=1796313025;
+	b=KBrtT/XInOXwPr/cdzAqppkc3yseGCNYRFGwj3wqoEnpom3hBGuHDLWIpncnSyZAgtb5
+	 2bdMV7OB2U2kqvZKGzwpwWlST8Th1uFTeYTgEOI04iNOnZL9TCiPFBOuNXSkVWTiEP3LC
+	 t2skn3jZ/p5uRlp9D3W52a+h804TgQLzgy1Maqr7Ekxjq/elWXfoVzSZlQDdhqeOp7Vbx
+	 p720MVB5lKWKP+zFJBt/p3oumO576ifDegQnsV4E9gbcIXAyiNtbl68WPZge97El0CCzZ
+	 hcWB9mTx+URgNfAJIlAMWQ+nzavbQZ5I11DKdFeWIV/eMwpLjZouVuKSUzAlgHVrXjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305295;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2EUGkgE8UCPurqijwMnfRhjfNejQPfOC2iURIy2ra1w=;
-	b=cyLzqbFtoqVCiNgOgKlXT6bh9+8kwegZUiaRuxhhyhzA75E8Npw/mmTnzs1u8iNkG1wk
-	 MmKVZ7EPpcxw9iBFpCAHlYevnwh8VxALBPNRKhPTu5RJ+xc55euOBamTBfvQvNgm6/wtX
-	 0IWiK5vB9hYvpxKV7rjwTyfzrpi4Yr5fnEjU58hS77FWFvyvPzlDJW8/umoZVs/fwxZ57
-	 2mHSoFTPBc4LIoknMSe/TNIqkten/Xcg1jd9N2i9dzV+UVm47Ufv5sJPsV0Jv0BvNGHOm
-	 jlDrcWP2m/Z/Ss/q6CDVidkqzJ88yvVKmSXi4paNDGTTLGlbXXzhQRTKbUJ+eX4BvhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313025;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nvsZnYhYSlhbp361qFuvnufdM2QtKpCVhlZqYv8Vbx4=;
+	b=3gLgogW/4qoJ+OXE2fpUy1wkG4qaVEDccxO1gOz1Yb1dkt0qlPVQgUuiWcug4Ll0Dssn
+	 QKXe7vDSMcfgB9MiPEEFb4prGI5y5feTuBnj5Ls5gbQwcl1m2XHxZndwmlTDQ6Kt2hn8g
+	 lQn77VMlYJ2GbN8WmlbAQ7FFTKVAnRpw6UGZZjbkrVcBOS/Gudm9cEdeInGT4n/kJ6RcB
+	 3oXVUWaYIJ41/3L+L4zSeX/rBjIu01+x9HJIFZo9Ta7bO4blyXOUMnvl0JmTm8g7cRiJh
+	 IXQgOyzTm5fQq/fLjkPZqWp+QwcszReGlyYttw1l/T/lL0etdz9PzUwQwZvqzZ/bSYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3MaAuG0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=nNLw+UiB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=K7rNmbYn;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2845B606A682;
-	Thu,  3 Dec 2026 13:41:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B9D606A322
+	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 15:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B9D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3MaAuG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341821F0089C;
-	Thu,  3 Dec 2026 13:41:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305295;
-	bh=2EUGkgE8UCPurqijwMnfRhjfNejQPfOC2iURIy2ra1w=;
-	h=From:To:Cc:Subject:Date;
-	b=a3MaAuG0JtRfkpQ+0cNmjwpgNOI/ORpsj5um5Q17+H2bTEieISd9Sf/dCy46SuhXR
-	 lkIHGyiuODlXhQD7tGb/4/UdZio0DZPIszUd1M4j/DoCTHVtVmaAonjtZ11cJJI3sV
-	 0wdYb+GqRcY25frZC3QZsk/ZDh4I5x+Y5gKdD5C0tlbMtGGfjs8rgmaUtMLV09ekQr
-	 FuleYTo5XNk+RhBzzvqs48ArAX1SRfyUTr+j2jAQYrqoQLF7DCS/cGO24gp5X9VK2H
-	 rGTIzLuwy2BpMtkK7S+vquPKak13HqXM97nzKMTQIP0tIu0gmVvadXaDwfGXWPth87
-	 0wz1+8HNBtliw==
-From: fdmanana@kernel.org
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH] generic: test fsync of file written with direct IO after inode eviction
-Date: Thu,  3 Dec 2026 13:41:28 +0000
-Message-ID: <6b753eda6aa996301d0ed075f305f1927459046a.1796305225.git.fdmanana@suse.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=nNLw+UiB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=K7rNmbYn
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 833231380369
+	for <fstests@vger.kernel.org>; Thu,  3 Dec 2026 10:50:23 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:50:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796313023; x=1796316623; bh=nv
+	sZnYhYSlhbp361qFuvnufdM2QtKpCVhlZqYv8Vbx4=; b=nNLw+UiB1tsrzWdkR5
+	Am18ZtUy95aVzmWFBFhJrOdy8/xyTFUN4wMWyv5Kda4nOvILpi7YDfGIIEWnFCki
+	vsUZfmIUmRhroo7jaTKYv7QyK46m44wtfUBOtgZ/iBZQiuri3gY8B0CY3iza381K
+	7WvjPd0BMbnO7KHw/P587hOVoAiB+mGA6jeW/taYSCqO/kYddIYhYFAkTo25WOoJ
+	OcITgTSPkIRVJpYlAQyefkBHpCZioySr730qB8bOi9aRvGJqr9tTcBnZTTQ5caIu
+	pgJgQf1grGm/y5mBs3TnWAehekwa31r89bF2JfHuePNmYGjaoeAJJnjuBGUttyNn
+	1NRA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796313023; x=1796316623; bh=nvsZnYhYSlhbp361qFuvnufdM2Qt
+	KpCVhlZqYv8Vbx4=; b=K7rNmbYnx/BNGO5oOm2a5aSAoGdDudTuRCH2DScXstxm
+	logEq3VcdSNcxOFDXEXvEFY2wCMjB9o0HUFKvbm6Q/3t/sEbivQxS2XTOs9fzfeA
+	iJQhXO5xpoEX55LTEVp2rpfJ5SXY6xG4qHJBzQC/37r0mCCO/9dj881o4iZVrXVP
+	8XHk3Q8GDju0AMRSX7k3lEvFDfRshBTHuv0lN1uWuQYXJxJfLvUimAA8StXuDwI8
+	mpr/nx70GBZ/Ee1bZktzIAPU/YxUXzH1EZf+3PoSl/MCB9VIzY1KwH4U79WsqMaH
+	0XBwmn3h481PN7WC6SE+pAPIqgiUXPFaJgI5Tjzk7g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796313023; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:Uh1R4A7XWSJCkQgMiXfNMJAcD+gzt+KLOLYpiOWoNalLkWB
+	cCuM0VFY1a/FxVX/uc/A1S3IV1HRAqIOPk8LEQKQ8g1Y1lrpBzXveHe2lm0eMHC6
+	8Ctuzt9uzm8fYBDvs/WPFXNSQCy7w/JaICC5Gsawd10JEYSvtW3UItMXxwf2INdq
+	wM7Mt26nS/mXKh2PGn5jufghDyPujZLz9C1ER8oiPaXalwLq5OaPgqSD6aklNh9w
+	pEohJxGY1yAyIsEdki/wBTu7Bmb7pPSQN2EjoQnDJFMAmsxU4laoSP3MLI5wlS3o
+	+LfEwpx8RzTyQ1krqgqz++pHbyxSNbqpmLzDjnw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:uvNUOv8x2Oo6I+IeXMDJq/un0hwq7k+8KByCYyQNrN8=:8DsyXQvkzjqb5mudqRtMFYTYLXHT/U9DlJpMxe0EnRw=;
+X-ME-Sender: <xms:v48Ra8DylHHwtHXhSqQpNO8xlf6u7aTK8_V2V_3NOadcwFLZ81VaEA>
+    <xme:v48Ra5WvElMx_JpB-Fn0NDyND0FEMNBeeDEMKYAy_fTPjdNvcByOyKUjK47gC17bi
+    dGoSX6JIQMaK6VARbaECItDozSdUy3cTyCZ7anLHMWo_KfbXPkNOgnh>
+X-ME-Proxy-Cause: dmFkZTEo9KyEmy68SkVAn0NEmuLrgsoWNyRJ6ZWrTAuVmUgUc8wrpYffwQBgrjOaptbkQt
+    soTRcOf8PmMposlCGVIrLczOvjrQtxWQNvbD6oek8vLfp8VaUgQmHOiBLDzc60iAngUnLm
+    CWOBE7hzHag50SdS0aDWYMd4Cy5bBygQpg9CkYgQR+MRZQos0MoGQco1gqw6+RHtJNDmeO
+    7rO+ka4x9sH0vxcqFtSfsYTfkWjqnFnYhazxuDWuYFBa70u14kFo0VcDSU8vMZdv3NkZEL
+    oy6/P1tu1tHz1wHxgf/G/c1hRrsD3BivZnoDDF0jYfpPDQtKDE1qo2K5XT8S1VWsTsEXNq
+    NQeSkWq+t3a4Rozr9w1ElvCaBemTefxXOW6IamOk6gsJ4ztCFsMdeGTN9QCmYTsolQx9Il
+    xxd0b+PlJy0pJd8pV4c94K5KA1/6aoGw2mZsY97ga9RJpwjqcPqRoavXRW4nfb0/bHdKJ5
+    iEwWMBDXdbvNbqM45XcWT92r33ygusZ60ouYydwkitta7Rrjv2jPbonFHDnEQEubReCkok
+    jjbziNBvv1uebRlcNVVkEI7sZd+/3WUIfZNkf2VgKufRDdM2U63en441hME76hQcguBjNS
+    W4yq35DoK5KA5k0xAFwoZWKAI8P3moSqIO/vSlmIVFQbYUk6sbzzmTxLR3DA
+X-ME-Proxy: <xmx:v48Ra1rXfxpANp57QIlfgYjFn28VkmfnZ1bsqvaoUT95ksh-K9JUJQ>
+    <xmx:v48RazHbdwVDeWasqWPCezfsw8jMFMlHIe3rV_osj3J1c-LMypcgIw>
+    <xmx:v48Ra1ttDRoeKRKf3FqQdtF3Hto409ste9oBr9qc8gca0eXZdUSO0A>
+    <xmx:v48Ra1U4CP1QW7RSpBGa7J9LJYthAhn7rLTeJHUH2t8sn35yimzCSQ>
+    <xmx:v48RaxsIbaLEpCSWbpzjwlgjo56USj3st2rVcb_ZcmFwCCinCoT1i1l3>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 333BCB6006F; Thu,  3 Dec 2026 10:50:23 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -56,116 +114,70 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A05rhjwbiNdB
+Date: Thu, 03 Dec 2026 10:50:02 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Zorro Lang" <zlang@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>, fstests@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+Message-Id: <20261203-b4-xfs177-bulkstat-reclaim-v1-1-8cf1191a97e4@bacik.io>
+Subject: [PATCH] xfs/177: let bulkstat finish before reclaim runs
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Filipe Manana <fdmanana@suse.com>
+xfs/177 fails on a kernel built with KASAN and lockdep, because the
+inodes that bulkstat loads are reclaimed before the test counts them.
 
-Test writing data to a new file with direct IO, then evict its inode
-from memory while its parent directory's inode is still in memory (not
-evicted), then fsync the directory and the file. After a power failure
-we expect the data we wrote before to be in the file.
+The test sets xfssyncd_centisecs to 100, and xfs_reclaim_work_queue()
+then queues inode reclaim 160 ms after the first inode is tagged:
 
-This exercises a bug in btrfs fixed by the following kernel patch:
+    xfs_syncd_centisecs / 6 * 10 = 100 / 6 * 10 = 160 ms
 
-  btrfs: fix fsync of an evicted file logged only as existing
+On such a kernel in a KVM guest one bulkstat of the 1024 files takes
+about as long, so reclaim runs before the test reads the counter:
 
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+    bulkstat of the junk directory       134 to 173 ms
+    counter read added after bulkstat    1028
+    counter read by the test             4
+
+The "inodes after bulkstat" check then fails, since it expects the
+test's read to be within 5 of the count taken once the files exist.
+
+Fix by setting xfssyncd_centisecs to 600, which queues reclaim one
+second after the first inode is tagged. The sleep that the test derives
+from the value stays at two seconds.
+
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- tests/generic/901     | 70 +++++++++++++++++++++++++++++++++++++++++++
- tests/generic/901.out |  7 +++++
- 2 files changed, 77 insertions(+)
- create mode 100755 tests/generic/901
- create mode 100644 tests/generic/901.out
+The test with this change passed 10 of 10 runs in KVM guests with KASAN
+and lockdep: 5 on v7.3-rc7 and 5 on a development branch based on it.
+No run without the change was made alongside, and the test was not run
+on a kernel without KASAN and lockdep.
+---
+ tests/xfs/177 | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/tests/generic/901 b/tests/generic/901
-new file mode 100755
-index 00000000..ba1dcf18
---- /dev/null
-+++ b/tests/generic/901
-@@ -0,0 +1,70 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 SUSE S.A.  All Rights Reserved.
-+#
-+# FS QA Test 901
-+#
-+# Test writing data to a new file with direct IO, then evict its inode from
-+# memory while its parent directory's inode is still in memory (not evicted),
-+# then fsync the directory and the file. After a power failure we expect the
-+# data we wrote before to be in the file.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick log
-+
-+_cleanup()
-+{
-+	_cleanup_flakey
-+	cd /
-+	rm -r -f $tmp.*
-+}
-+
-+. ./common/filter
-+. ./common/dmflakey
-+
-+_require_scratch
-+_require_odirect
-+_require_dm_target flakey
-+
-+_fixed_by_fs_commit btrfs xxxxxxxxxxxx \
-+	"btrfs: fix fsync of an evicted file logged only as existing"
-+
-+_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
-+_require_metadata_journaling $SCRATCH_DEV
-+_init_flakey
-+_scratch_mount
-+
-+# Create our test directory and persist it.
-+mkdir $SCRATCH_MNT/testdir
-+_scratch_sync
-+
-+# Create a file with some data inside the test directory.
-+# We use direct IO to trigger the original bug in btrfs, because it ensures
-+# that when we fsync the file later, there will be no ordered extents.
-+$XFS_IO_PROG -f -d -c "pwrite -S 0xab 0K 64K" $SCRATCH_MNT/testdir/foo | _filter_xfs_io
-+
-+# Keep an open file descriptor on our directory while we evict inodes. We just
-+# want to evict the file's inode, the directory's inode must not be evicted.
-+exec 73< $SCRATCH_MNT/testdir
-+
-+# Evict all inodes, except the test directory since it's open / being in use.
-+echo 2 > /proc/sys/vm/drop_caches
-+
-+# Fsync the directory first.
-+$XFS_IO_PROG -c "fsync" $SCRATCH_MNT/testdir
-+
-+# Now fsync the file, it should persist the data we wrote and the previous fsync
-+# against the parent directory should not skip persisting the data.
-+$XFS_IO_PROG -c "fsync" $SCRATCH_MNT/testdir/foo
-+
-+exec 73<&-
-+
-+# Simulate a power failure and replay the log/journal.
-+# Our file should exist and with all the data we wrote.
-+_flakey_drop_and_remount
-+
-+echo "File data after power failure:"
-+_hexdump $SCRATCH_MNT/testdir/foo
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/generic/901.out b/tests/generic/901.out
-new file mode 100644
-index 00000000..bb9f8d3c
---- /dev/null
-+++ b/tests/generic/901.out
-@@ -0,0 +1,7 @@
-+QA output created by 901
-+wrote 65536/65536 bytes at offset 0
-+XXX Bytes, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
-+File data after power failure:
-+000000 ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab  >................<
-+*
-+010000
--- 
-2.53.0
-
+diff --git a/tests/xfs/177 b/tests/xfs/177
+index 33030f420bc5a..4694cbba75503 100755
+--- a/tests/xfs/177
++++ b/tests/xfs/177
+@@ -66,10 +66,13 @@ dump_debug_info() {
+ xfs_centisecs_file=/proc/sys/fs/xfs/xfssyncd_centisecs
+ test -w "$xfs_centisecs_file" || _notrun "Cannot find xfssyncd_centisecs?"
+ 
+-# Set the syncd knob to the minimum value 100cs (aka 1s) so that we don't have
+-# to wait forever.
++# Set the syncd knob to a low value so that we don't have to wait forever, but
++# not to the minimum of 100cs: reclaim would then run 160ms after the first
++# inode is tagged, and on a kernel with KASAN and lockdep one bulkstat of the
++# junk directory takes about that long, so the inodes are gone before the test
++# can count them.  600cs gives one second.
+ old_centisecs="$(cat "$xfs_centisecs_file")"
+-echo 100 > "$xfs_centisecs_file" || _notrun "Cannot adjust xfssyncd_centisecs?"
++echo 600 > "$xfs_centisecs_file" || _notrun "Cannot adjust xfssyncd_centisecs?"
+ delay_centisecs="$(cat "$xfs_centisecs_file")"
+ 
+ # Sleep one second more than the xfssyncd delay to give background inode
+---
+base-commit: 71641219a506ac62bfa231592394265ca812670e
+change-id: 20261203-b4-xfs177-bulkstat-reclaim-8cf1191a97e4
