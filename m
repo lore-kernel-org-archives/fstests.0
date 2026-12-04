@@ -1,85 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360997;
-	b=RPxj3SQG/GDqrHAHhSZQJEgDvlbwJbn3ICdo4rHjaQlX0jVL3nAZI/ZgkHJumW22ghO0
-	 AKnkG2i3JOIrU0Dfd2bW3oB5slpI5LnKLQVkr3BNQ52qbC6qWVkmJI+wCS6CuJIgJ9C63
-	 SdHAzwLM9ZhFfV4xys7bQAIz6u+53YnJ7WBaPRpdftDw7sUPmOtKxyqhJACf14+V/ieic
-	 oilIPGTYIcnXGVrfPnxUJ/1bPkcB1m1IZv7nEiR1x0fKdx43a033lIA7EtDR4AmO3r6c3
-	 kLw0u+QsiO6xnuELpJMb+hLbbsIf6DVzf6qyUoKupuuyjFBfKfigb4+37PTdTe3bn/w==
+	t=1796372825;
+	b=2q/wlFN/h9ACcwqhT8wJDtNOXJwXXKuV5TJB6q67HnPCk6HPrTqLfUGNJ4875PSUpv0Y
+	 uRfeNtuI7P9re/hem1qFouPrGys+kKCCR5HCNbs1PcuHeFCT3DjB5zPSceF0lbuPA+a4L
+	 /ecSnRtUO+H0WNeaev0bBoTRMQjYJ++jCYbBBnYi0sI23nZwLBJCcTQF+qd7WnbOIM6D/
+	 iWVrJ9i7YukItKPCSoxK//wVyvoRC+ti1SzWdqUzsEnESJ0y48bfa5qbyEOIihTfpTXVD
+	 E+27vLO5b4vC4VGppmq9V9SCCCcQFvgOrv6WTz4mw4eI02evtiDAgwhcv4+EHXBLD1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360997;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JLbEZ4S9FBp6g/dzMp5lOIWCFoFL9yrycghOyVjeh68=;
-	b=q2QEeUz2cet1uKFN2cT2PMKLoybcY5SK1YNKIJ39XfAnank7JwwH1jybd0rBlKidgLRO
-	 sfqGDEo8PsPjl+4IEzfd73JcnVcFnvzZmXeqXIMOJ3REDZGxSgjcOd05NSGm++Kwi0cFu
-	 B6rjBZCqgwIbRO/7q/31pwxVfgphdBctRg4uRWFCNhMc9RzFkho8TMfXUufnsKIETeEvO
-	 0Q9oDb8yosZHj/B1oGRAlvNNuagtY/dq1PWnyQMMQKKgGOKUC8aKy80NhnmACQCMKmDmy
-	 vnj7NAjAVQm4bu+LrRrpYFivG+lHE5xIk2Ge7gAuzqOnlIghRF5S9vkU8mU7gYfWPwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372825;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=BXC+YmMeHS6KBOfUINxcHKMCCP/1McS+kqelCUOApcO95INyOdBCpqXQXjOE4docqRzS
+	 8KsmFNSqM4A808qyvnE98unKgg9Jfn6JsIOuB+0miv2oZByigRuNkVzRFex6j0W6CFkf3
+	 ZS/g2Sl+C+TX4Q/qbC5I9WldlU44RBNFbnSCge5hwrWWw+e/kevB/4LdaDWAk7kzkv9kd
+	 9iyQKoDjARWTa+LqWpzuX0/Enq+BS6Zy+dpQlij4YN3NpKetA375NcL8u+mzFQlVVb4fv
+	 MMHINWlgnf1iD3ahMEjw+5sHS4UmmGD5YSRDQsMJpJd/P6WeLSctvmwwH+wo6bw0gBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EsDdpYDs;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qw4W5AZb;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF8A606A32C
-	for <fstests@vger.kernel.org>; Fri,  4 Dec 2026 05:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF8A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EsDdpYDs;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qw4W5AZb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796360994;
-	bh=Ij8kLThQ6mHABt4Qjnv4tsDbt/VBCRt2olnrcMOh3OE=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=EsDdpYDsXs51UxaA42i9ID3a4MVzK3u0bfCnkHrjWwxfeK71gqZDJtQncHEuVgoix
-	 NsqPXNDWdRegHDeY0QlH9x4pOR0hOC4oCLLsj0mN6Xv73jIwlu0EZTVSUdHGjT02aK
-	 /1ErrOOO0rGaoG0J0d+BPeCBQ6MAuh7jfRoanTEcuCY9M/hikm0PJOk8RE/MR+2xdQ
-	 ko0Is5GcFrIcSnzj/oBj9hNNrT/CfqbRh/J1f+DrES/3Hj1J6fxxp+oTTgjDblY3w0
-	 0viET7WKnLP4vdkdFoA88HX/hjNNbuQMjV/KxzIFKytWP9lNwk8nM5Y3FetU+qJdfj
-	 CGVU96SSk4RkQ==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id sB2A4-+8TOCDp2vIaTpkCQ
-  for <fstests@vger.kernel.org>;
-  Fri, 04 Dec 2026 05:09:54 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796360994; bh=Ij8kLThQ6mHABt4Qjnv4tsDbt/VBCRt2olnrcMOh3OE=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=qw4W5AZbhYPrmo1uz9mpwAeBHE++4AjHMsGqQn+LPJ6LpU7YdTjjUL7ZnIaJTXYOG
-	 1FKRQy4S/AyxtRfQxVDHjMdJbVZi9bvL3KWCcErtQOliIBGW9goZwIQ1anU6ZZKqGY
-	 +ZmJ2VCgNkq4hJZefBXqrGRtxESDkvdDxg+jFMIrWsfLh4MgPT81v3433avwGZUPoQ
-	 UR4cws3WyFw7qpW9mEVRId2UurfyguCI15KIyTVyTlfzwBleIa3i8WvXkT8DYOKs8U
-	 LYt1SZxMXD6FgJV0yQm3EUBOb4YAxmnwLIjLFEY3p5UCgfzIfmSBr0iWjyZjlOcioK
-	 0yRaaiLMcfCnQ==
-X-Session-ID: I3TSZzRKSgWC-weY-ul--g
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Y9nZKqMlFqJZ+HmdaxE/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id I3TSZzRKSgWC-weY-ul--g
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:09:54 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: fstests@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org,
-	Zorro Lang <zlang@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	Dave Chinner <dgc@kernel.org>,
-	Christoph Hellwig <hch@infradead.org>
-Subject: [PATCH] xfs: test a hole in a remote xattr value
-Date: Fri,  4 Dec 2026 14:09:53 +0900
-Message-ID: <179633873703.536110.13271681085581155391@skku.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CD2606A322;
+	Fri,  4 Dec 2026 08:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91CD2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 67A3268B05; Fri,  4 Dec 2026 09:27:01 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:27:01 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: test that a remount keeps inode32 and
+ max_atomic_write
+Message-ID: <20261204082701.GB17682@lst.de>
+References: <20261203225210.52237-1-evanfengff@gmail.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -89,97 +50,12 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203225210.52237-1-evanfengff@gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Extend a remote xattr value length beyond its mapped blocks with xfs_db
-and read the value. The kernel must report metadata corruption instead of
-treating the hole as a disk address.
+Looks good:
 
-Validated in KVM: the test triggers the warning without the fix and passes
-with it.
-
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-https://lore.kernel.org/all/179559978502.2875040.12926533524466805036@gmail.com/
-
-This test was written with an LLM-guided test generator's reproducer as
-its base.
-
- tests/xfs/674     | 55 +++++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/674.out |  2 ++
- 2 files changed, 57 insertions(+)
- create mode 100755 tests/xfs/674
- create mode 100644 tests/xfs/674.out
-
-diff --git a/tests/xfs/674 b/tests/xfs/674
-new file mode 100755
-index 00000000..4962d9ca
---- /dev/null
-+++ b/tests/xfs/674
-@@ -0,0 +1,55 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Kyuwon Cho.  All Rights Reserved.
-+#
-+# FS QA Test No. 674
-+#
-+# Make sure that reading a remote xattr whose recorded value is longer than
-+# its mapped extent reports corruption without trying to read a hole as a
-+# disk address.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick attr
-+
-+. ./common/filter
-+. ./common/attr
-+
-+_fixed_by_kernel_commit a1c699766280 \
-+	"xfs: reject a hole in a remote xattr value"
-+
-+_require_scratch_nocheck
-+_require_scratch_xfs_crc
-+_require_attrs
-+_require_xfs_db_command "write"
-+_require_xfs_db_write_array
-+
-+export SELINUX_MOUNT_OPTIONS=""
-+_xfs_force_no_pptrs
-+_scratch_mkfs_xfs >> $seqres.full
-+_scratch_mount
-+
-+valuefile=$SCRATCH_MNT/value
-+testfile=$SCRATCH_MNT/file
-+$XFS_IO_PROG -f -c 'pwrite -S 0x41 0 16160' $valuefile >> $seqres.full
-+touch $testfile
-+$ATTR_PROG -s big $testfile < $valuefile > /dev/null
-+inum=$(stat -c %i $testfile)
-+_scratch_unmount
-+
-+valuelen=$(_scratch_xfs_get_metadata_field "nvlist[0].valuelen" \
-+	"inode $inum" "ablock 0")
-+test "$valuelen" = 16160 || \
-+	_fail "expected a 16160-byte remote xattr, found $valuelen"
-+
-+# Extend the recorded value length past the four remote blocks.  xfs_db
-+# updates the metadata CRC after changing the leaf entry.
-+_scratch_xfs_db -x -c "inode $inum" -c 'ablock 0' \
-+	-c 'write -d nvlist[0].valuelen 65536' >> $seqres.full
-+
-+_scratch_mount
-+$GETFATTR_PROG -n user.big --only-values $testfile > /dev/null 2>&1
-+test $? -ne 0 || echo "corrupt remote xattr was readable"
-+_scratch_unmount
-+
-+echo Silence is golden
-+_exit 0
-diff --git a/tests/xfs/674.out b/tests/xfs/674.out
-new file mode 100644
-index 00000000..183d311b
---- /dev/null
-+++ b/tests/xfs/674.out
-@@ -0,0 +1,2 @@
-+QA output created by 674
-+Silence is golden
--- 
-2.43.0
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
