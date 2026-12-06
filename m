@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594151;
-	b=09on969Hwr4r0Nnzhv6eQOfK/D1uYSimipyd1Y3fNbfU92SNnV2SlxIBmyH5lViPIPpN
-	 CR2c1jpitknC4LQjnDLLDPgCfrMJNadlr7y3Tis1BZP+FRuyBjmoKw1B3nzqMIAAUXm5H
-	 lLbH6XVCw2atYuQe6Ae0D+uAYEQP8+6VdWed/lalhCitYx1lQ7dxFSXoMffE91H5KpLla
-	 kZhPpkdY4Z/Bz17T4Ytrw/ZDUMzWWmLyXvbMAbqdTDbmzAF4LGrmfxsmvv1g/S8WVMK/z
-	 ZaAEXgygfETq5EpH/MyjI/H01y9LEwIbON8P7+WuC6iMge1xduVVw4jYIK32F+Hv0dg==
+	t=1796594784;
+	b=Uc2hmEU3N7P1VP0CJeWc+QBIR5ob4CzbmOXFlsgjx/qEdHiVdlW6yUAsFgwzpyc+hiqm
+	 7cNi5rTmN0Zl05Wpbiy+4Xc9KnMDF8P2+sgyzYdXBoFm1P+PmrcfcDw3afwSGtLpnD6Ex
+	 FXfmrGm5GlJEWdcsQ92485ABA7wdjptRNM5/It60dG+Z4/3pKLpPEeIN2t7uqG1ULyWjA
+	 Hb3oGpX5iP/ZbEHJrjA6gaFMv8cBElOP0abwryZPdWP9R6c+BdBvq+sxJ4li20irvb1en
+	 ABqS7NF5Ia+Po5fVOQSvtbZghVM8aLWZKQyeyB3/g4s4YUVaNpJbvoXz9SrZptgcQ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594784;
 	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ytmngqyWiuXVzP/YLHI+Sxv5dP+izu3qR4CraDuRrXo=;
-	b=XtkLljhfPqbTfzfRK9/EmoKVZ/r48iZ2Dze6f/+Ka3woj1wkp6zuHNZn8U01pnkxu7E5
-	 /yF0hqlcmo0BlrkgJYGag3ygBWbfId5UjNAx0DRRZrH+lRvWNdqjhp/kfjabYq56//wcd
-	 p0F2+s4bcUkZoFRFyyi+buSRt0KIyNxAu6yTDPgzdTXr3ycvOtqkqd2MTn9AH3Lbph4dW
-	 HQT0OA4aCkA7JVxtDuS6aSGCP104PdSLjEPiRR6E7b/c2JjQb/aWBOuJsW+2k+K/mSnP8
-	 fjanQdDNwoLSAGrccgws41OHUunPph73UeD5Qco173PY3j+iwj/57uuVxUfQHaVt8KA==
+	bh=wUH4+tHokADv/JF5jfZwSlijJ0qzFcSLX27s800uXJ4=;
+	b=Npi0eBNZTyf9IT2UJLmvBmfwgXZFKi1VOxyTNeOMr4uoYENRJXMG9OAOvmJAADumAS4g
+	 4jLbYb6xejjRkgN7SFZMkkrmkyyLwiIoxWpxe0EdtNX8iAfS0iCj6TLb1WThwodn25xT5
+	 PLXLACw7h3gqyrS4gb25HvPhOvJuW+0lqPYq3wFyijUGCuvzfffxfCKwr0BoMTfnF3kka
+	 71E+yCAQNvvwWOyDmjVGM9ztZdZmTjrrpop3arzIuffFl3FBnfoEzBntw9cNxH1/VsGzB
+	 CPrCSZhYQ9TzXoaHYxELlIeWZFVe1QDO5PRZB+2I+d8GV59QUAhDD3u46Y+WqVp8KKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAI+ayJO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc4aOroL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71C6606A31F
-	for <fstests@vger.kernel.org>; Sun,  6 Dec 2026 21:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DE8606A31F
+	for <fstests@vger.kernel.org>; Sun,  6 Dec 2026 22:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAI+ayJO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705EB1F00A10
-	for <fstests@vger.kernel.org>; Sun,  6 Dec 2026 21:55:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc4aOroL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37EE1F0093B
+	for <fstests@vger.kernel.org>; Sun,  6 Dec 2026 22:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796594151;
-	bh=ytmngqyWiuXVzP/YLHI+Sxv5dP+izu3qR4CraDuRrXo=;
+	s=k20260515; t=1796594783;
+	bh=wUH4+tHokADv/JF5jfZwSlijJ0qzFcSLX27s800uXJ4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=RAI+ayJOOkeMZST9F2k4Tpd8wV1Rdfb1s//rEDY73XCmibeNdzabVTRbC+RWAQ1NA
-	 GaNwP+LSddii/ZKROFmPxWQp8YOy/DOnaf4Ui6tgSB7HUvmqN2RCq+AujiFokaKjSa
-	 9F3g6HWJoVETvE3DrPO+6mFRRR0SU5dAgawnW/qqq3pIxaZmi64rTmREyeXNMIq8kq
-	 o7WZntVQ54LY9CBBQ34z80V2af6kiAfR9IMClgfP3JcBb0lDTpZyE+nXt4HIE60cjQ
-	 CfXBEQlT12md1FXwBbq3Qot91SeXIwsxCLcnH9S3zTCDEEs64HhmcCssAebY0RF5qD
-	 4hydDKj1jgl0w==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso20392361fa.3
-        for <fstests@vger.kernel.org>; Sun, 06 Dec 2026 13:55:51 -0800 (PST)
-X-Gm-Message-State: AB4q+uHKh6fbtr025fZj0Thg3Bu+d+pwzdVteqogXKBrdRnphXhBKDBj
-	FGIDh2mt1LQr+vWTP4mqtaGjjCZe7iGGYIDGp/Fbasy8jWQdaR70CTeWn2quFU4dHHbdrCtaMoA
-	nmN6jM3w39xaftYPGldIFUmdQqxqWgRU=
-X-Received: by 2002:a05:6512:2381:b0:5c3:9ff8:3eb4 with SMTP id
- 2adb3069b0e04-5c39ff83fb8mr162078e87.41.1796594149890; Sun, 06 Dec 2026
- 13:55:49 -0800 (PST)
+	b=fc4aOroLyPm/gkFPpzBr0K2ysTre1Hy+ihbTd4zNbwZw09Cck/H5u9kpGdWbMZ87Q
+	 ks6Wji4D/ezKvfaF48fJafU0nzYqVNAHHKAADBMhg3jZTNHibBdruDPArv8zyWIUkY
+	 1fvo2M5Gbzb5zhWgosK3licOHJRaxaNjx6d2QN/uXBpKpK/MzeElQAnc6YGVuzroFG
+	 i9EFH7KZE7ioav42XQ8UA8FM6VdaIDwKAsUrruOsxlfJXYy6qNFcaEcqedYRLQzgO9
+	 uVv+TKwF27vkrVe6jvf85c+ftaO5F9XvkUDsX0NZh+WdADDHCH/8F13+Ye1u1cLuCT
+	 gH3SGDCngGwFQ==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c39f9b64c2so190760e87.1
+        for <fstests@vger.kernel.org>; Sun, 06 Dec 2026 14:06:23 -0800 (PST)
+X-Gm-Message-State: AB4q+uFsHj4JXM5F51b+Ez8Ytgk7qJyX/hcbvTuORp7sZbqAJsJRzpks
+	wd45S40Yw/xmZjSXAa+ZPh/zHBa7Gtxv9u7Re6FROjkJqSQSkwyPUuHc/hkkwXEW/jLshwMJVU7
+	M7vVIr9ln94clKQgyxj6BOCzxTrCSF8c=
+X-Received: by 2002:a05:6512:31d3:b0:5be:41da:5c68 with SMTP id
+ 2adb3069b0e04-5c379a20fe8mr2615436e87.39.1796594782028; Sun, 06 Dec 2026
+ 14:06:22 -0800 (PST)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -58,135 +58,326 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-btrfs-dio-cow-rewrite-v2-0-0cf467e5a845@proton.me> <20261206-btrfs-dio-cow-rewrite-v2-3-0cf467e5a845@proton.me>
-In-Reply-To: <20261206-btrfs-dio-cow-rewrite-v2-3-0cf467e5a845@proton.me>
+References: <20261201-btrfs-nocompress-race-v1-1-347927b91ad0@gmail.com>
+In-Reply-To: <20261201-btrfs-nocompress-race-v1-1-347927b91ad0@gmail.com>
 From: Filipe Manana <fdmanana@kernel.org>
-Date: Sun, 6 Dec 2026 21:55:13 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4k_f1S5rgiUhv1TGX2eQuM=pii9yBAtu-cpbObqvgkmQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rKpTOECJRmTJ_4nl63Qa61du4LieJbWVjePUHmjocPzzYHZoxe6GLA55k
-Message-ID: <CAL3q7H4k_f1S5rgiUhv1TGX2eQuM=pii9yBAtu-cpbObqvgkmQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] btrfs: test a shrinking truncate close to the
- qgroup limit
-To: ernest.borowski.git@proton.me
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	Zorro Lang <zlang@kernel.org>, Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>
+Date: Sun, 6 Dec 2026 22:05:45 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H66Rne8QYxWyJgZgC-XiovuK7zUS_xr7R=gBChBkwrBGQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ojSb5uW-HLMhht03dzWgU65R6NfA8tR49p6KqcRfpgCVuL2eifttgeLKE
+Message-ID: <CAL3q7H66Rne8QYxWyJgZgC-XiovuK7zUS_xr7R=gBChBkwrBGQ@mail.gmail.com>
+Subject: Re: [PATCH fstests] btrfs: test lost inode flag updates between
+ writeback and fileattr_set
+To: karthickkumaran.asv@gmail.com
+Cc: fstests@vger.kernel.org, linux-btrfs <linux-btrfs@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 6:15=E2=80=AFPM Ernest Borowski via B4 Relay
-<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
+On Wed, Dec 2, 2026 at 1:18=E2=80=AFAM Karthick Kumaran via B4 Relay
+<devnull+karthickkumaran.asv.gmail.com@kernel.org> wrote:
 >
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
 >
-> If a shrinking truncate fails with EDQUOT after the ordered extent of
-> the dirty block at the new EOF has lowered disk_i_size, file extent
-> items past the new EOF stay in place. A later write past EOF then makes
-> btrfs check report "nbytes wrong". The test truncates one file per
-> qgroup headroom from 0 to 192 KiB, writes past the new EOF, and lets
-> the fsck at the end check the byte counts.
+> Race FS_IOC_FSSETXATTR (toggling FS_XFLAG_NODUMP) against compressed
+> writeback of data that passes the btrfs compression heuristic but does
+> not compress, so writeback marks the inode NOCOMPRESS from a worker.
 >
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Before the kernel fix, btrfs_fileattr_set() wrote back a stale copy of
+> the inode flags and the NOCOMPRESS bit was lost in about 20% of the
+> iterations on a 4 CPU VM.  The test checks that the file ends up with
+> FS_NOCOMP_FL set and with the NODUMP value last set by the ioctl.
+>
+> Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+
+Please always CC the btrfs list for btrfs tests, otherwise we may miss them=
+.
+
 > ---
->  tests/btrfs/368     | 65 +++++++++++++++++++++++++++++++++++++++++++++++=
+>  .gitignore                  |   1 +
+>  src/Makefile                |   2 +-
+>  src/btrfs_nocompress_race.c | 135 ++++++++++++++++++++++++++++++++++++++=
 ++++++
->  tests/btrfs/368.out |  2 ++
->  2 files changed, 67 insertions(+)
+>  tests/btrfs/365             |  34 +++++++++++
+>  tests/btrfs/365.out         |   2 +
+>  5 files changed, 173 insertions(+), 1 deletion(-)
 >
-> diff --git a/tests/btrfs/368 b/tests/btrfs/368
-> new file mode 100755
-> index 00000000..2356d4f4
+> diff --git a/.gitignore b/.gitignore
+> index cdcfa06e1119..1dd67d1f9204 100644
+> --- a/.gitignore
+> +++ b/.gitignore
+> @@ -219,6 +219,7 @@ tags
+>  /src/truncate
+>  /src/t_btrfs_received_uuid_ioctl
+>  /src/btrfs_ioctl
+> +/src/btrfs_nocompress_race
+>  /src/dio-read-into-mmap
+>
+>  # Symlinked files
+> diff --git a/src/Makefile b/src/Makefile
+> index a1fc38d88b8a..cb2356933137 100644
+> --- a/src/Makefile
+> +++ b/src/Makefile
+> @@ -37,7 +37,7 @@ LINUX_TARGETS =3D dirstress fill fill2 getpagesize hole=
+s lstat64 \
+>         fscrypt-crypt-util bulkstat_null_ocount splice-test chprojid_fail=
+ \
+>         detached_mounts_propagation ext4_resize t_readdir_3 splice2pipe \
+>         uuid_ioctl t_snapshot_deleted_subvolume fiemap-fault min_dio_alig=
+nment \
+> -       rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof \
+> +       rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof btrfs_nocompress=
+_race \
+>         xfs-exchange-to-dirty-eof xfs-swapext-reflink
+>
+>  EXTRA_EXECS =3D dmerror fill2attr fill2fs fill2fs_check scaleread.sh \
+> diff --git a/src/btrfs_nocompress_race.c b/src/btrfs_nocompress_race.c
+> new file mode 100644
+> index 000000000000..7307b278ce62
 > --- /dev/null
-> +++ b/tests/btrfs/368
-> @@ -0,0 +1,65 @@
+> +++ b/src/btrfs_nocompress_race.c
+> @@ -0,0 +1,135 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (c) 2026 Karthick Kumaran
+> + *
+> + * Race FS_IOC_FSSETXATTR against compressed writeback that marks the in=
+ode
+> + * NOCOMPRESS, and check that neither update of the inode flags is lost.
+> + *
+> + * usage: btrfs_nocompress_race <dir> [iterations] [file_kb]
+> + * exit: 0 no lost update, 1 lost update detected, 2 setup error
+> + */
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <linux/fs.h>
+> +#include <pthread.h>
+> +#include <stdatomic.h>
+> +#include <stdio.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <sys/ioctl.h>
+> +#include <unistd.h>
+> +
+> +/*
+> + * Random data alone is rejected by btrfs_compress_heuristic() and never
+> + * reaches mark_incompressible.  The heuristic samples 16 bytes every 25=
+6
+> + * bytes of each 128K chunk and says "compress" if the second half of th=
+e
+> + * sample equals the first half.  So copy each sampled 16-byte block of =
+the
+> + * first 64K into the matching position of the second 64K: the heuristic
+> + * passes, but zstd can save only ~3K per 128K (less than one 4K block),
+> + * so compress_file_range() takes the mark_incompressible path.
+> + */
+> +#define CHUNK (128 * 1024)
+> +static void make_heuristic_bait(char *buf, size_t size)
+> +{
+> +       for (size_t c =3D 0; c + CHUNK <=3D size; c +=3D CHUNK)
+> +               for (size_t off =3D 0; off < CHUNK / 2; off +=3D 256)
+> +                       memcpy(buf + c + CHUNK / 2 + off, buf + c + off, =
+16);
+> +}
+> +
+> +static atomic_int stop;
+> +static int cur_fd;
+> +static int last_nodump;                /* last NODUMP value successfully=
+ set */
+> +static unsigned long toggles;
+> +
+> +static void *attr_thread(void *arg)
+> +{
+> +       (void)arg;
+
+Why do we need this?
+
+> +       while (!atomic_load(&stop)) {
+> +               struct fsxattr fa;
+> +
+> +               if (ioctl(cur_fd, FS_IOC_FSGETXATTR, &fa)) {
+> +                       perror("FSGETXATTR");
+> +                       exit(2);
+> +               }
+> +               fa.fsx_xflags ^=3D FS_XFLAG_NODUMP;
+> +               if (ioctl(cur_fd, FS_IOC_FSSETXATTR, &fa)) {
+> +                       perror("FSSETXATTR");
+> +                       exit(2);
+> +               }
+> +               last_nodump =3D !!(fa.fsx_xflags & FS_XFLAG_NODUMP);
+> +               toggles++;
+> +       }
+> +       return NULL;
+> +}
+> +
+> +int main(int argc, char **argv)
+> +{
+> +       if (argc < 2) {
+> +               fprintf(stderr, "usage: %s <dir> [iterations] [file_kb]\n=
+", argv[0]);
+> +               return 2;
+> +       }
+
+Don't mix code with variable declarations please.
+Code should always follow variable declarations.
+
+> +       const char *dir =3D argv[1];
+> +       int iters =3D argc > 2 ? atoi(argv[2]) : 1000;
+> +       size_t size =3D (argc > 3 ? atoi(argv[3]) : 256) * 1024UL;
+> +       char *buf =3D malloc(size), path[4096];
+> +       int lost_nocomp =3D 0, lost_user =3D 0;
+> +
+> +       int ur =3D open("/dev/urandom", O_RDONLY);
+> +
+> +       if (ur < 0 || read(ur, buf, size) !=3D (ssize_t)size) {
+> +               perror("urandom");
+> +               return 2;
+> +       }
+> +       close(ur);
+> +       make_heuristic_bait(buf, size);
+> +
+> +       for (int i =3D 0; i < iters; i++) {
+> +               pthread_t t;
+> +               unsigned int flags;
+> +
+> +               snprintf(path, sizeof(path), "%s/f%06d", dir, i);
+> +               cur_fd =3D open(path, O_CREAT | O_TRUNC | O_RDWR, 0644);
+> +               if (cur_fd < 0) {
+> +                       perror(path);
+> +                       return 2;
+> +               }
+> +               /* different data per file (not a sampled byte) */
+> +               memcpy(buf + 32, &i, sizeof(i));
+> +               if (pwrite(cur_fd, buf, size, 0) !=3D (ssize_t)size) {
+> +                       perror("pwrite");
+> +                       return 2;
+> +               }
+> +
+> +               last_nodump =3D 0;
+> +               atomic_store(&stop, 0);
+> +               pthread_create(&t, NULL, attr_thread, NULL);
+> +               /* compress + mark NOCOMPRESS */
+> +               if (fsync(cur_fd)) {
+> +                       perror("fsync");
+> +                       return 2;
+> +               }
+> +               atomic_store(&stop, 1);
+> +               pthread_join(t, NULL);
+> +
+> +               if (ioctl(cur_fd, FS_IOC_GETFLAGS, &flags)) {
+> +                       perror("GETFLAGS");
+> +                       return 2;
+> +               }
+> +               if (!(flags & FS_NOCOMP_FL)) {
+> +                       if (lost_nocomp++ < 5)
+> +                               printf("iter %d: NOCOMPRESS lost (flags=
+=3D0x%x)  <- ioctl overwrote writeback's update\n",
+> +                                      i, flags);
+> +               }
+> +               if (!!(flags & FS_NODUMP_FL) !=3D last_nodump) {
+> +                       if (lost_user++ < 5)
+> +                               printf("iter %d: NODUMP=3D%d but user las=
+t set %d  <- writeback overwrote the ioctl's update\n",
+> +                                      i, !!(flags & FS_NODUMP_FL), last_=
+nodump);
+> +               }
+> +               close(cur_fd);
+> +               unlink(path);
+> +       }
+> +       printf("nocomp_race: iterations=3D%d ioctl_toggles=3D%lu lost_NOC=
+OMPRESS=3D%d lost_user_update=3D%d =3D> %s\n",
+> +              iters, toggles, lost_nocomp, lost_user,
+> +              (lost_nocomp || lost_user) ? "RACE REPRODUCED" : "no lost =
+updates");
+> +       return (lost_nocomp || lost_user) ? 1 : 0;
+> +}
+> diff --git a/tests/btrfs/365 b/tests/btrfs/365
+> new file mode 100755
+> index 000000000000..ec3d48e9abe8
+> --- /dev/null
+> +++ b/tests/btrfs/365
+> @@ -0,0 +1,34 @@
 > +#! /bin/bash
 > +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
+> +# Copyright (c) 2026 Karthick Kumaran
 > +#
-> +# FS QA Test 368
+> +# FS QA Test No. 365
 > +#
-> +# Test that a shrinking truncate close to the qgroup limit keeps the num=
-ber
-> +# of bytes used by the file right. The truncate used to fail with EDQUOT
-> +# after the ordered extent of the dirty block at the new EOF had lowered
-> +# disk_i_size to the new size, which left the file extent items past the
-> +# new EOF in place. A later write past EOF then added its length to the
-> +# inode's byte count without subtracting the extents it replaced, and
-> +# "btrfs check" reported "nbytes wrong".
+> +# Race an inode attribute change (FS_IOC_FSSETXATTR toggling NODUMP) aga=
+inst
+> +# compressed writeback of data that passes the compression heuristic but=
+ does
+> +# not compress.  Writeback marks such inodes NOCOMPRESS from a worker th=
+read,
+> +# without the inode lock, while btrfs_fileattr_set() used to write back =
+a stale
+> +# copy of the inode flags, so one of the two updates could be lost.
 > +#
 > +. ./common/preamble
-> +_begin_fstest auto quick qgroup limit
-> +
-> +. ./common/filter
+> +_begin_fstest auto compress attr
 > +
 > +_require_scratch
-> +_require_qgroup_rescan
+> +_require_test_program "btrfs_nocompress_race"
 > +
 > +_fixed_by_kernel_commit xxxxxxxxxxxx \
-> +       "btrfs: do not enforce qgroup limits on truncate transactions"
-> +
-> +_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
-> +_scratch_mount
-> +blksz=3D$(_get_block_size "$SCRATCH_MNT")
-> +$BTRFS_UTIL_PROG quota enable "$SCRATCH_MNT" >> "$seqres.full"
-> +_qgroup_rescan "$SCRATCH_MNT" >> "$seqres.full"
-> +
-> +old_size=3D$((64 * blksz))
-> +# Inside a block, so that the truncate writes that block back first.
-> +new_size=3D$((24 * blksz + 2160))
-> +
-> +# The truncate fails only when the qgroup headroom fits the write of the
-> +# block at the new EOF but not the truncate's transaction, a window that
-> +# depends on the node size: try every headroom up to 192 KiB, each on it=
-s
-> +# own file.
-> +for ((headroom =3D 0; headroom <=3D 196608; headroom +=3D 4096)); do
-> +       f=3D$SCRATCH_MNT/file.$headroom
-> +       $XFS_IO_PROG -f -c "pwrite -S 0xcd 0 $old_size" -c fsync "$f" \
-> +               >> "$seqres.full"
-> +       sync
-> +       rfer=3D$($BTRFS_UTIL_PROG qgroup show --raw "$SCRATCH_MNT" |
-> +               awk '$1 =3D=3D "0/5" { print $2 }')
+> +       "btrfs: fix lost inode flag updates between writeback and fileatt=
+r_set"
 
-Use $AWK_PROG instead of calling awk directly please.
+As you found out later, we already had another fix in for-next for this iss=
+ue.
 
-And Sashiko has review comment too.
-
-
-> +       $BTRFS_UTIL_PROG qgroup limit $((rfer + headroom)) 0/5 "$SCRATCH_=
-MNT"
-> +       # Errors are expected here: either step can hit the limit.
-> +       {
-> +               $XFS_IO_PROG -c "pwrite -S 0xef $((new_size / blksz * blk=
-sz)) $blksz" "$f"
-> +               $XFS_IO_PROG -c "truncate $new_size" "$f"
-> +       } >> "$seqres.full" 2>&1
-> +       echo "headroom $headroom: size $(stat -c %s "$f")" >> "$seqres.fu=
-ll"
-> +       $BTRFS_UTIL_PROG qgroup limit none 0/5 "$SCRATCH_MNT"
-> +       # A write past the new EOF, over the old extents if they are stil=
-l
-> +       # there.
-> +       size=3D$(stat -c %s "$f")
-> +       $XFS_IO_PROG -c "pwrite -S 0x11 $(((size + blksz - 1) / blksz * b=
-lksz)) 1M" \
-> +               -c fsync "$f" >> "$seqres.full"
-> +done
 > +
-> +# The fsck at the end of the test checks the files' byte counts.
+> +_scratch_mkfs >> $seqres.full 2>&1
+> +# Plain "compress" (not compress-force), so failed compression sets NOCO=
+MPRESS.
+> +_scratch_mount -o compress
+> +
+> +iterations=3D$((500 * TIME_FACTOR))
+> +$here/src/btrfs_nocompress_race $SCRATCH_MNT $iterations 256 >> $seqres.=
+full 2>&1
+> +ret=3D$?
+> +[ $ret -eq 1 ] && echo "lost inode flag update detected, see $seqres.ful=
+l"
+
+So here echo, which makes the test fail.
+
+> +[ $ret -eq 2 ] && _fail "test helper setup error, see $seqres.full"
+
+But here we call _fail... why? _fail is for scenarios where the test
+can not really continue, and echo would be just fine here.
+
+Anyway this approach is unnecessarily complicated.
+
+Just call the test program without redirecting stdout and stderr.
+If the program finds an error, just let it print something to stderr
+that will cause a mismatch with the golden output.
+If it needs to print something when the test passes, just add that
+something to the golden output.
+For this case I don't think we need that, just be silent on success
+and on error print something to stderr.
+
+That's how we usually do things in fstests.
+
+Thanks.
+
+> +
 > +echo "Silence is golden"
 > +status=3D0
 > +exit
-> diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
+> diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
 > new file mode 100644
-> index 00000000..57f74658
+> index 000000000000..70cc2c64d767
 > --- /dev/null
-> +++ b/tests/btrfs/368.out
+> +++ b/tests/btrfs/365.out
 > @@ -0,0 +1,2 @@
-> +QA output created by 368
+> +QA output created by 365
 > +Silence is golden
 >
+> ---
+> base-commit: 71641219a506ac62bfa231592394265ca812670e
+> change-id: 20261201-btrfs-nocompress-race-3da8e3ce685c
+>
+> Best regards,
 > --
-> 2.56.1
+> Karthick Kumaran <karthickkumaran.asv@gmail.com>
 >
 >
 >
