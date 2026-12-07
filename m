@@ -1,106 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650954;
-	b=kPQHDsgqyJadZvIYyLGJFtQVsv2y60vcToub+JhzDvZ6WgJzPYGVS6Cvg0VoewO+qiCm
-	 8rtCGJb2H35t+/kclOQofUVI4kUuGtZXvYj4LLUtvmhTkgfKNnGIanAQOcAXdaNm7MZ7Z
-	 zsLFpFKMefw8OFhRWkTrq4wZiLjKXYh8yj3Miq0OA71DCP27al04A5aWOyrOiN0mmxnCQ
-	 FhBGUomDRZ+cEtW8l5JEw7Dz5b3tDI8DwDrpnDiB2buf+Gx9slmSuIu/7cSEdCviH1aDM
-	 7/XFP1CW1rJR/qUBe0mepfspoOxhdl23Fo1HdLwRR35d+61p1htoWNQct6DD2f1pIDQ==
+	t=1796651904;
+	b=hUpm9eivO3WyHEhn9LvfkUfoUmPZTUaWhWOjaOb5IFhGcECnfipc+QxvQ1GAse2e50mF
+	 84/Lyn6sY8Z7w2pujQdx2dEZYTlW3LIwe+DsOD0uDB1H5hgR2nhvpIF5oJXCFFR0FAd6O
+	 JGyOpbKWsvKU7eVHIK16LV3m+8qKgeZedk3JJHELALg7lR3/Oxj/H65+NBLBe6iX3k56d
+	 X2vrdXYdwpUVnWYJiA1GoXiXmDVn0wJIs6x/sQ+lAhhQf6v/vDX9muardmBV/SlftUTgs
+	 nPa9yjLbk6E1FDRb+tYcdpQ8Az1FFiUbE6REUI6GtehkNK8gLp3gqv13VPnEXapgs4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650954;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6jR9rU5dk08xWoPG7mic05T52Y8cqbgZlAPzmZDZ2H8=;
-	b=qmgeFDlnMmRYzBBP1foNJM8v/9hzr9nKPdEnSnj4KoTJ2onW7ufK5knNfRUGdO6xfkLF
-	 QcPC5ZHCGSU7ihFCST0KzvOnsE0twyshyp5k/l5sFwO1wK5UOU/KkLMGnLk+YJ3MZoTKS
-	 ZT5tIVqsx9/7hmZgDArIrqz40AHBEg2g3icm1yqxLlxlEl7rrcX009JV0UJR/YmKt3mUD
-	 xsRiVXZ+hj3JVPrk6H62vhQH8vXRSPOmoLElRi9gVbPlLs7JcLyRHesagpukgM3m6yCRv
-	 LhkAE1Hpl6DZH5z/VeneUMlK6Bnf1q8AOGWChYKDwXMiHbsRJyOuBSRelRG3GizHGVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651904;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=X6aLuhPyp3Q7LmFtO4NN5L+hbs6aFC6HJntKEIDddNk=;
+	b=zIQeJscGkbozNxv1MopA5Vyo1+UcsO+uciaDb/Zci5rObQSNZe/JoO3tHzSVS5o5cEmB
+	 q2nuLcMcQj1FP7wVVQTo3XkWea/kdv/nlol5pVxX/wou8ZevyPlz51mTpZgt8wQpxwVnJ
+	 b5Mk+s841EcW4VjCVouyW3jLe4nEaTfJ4KpdkCc5QWXkMtavl81+tilfwX/CWARr8TGn1
+	 0rj4j9ZW37V8bFCb1iTsDFWDdHo3GatwW93HcpIlrEGt2adTTkqiXQlOynuR7mkZPZIY2
+	 x58BaTylL3I7bFbn1yGHr8ib5Xkt4rA4WMz08kb5KJyUGbcFyAzLgmb1aMEP3zich+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZqLsrRuI;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qf91vfhN;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/YiuZjI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A190B606A690
-	for <fstests@vger.kernel.org>; Mon,  7 Dec 2026 13:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A190B606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0AD606A321
+	for <fstests@vger.kernel.org>; Mon,  7 Dec 2026 13:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZqLsrRuI;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qf91vfhN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796650952;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=6jR9rU5dk08xWoPG7mic05T52Y8cqbgZlAPzmZDZ2H8=;
-	b=ZqLsrRuIgY9Zeep5YVVJ6euFxu64K9padfrovrVzZ9Qp9fhF5s8Clz4ZljSJkMrgofrDRL
-	Plx1FF+rfOjZ1lphKpRsgBa3ZFDjGRDXZyiJQGmDwtFZEMwzYe4DKIdSMSNEIXPEzSRN6B
-	rrhsxJBtClAGZbw7ThEb/v3UM0+Xzow=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-513--QZxWaGkOkSHx6lNb9OZTA-1; Mon, 7 Dec 2026 13:42:29 +0000
-X-MC-Unique: -QZxWaGkOkSHx6lNb9OZTA-1
-X-Mimecast-MFC-AGG-ID: -QZxWaGkOkSHx6lNb9OZTA_1796650948
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a589b28bddso2104063f8f.0
-        for <fstests@vger.kernel.org>; Mon, 07 Dec 2026 05:42:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796650948; x=1797255748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6jR9rU5dk08xWoPG7mic05T52Y8cqbgZlAPzmZDZ2H8=;
-        b=Qf91vfhNpIMmVFTwcDkoh+mMQ5tEEaPSuLLjpMOgzMbl230u0LjpllG0Z8fUpJRIxx
-         CKgaTj/GT9LhVp8DNWYFHrdXU5u57nCG6NvPQWa9zHXDF38isL4Qo/G1I4El11y7XJyX
-         IPi+4I41lSx5Nm1o3syaSYetGDytw6GH5PXZQJNJK80Ib5+WnGoVNvqBSQ9hId2c3KJ9
-         ugIK1n9j9G7wLd+5JgEKkFNla+Qqyobxlvp3QHFLNC+d3BwoRmhzbmSGXfj0SYTmmMDb
-         7eBHM9TY0QRKHR2vqlG2/WYlN6MGQVNOomkOIztLrv1xHhnskb7eKPFId2kMKY2NcVxX
-         UDow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650948; x=1797255748;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6jR9rU5dk08xWoPG7mic05T52Y8cqbgZlAPzmZDZ2H8=;
-        b=CzB9UP5CsQMEaGKn9/lYXUhJ9aB6/01GQ8/zK1BShbxEQemE9uLCtsrRXp1OzZ9B/a
-         zX59UaFpQebJeJd0geXQBYtCS2CUqL0a9blCVPHrSgajYcl9EQn82e38kvF50ESUwhSA
-         aCuBgwJEIw1WFHf8VctbGfN1MiCY2hmV72is0eCW0Fk9WZOJOTRP3fbYDEaWm561f7mU
-         Y/cJlDYrNR2JQN9XvGqGDE+udQLTuqTdXiQ78pCdxD+lqTg78HMlpPwp3+/2Svqqo4AY
-         bHJoyWLOMs2BG6u6fEmTiOqKb2BV8bQJ1Nwed5mcdKqoOx+/M+rv6izJqls/Yl64juPE
-         0cCw==
-X-Gm-Message-State: AB4q+uGt15rOLcUW9W06J3MRm+zvoTHb1EKspBhbLsDvIfcugSVEEJBb
-	4LNXWwZ/iKgPULlxLrDNOg1yLxNsfXUxUBle9klfKrj6M5319cYLJb7lnz9+PB8R4F/Cv5VIolJ
-	QrOVqSK0tnDjBxaO49Ebpd8pjyK2sbrGOIZOwDhljKSCDTshaYpYWCM6ykFV8M6IVLmw=
-X-Gm-Gg: AZFdTZfCrHnIreEfX23/11xBwrSJKO2b4Ij+mzwgMO0mqmJAwN/gxh6PooXe6msWDsx
-	wKA6assB1xtPLwQhlLtIKkCUNs97LR4af2mU8Ooqlo4BjKneymF5tQcz9fmgInQUxENNJVvTThH
-	SeYVbos+SWjHzwHrmphnFAxbpfo0yJl6gASRe0BGJaDnBEjlUtrM4uG27jiuKflWnz+sSK4we4N
-	6Ev6h/+iwYaVYrfESnjFkXK86XP9/bJjROfsJTFj7adObhEMXYepf2iJLoXV7nbcwFlU1TDpwy7
-	PuBC6RN4L3JX3s5hBa2Bk/1romRGTVFrd72du1MjU12up7D3qNZ36mhCPZ3lVCW63JHGCZMZ33F
-	aY0pvnaqEG8wnOvxS/jUGanknRmxT4zniKdB5q92waE+IwdpumtcIwIbB+l8oiyVs
-X-Received: by 2002:a05:6000:2c04:b0:498:1a65:50ce with SMTP id ffacd0b85a97d-4d1ea4b377emr21649053f8f.22.1796650948208;
-        Mon, 07 Dec 2026 05:42:28 -0800 (PST)
-X-Received: by 2002:a05:6000:2c04:b0:498:1a65:50ce with SMTP id ffacd0b85a97d-4d1ea4b377emr21648993f8f.22.1796650947759;
-        Mon, 07 Dec 2026 05:42:27 -0800 (PST)
-Received: from trufa.redhat.corp (mx0.herbolt.com. [5.59.97.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm23383018f8f.40.2026.12.07.05.42.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:42:27 -0800 (PST)
-From: Lukas Herbolt <lherbolt@redhat.com>
-To: zlang@kernel.org
-Cc: fstests@vger.kernel.org
-Subject: [PATCH] common/quota, generic/234: filter unrelated setquota errors about /run/user mounts
-Date: Mon,  7 Dec 2026 14:42:01 +0100
-Message-ID: <20261207134201.2986157-1-lherbolt@redhat.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/YiuZjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BB711F0093B
+	for <fstests@vger.kernel.org>; Mon,  7 Dec 2026 13:58:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651904;
+	bh=X6aLuhPyp3Q7LmFtO4NN5L+hbs6aFC6HJntKEIDddNk=;
+	h=Date:From:To:Subject;
+	b=U/YiuZjIuuwn+38GqKSIzIhpoLHfUl6YwmqPHoZbD4N8W52Gq9umlyApWHBoVkKkg
+	 UhNyhifE8CApyi9S/m8yvLanPwJ+kOvr0yOHHX7ZG7d/cu63OhqxmJZZSqu9WUlMIM
+	 x6k3npIE5asTBdx9OZ+x6vmA9rrG0vvfQ1xR9nKcJGR4ZK2FuXHgwVlQm/0IBYT3Ak
+	 PxrAPkkkM6hGuOaNTyvPuqu+zGnmnKzvijV2ztoSVicU/eD5gjltC0x0TYaCW1cNcB
+	 5s5pQVs5oemYpcynZH3QZtE/UCGDoT6jEwqJRcuN4uYDu21gV6Gq8nJSstfvcxQ+LT
+	 lx0HCdNxpzCLQ==
+Date: Mon, 07 Dec 2026 21:58:20 +0800
+Message-ID: <ea1af477a7778dfde559fc51cc92e34f@kernel.org>>
+From: Zorro Lang <zlang@kernel.org>
+To: fstests@vger.kernel.org
+Subject: [ANNOUNCE] fstests: merge v2026.11.10 onto master branch
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -110,86 +53,160 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha256;
+  protocol="application/pgp-signature"; boundary="tUHo5gmVAytq"
+Content-Disposition: inline
 
-When generic/234 runs setquota against $SCRATCH_MNT, setquota may
-iterate over unrelated mounted filesystems and emit errors for
-mountpoints that do not support quotas:
+--tUHo5gmVAytq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  setquota: Unable to get a filedescriptor from mountpoint: /run/user/<uid> ..
+Hi all,
 
-These errors are emitted on stderr regardless of the filesystem
-setquota was actually invoked on, and they cause spurious failures
-(and golden output mismatches) in generic/234.
+The master branch of the xfstests repository at:
 
-This is typically observed when generic/234 runs right after
-generic/233: the earlier test leaves the system in a state where
-setquota's scan of other mountpoints (notably the per-user
-/run/user/<uid> tmpfs mounts managed by systemd-logind) starts
-tripping over quota-unsupported filesystems, so the noise shows up
-in 234's output.
+	git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git
 
-Add a _filter_setquota_err() helper to common/quota that drops these
-unrelated setquota complaints, and pipe all setquota invocations in
-generic/234 through it. The quota operations on $SCRATCH_MNT itself
-are unaffected; only the noise from unrelated mountpoints is
-filtered.
+has just been updated to v2026.11.10 version.
 
-Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
----
- common/quota      | 8 ++++++++
- tests/generic/234 | 6 +++---
- 2 files changed, 11 insertions(+), 3 deletions(-)
+Thanks,
+Zorro
 
-diff --git a/common/quota b/common/quota
-index 5d351fdf5bec..773aad9a9e1c 100644
---- a/common/quota
-+++ b/common/quota
-@@ -175,6 +175,14 @@ _scratch_enable_pquota()
- 	esac
- }
- 
-+_filter_setquota_err()
-+{
-+	# setquota iterates over all mounted filesystems and complains
-+	# about unrelated ones (e.g. /run/user/<uid>) that don't support
-+	# quotas. Filter those out.
-+	sed -e "/setquota: Unable to get a filedescriptor from mountpoint: \/run\/user\//d"
-+}
-+
- _require_setquota_project()
- {
- 	setquota --help 2>&1 | \
-diff --git a/tests/generic/234 b/tests/generic/234
-index 4b25fc6507cc..1f04c772dc29 100755
---- a/tests/generic/234
-+++ b/tests/generic/234
-@@ -36,7 +36,7 @@ test_setting()
- 				type='g'
- 			fi
- 			if [ $OP -eq 10 ]; then
--				setquota -t -$type $j $j $SCRATCH_MNT
-+				setquota -t -$type $j $j $SCRATCH_MNT 2>&1 | _filter_setquota_err
- 			elif [ $OP -lt 5 ]; then
- 				ID=$((($RANDOM*32768+$RANDOM)%$idmod))
- 				if [ $UG -eq 1 ]; then
-@@ -46,14 +46,14 @@ test_setting()
- 					SETGIDS[$SETGCOUNT]=$ID
- 					SETGCOUNT=$(($SETGCOUNT+1))
- 				fi
--				setquota -$type $ID $j $j $j $j $SCRATCH_MNT
-+				setquota -$type $ID $j $j $j $j $SCRATCH_MNT 2>&1 | _filter_setquota_err
- 			else
- 				if [ $UG -eq 1 ]; then
- 					ID=${SETUIDS[$(($RANDOM%$SETUCOUNT))]}
- 				else
- 					ID=${SETGIDS[$(($RANDOM%$SETGCOUNT))]}
- 				fi
--				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT
-+				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT 2>&1 | _filter_setquota_err
- 			fi
- 		done )&
- 	done
--- 
-2.56.0
+The new head of the master branch is commit:
 
+71641219a506 generic: check that RWF_DONTCACHE I/O drops its folios
+
+New commits:
+
+Andrey Albershteyn (2):
+      [7e636452ed4f] check: set seqres before calling init_rc which could write there
+      [88a7dde2f616] xfs/619: fix mistyped seqres.full variable
+
+Christian Brauner (1):
+      [2c441bfacee8] src/vfs: skip whiteout-device fixtures on overlayfs
+
+Darrick J. Wong (1):
+      [afc1dbc731b9] generic/805: mask unmount failures on cleanup
+
+Filipe Manana (2):
+      [9629b4c11da4] btrfs: test fiemap does not merge compressed extents
+      [591dc4f87a1e] btrfs: test compression attribute on filesystems mounted with nodatacow
+
+Jeff Layton (1):
+      [e1b8c0ff172c] tools/get_maintainer.pl: accept and ignore --nogit-chief-penguins
+
+Johannes Thumshirn (1):
+      [f0c21237aee6] btrfs: test that fsynced data on a RAID stripe tree survives a power failure
+
+Lukas Herbolt (2):
+      [2c690bd2955c] lib/random.c fix undefined behavior on signed integer overflow.
+      [b4afae2800be] xfstests: Unify the build targets under LINUX_TARGET
+
+Qu Wenruo (1):
+      [f6983d7fdbed] fstests: generic: add a test case to check fsverity reads
+
+Tal Zussman (3):
+      [d64bdb8a716e] common/rc: probe pread options with a real read
+      [77d36b1aae2a] common/rc: pass -V 1 when probing pwrite and pread -U
+      [71641219a506] generic: check that RWF_DONTCACHE I/O drops its folios
+
+Zorro Lang (6):
+      [5a210444809f] fstests: rename _*_fs_sysfs_attr helpers to _*_fs_sysfs_dev_attr
+      [36877358472e] fstests: consolidate _require_fs_sysfs and _require_fs_sysfs_dev_attr
+      [edb33f6e3d1d] common: move btrfs-only sysfs policy helpers out of common/sysfs
+      [18e17a0c7e8f] common/rc: add helpers for /sys/fs/$FSTYP/features/
+      [24be66f776ab] common/rc: use common helper in _require_fanotify_ioerrors for f2fs
+      [4c9f6e56ad64] fstests: replace btrfs specific helpers with common sysfs helpers
+
+
+Code Diffstat:
+
+ check                     |   8 ++-
+ common/btrfs              | 176 ++++++++++++++++++++++++++++++++++++----------
+ common/rc                 | 123 +++++++++++++++++++++++++-------
+ common/sysfs              | 145 --------------------------------------
+ common/xfs                |  24 ++++---
+ lib/random.c              |  34 ++-------
+ src/Makefile              |  55 ++++++++-------
+ src/vfs/idmapped-mounts.c | 154 +++++++++++++++++++++-------------------
+ src/vfs/utils.c           |  25 +++++++
+ src/vfs/utils.h           |   1 +
+ tests/btrfs/010           |   3 +-
+ tests/btrfs/055           |   2 +-
+ tests/btrfs/056           |   2 +-
+ tests/btrfs/112           |   2 +-
+ tests/btrfs/131           |   2 +-
+ tests/btrfs/165           |   2 +-
+ tests/btrfs/188           |   2 +-
+ tests/btrfs/192           |   2 +-
+ tests/btrfs/201           |   2 +-
+ tests/btrfs/205           |   2 +-
+ tests/btrfs/209           |   2 +-
+ tests/btrfs/211           |   2 +-
+ tests/btrfs/219           |   3 +-
+ tests/btrfs/231           |   2 +-
+ tests/btrfs/253           |  29 ++++----
+ tests/btrfs/285           |   3 +-
+ tests/btrfs/296           |   8 +--
+ tests/btrfs/304           |   4 +-
+ tests/btrfs/305           |   4 +-
+ tests/btrfs/306           |   4 +-
+ tests/btrfs/307           |   4 +-
+ tests/btrfs/308           |   4 +-
+ tests/btrfs/311           |   2 +-
+ tests/btrfs/313           |   2 +-
+ tests/btrfs/314           |   2 +-
+ tests/btrfs/315           |   2 +-
+ tests/btrfs/329           |   5 +-
+ tests/btrfs/334           |   5 +-
+ tests/btrfs/342           |   2 +-
+ tests/btrfs/352           |   2 +-
+ tests/btrfs/361           |  50 +++++++++++++
+ tests/btrfs/361.out       |   8 +++
+ tests/btrfs/363           |  66 +++++++++++++++++
+ tests/btrfs/363.out       |  15 ++++
+ tests/btrfs/364           |  44 ++++++++++++
+ tests/btrfs/364.out       |   5 ++
+ tests/f2fs/025            |   2 +-
+ tests/generic/098         |   2 +-
+ tests/generic/101         |   2 +-
+ tests/generic/805         |   2 +-
+ tests/generic/810         |  72 +++++++++++++++++++
+ tests/generic/810.out     |   2 +
+ tests/generic/811         |  77 ++++++++++++++++++++
+ tests/generic/811.out     |  11 +++
+ tests/xfs/006             |   4 +-
+ tests/xfs/177             |   4 +-
+ tests/xfs/264             |  14 ++--
+ tests/xfs/619             |   2 +-
+ tests/xfs/668             |   6 +-
+ tests/xfs/669             |   6 +-
+ tests/xfs/670             |   2 +-
+ tools/get_maintainer.pl   |   2 +
+ 62 files changed, 822 insertions(+), 433 deletions(-)
+--
+Zorro Lang
+zlang@kernel.org
+
+--tUHo5gmVAytq
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Disposition: inline; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEI6yX1/+Fhk84DbzBlNbPkfr2tMwFAmsWu2cACgkQlNbPkfr2
+tMzUFg/5ASnvPdWMod7jdUUwai3gf7GaXPXwer0bX78Kih2MNwtNzrrzudiZBpcz
+CljGEXjNOcsLHText4w0ngOn7vamaQ0vLybTqi5QJVL6geXMNd7CkPxXlQbGUjD+
+YGD7Obk/jtQ0pNv9Y8tfEH8ObTbZOMQoP4PHjCjMo+uxudj7jiV92proywPMW5CS
+jEUOxK8LZIVCyEmLzuiTThHOl/+3JewAdGpiY5AA9Y+t81MccuNB0UJOuT9IcoNB
+3NFO0xUtr0kM8EZ44g09sfik+I5ZWhSaVV/M28aVt7BiXwLuNxaO0TkZ35gioruk
+Lr0VSRWW7Np8s7haV02IWzj1wwFmqISGAdmm144bvsUUqqvAAWasyvqZnKCTbqyM
+g/m+s6xfPRvILy6pnkwnDUe3hpMChm4RNjVNN7q12kpenm30z03aVvsoBDFPRipo
+/eb54mIOT1P+BRBEAFp0tl7jrG0BXvoU3lZT+2UTjwAB+E23GMhvJRglg2pMQ19N
+HxOVwksrd6Lwhz+jBNFqhuXAFq8cor3ukPuv9IweTkM/8rtWGU5yTjivERlCXUCp
+AL3vnjHlLWXVbcpN+nA6+qI9yrGOCuUX3W01scG5P+siB88Vqk1+AWrZ1f7WJ5BZ
+c4On7jop5kqM2xk5fO8v73816MctiNXbBfCA++bkKW8quTMSsLc=
+=FyMw
+-----END PGP SIGNATURE-----
+
+--tUHo5gmVAytq--
