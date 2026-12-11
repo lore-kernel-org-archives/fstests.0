@@ -1,110 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006097;
-	b=Q/p3ZFz5gH+4CtQNIyhZafeDOPuovt6PKvr8Gwn6DabWkPgLXLsVS8jA2Iry1X0szRA7
-	 PloTb5bvSjWPUw/I374UF/1286ol0N/YJ6kCOTsZzPzqwhNS8IBJmtFa0QLQJszdCiu85
-	 PkAus/kTsNOCC3kOyNcdvEaTTIx6z//x6etxcfNUnr349DkyxJA5KiKWgY1X0zabek8tL
-	 Sdyss0DTTiaBpY6E1Dy57Y9FOVmxQ3hNPF5YSX4qv8rAVi+cy5yV3aGEZxMmY/4awf8mF
-	 +GykuERJRDFSBNtsABTBkUfvxY0Bmz5isGwxJbjAhXi/WHMF6zqti8jyLILRQDfLYmA==
+	t=1797011411;
+	b=eftRHlTep5qGyvs0R5K/G7gZCGALM3yx6w/Cr58pXpGAN85uimCGqL6UftGB9Xd7lowE
+	 4xFy/C+iEmkJhQQG737OM4SBLU7JDCB82k3Xtze2yU4AW4CDdUP+qu8VbaHaCm4Nvjj1P
+	 aKmhbGzemwz6OiY9YeFcDnoAt07LQnd06WrYs4mEZ1m3VrAXLotrCksFtNBIYjo3pxBt0
+	 MBQg61pCUQmKmNXGdyim8S7QrSTbPex2V3fe+YXx0Va8tyrbi2hcVRz33J60KRNbbgNpa
+	 NbB2CHPD2JswCu+aQZcHhVct8fUlOSFARUPAzAiH2Kf+ohapL1D51/+Nn34cYG542sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006097;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VQg7gy0130O1+sfv1kyQYf6uQIbkvC7llRoiLShnouA=;
-	b=DOVbngjerNWDR6rp6rRd2EWDC+Ho9R5n4RfqY+96RYSzA+cVthorGpe5IoTiHfD0oofL
-	 qSXZyakXfjuutAPUuYoaEAv3pTuSMQ2KEE33MP/MlXanrDImruSicCldz9lSE94W+IXbI
-	 7gSuQL1F15G1yVQuV4dHE7k9JGcQdBiojUMie08CAhhKrw5dEojcBuXaWIkxWEvF0fE8a
-	 iuDVFxV32aalrCRSbGOTtYpuENTIhAAr2ZwLp/U+YLhoKVDpA8nE7Ej8N6jx/+CKTemfv
-	 eIKmYP1jZbpWJoHOmqvYbuVHvIPX1FoUe6+gGUfh5IY1AA/IX3E05+GbxLLVy09pwiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011411;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=LSDo9D3Z/uaanbyF9EG9ePRp3XY8NZhissDHWmsl90I=;
+	b=NAucYMHr2yEytkZHiJOU8AwWKRTAUflGvcjmaAYH5GvttZZ1szhFHwZJ0BOlo0ofK9Qp
+	 tBsk3pxAI7OUor0ho/dzted/MiMiIdH88Hq0HrAbI8yU6CwVmeX4CPcTC2euxbLsGS1r9
+	 91JV5r+oJLJxUXuHHTtmvvC5fvhgHDrvMS37XtI8A6/ljK7LuUaMpPJgSsZkjeu7TjWIT
+	 H1gu1/1N3UPHD5m88sagvhhZPgdq67wDueN/F1POPV8XUD14ybMjiFMGzyFHWvUjQeYBQ
+	 lhhLZrYpR9yHiT23UFJWDXUUwLtyqFNeS9Zt7Hw0/Sz5k/jLD5aY3IEiTBjSndebQMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YjSHd3kt;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aqBX8ukz;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dQNNCeRU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WT72cA4X;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D61606A31D
-	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 16:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D61606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B12F606A685
+	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 17:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B12F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YjSHd3kt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aqBX8ukz
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id F415E1300F5D
-	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 11:21:35 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:21:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797006095; x=1797009695; bh=VQ
-	g7gy0130O1+sfv1kyQYf6uQIbkvC7llRoiLShnouA=; b=YjSHd3kttVyo33gNDt
-	SWgjlFNVc5oa1wuPFlZlU+WOkTU5v7Geh3uIsk3ejMNsqJ5jgYkN7KCfd3l1Nm4c
-	BcJZ2G2Ccu2sM+QfQuyqwnF7qlsZ3nGPByBVtUiIZY+cgBoBV1aFEKZGKthy2d/u
-	BLEBEDWnV155SFMRsz4yhuQxmGDQOZzBdZdKuuC4BPMHwnlF1dpKbDrIrRCUaZjj
-	TxDKWjhuJ/DhhCs4xiKPDhcgNH09rX2TRQLZKAzEiJY8kLAlyZ7srtr1Sq7qtDGG
-	3iGNFpQBKftNAaJ0gikfjgtuu7r5vJE2+4/9QKudmK3E6DZ+CqICELZ9ezyatp0T
-	4LKg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797006095; x=1797009695; bh=VQg7gy0130O1+sfv1kyQYf6uQIbk
-	vC7llRoiLShnouA=; b=aqBX8ukzCfWBFAMv3b6R6UB93kVkiRDltDOI4Nzqui0l
-	e4a50gW+n+ZaEI/sbM+RDiJcOVAII6MBy3apTQkFpS7+cyXR706iS7WLIeJp42gT
-	Eu2vuZas0S/xPQVMYGdzxO/AD00KXa7ENWHZmG7aS/owkn7fr9fG4oA4W8++vkWD
-	53TOuli0qfXIkYpyf7ZUbwmYZepOaXUvseWTmdMqNEt2mgC4oMz7G2YWpAFNpNxQ
-	Ok4q9HnVc5CH4WhzFp2h9XhFGBgiBoXGv2N3ifXGYECVDiLQbh3zUkuDXPs2FJXA
-	V86mRW72uXnLaBWE5WsFunC1x7rBpdjb2d1wsRO6Ww==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797006095; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:mitUx9++ibVwkYRz00mYASXwqTFU3f+J2y90JoGnRilrmpc
-	YSUdZQUgiiAAKt/HqMDtp9HBhNawodxSQlz52kqTbIniOo0MLiCk+YIzyOpPEyH+
-	+LXy5Z4Kzenv8w7E+opw4rk+hUSlaPJvQBnvPmZusKsEq27VCHHg+w/LzJLJXHZr
-	3I70lYd3/e4epPBYAWBJ4p9za1f4SVddRFQ7PNDMGOZedZ+J82hZTmB7HpGv/lt+
-	a2fRmopKm+WrP8bKxx0IGzVHN0cWddcfRFet+WhfCrhO0lasSFXeEoSbKsZNKYr0
-	53+Q5y94LIRB4IX2GGqJZOe7zrc8LWbMIOu00eQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:t+UrbKKubpBDu6LhhpciXTAr3yIkbV35PR2npCgSTZ0=:gcOxzcJ0TWxFYDypxs+3L++SzW9meVcE3FtH7kwr4SM=;
-X-ME-Sender: <xms:DyMca7DB-eaF2DyWp0HcVjL50Yn0UUbbaAIjW3LRfu_ma9rfTe9BDQ>
-    <xme:DyMca8VrKsa-EYmv3yhUQqO2F4k0wTDUxfCguVvAu10cpCXXi7_imHKLpTNDBtI5K
-    zsE2JSz3ofSiWoLFqsmBnqzaUTH9zuZ5zDqJ77iJ0rhje6-2W5xzS6L>
-X-ME-Proxy-Cause: dmFkZTGrMi2ALbhc2VtfEcrCknphE2JxzNinNDt/+vTBHbtHoiyIBeOuvl38NI5xgJ0LEV
-    RnlTDNX9BDZO5nRte0Lz6eEzjImk11+fT4MKagTN6yfWfaWW/4Db3tmDq+jCNLz2x4Ol9y
-    ykiyO1bhgc3JRA1pU+RIoQcsaYg+OJqYpq+9xhlNdBlXwYtfcDgSt7yMasK5oU3zB57s6y
-    zScPcM8U7QLPv9wTko3ruBbET8jlvqEbtoWw4u6uHt6QdBwX2yGcgA5OIKFw5sm2Fhz0HU
-    VKSt5sPU+U8Ma392vztBxGoIInBLgJVmjjkULQHgI91ABBjctRlcvEf0ahlM6UnAZwenQz
-    gQSVilxElqjmt8Z8KMr7W3QCbU2NWyfUTlj5lU72pSoa6bNv/3agWMGXIc25DbifQ8MLEm
-    5STPPWqS4LIuDcOQo9DkmI2No4BU8ujUbr7PdWynoSSADx2sWlzny8stmVDZkAxJHv877F
-    dHdnZ7/bLw4K5t/KfVCvYqGOQioiuMYDmspKSqOF8Bra0zX+J9LDsv8WYKOtQ8QrXK19Uq
-    ffeDpgBniWbz2ceF1dzoDhYy+YTQnZY1Ulm5oNSduzTeFo8khO7ZJ4J/rVBAmGbVJ1O8pL
-    YXgVxJSYgib6jPD8LGe7UKZ3aoPi0mo3f2G/RwjF3QSwi0aIwul5ObVZlCCA
-X-ME-Proxy: <xmx:DyMca8poNevOY1QLREbPbNI3A3RfZb1sTU46ygBTVn5AhHd23vvPgw>
-    <xmx:DyMca-FnsTaSxkQ5erfBoj3YPM1sjfWtAQQDQ7U-kJiphY1vFQJPKA>
-    <xmx:DyMca0t0NBbKCb4GCii5QeBgryCUCbbDjUWwIuBWl_Z30DT4c2XY1A>
-    <xmx:DyMca4XMIe-LaeDGlSErn58-YZea_it2YSL7buPVAVkz7SDw0PSHoQ>
-    <xmx:DyMca4s4aUKROTv8VfkioK0wxdZA-KYj2tl8Os4iAWoleBYz_7-_EzK7>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 4387CB6006E; Fri, 11 Dec 2026 11:21:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dQNNCeRU;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WT72cA4X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797011410;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LSDo9D3Z/uaanbyF9EG9ePRp3XY8NZhissDHWmsl90I=;
+	b=dQNNCeRUxwQ8MgUyFAItmK8Jp8OA4c/grFLNZZbAp+x+kfLjbEQAuyYHYKXL+oMQyefsDl
+	DDJ+6zIF1ws8l181aIrGfJNVZNW63XIcBzowsE4Luif1p7E0TygtprtERTYkRHf7GwQeBw
+	7q1SMxmuEmJDoodeEulzDKVPLFH5Fj8=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-102-InMt08i6MquEOL0oLBtr9g-1; Fri, 11 Dec 2026 17:50:03 +0000
+X-MC-Unique: InMt08i6MquEOL0oLBtr9g-1
+X-Mimecast-MFC-AGG-ID: InMt08i6MquEOL0oLBtr9g_1797011402
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4a82fb7e71eso662471f8f.0
+        for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 09:50:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797011402; x=1797616202; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LSDo9D3Z/uaanbyF9EG9ePRp3XY8NZhissDHWmsl90I=;
+        b=WT72cA4X92HZP+p4b+M7O9l76IkVBUFwlTJugnfmWsKEF2flK/vL6y/SuQ5w8Fw+C6
+         m6vgSbmgifm1HaR6zJA3OWC/xZxEwLgdjF7614hcZWyM6RZNon5xJOyQzRtj0NxXyk+Z
+         a8nImDduQu3LJmdRjHof20CWVwkYsc/6LS8W9uFwGTm3BmFcvoe8RCn//umeUh7UERpe
+         N3k/GWqjLd9C+MsztULoty/plRluRO0JkTMYbJsKWnvE2Er9QZ1r+aEWQLKuV//sg8Zk
+         zLiV58Ta1HOJMKNCie3XFcwTGM/4N2tvL9FhRcIL2mbgZ5zivpCNWpApR5Tn5+UqJK4M
+         /G4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011402; x=1797616202;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LSDo9D3Z/uaanbyF9EG9ePRp3XY8NZhissDHWmsl90I=;
+        b=sFGsdTXdZLGdOPv1NyuiCX9NQdEfQ/hbmWD/6cJD1ARF+gE6GHRSeFaGUmzwYzx/NG
+         IAh5J5/Km16MCdFh2+T+CFs4C4SwtsZ9N/wqfWlKaQE+ke8nH8iDAaBeQiBkJZSjmmbu
+         pqKuG08CHTN5FinR6iGbfaSyIEtAQop2Bo0Yw35dnuH9xLzY7ImrpIAM1NI+dgrbe5s1
+         LJ06exEF3qGVinwbX3zmQ34IZ9GCx3YN+KBpWzXG6t2u/5dYY3YzxwO9kulL9XN9b2JS
+         0Vx7PnDazRELeqbUbC6c6ux135MC7jR8ZdmnibXBjDS6iX3IRACWquqwgpKbdwycjTXB
+         uNxw==
+X-Forwarded-Encrypted: i=1; AL+hErEISZcmiNamrXqN6mL3AVb/NQFArciwYEc3MwS9u1wbI404w797+7VibqOtKBv2veRQKO4Nb19J@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9pajWGUiTbvjN7iUgyeZDaqW6SWWcxsDVjx3WNDWrlRxxWunc
+	mTpxK5SGw46L/ZNqKrE4EdilHYl8O0PvQWvVLvek3m8hhD5DfayPlDX4TL9VUptLnnCsHWPVaIZ
+	1XdQpPTCnI0aIe4J0BAFQNp9kEeLp5EKD6xHegA4BT12qEavIcGfF4yqTOsXw93a6dWo=
+X-Gm-Gg: AZFdTZeD+wh+nFiT3vC1XJjIFAnUxtlx+oLT94LQ/yF5A6pn5QEODo0b97RNySf8LgU
+	VfQbrPArxnOsFZLxyb97bTIVQFURFBZMG7P20SiYwb6G0PQHZGLwsJq0FBQEIIMbg8cWvA6vzn6
+	3oU8LmD87XRz7hB+19c5fi+wopMCHhPuJRdc3PsKMHoPyH+cmnAaYWzjEVIKNQE+jLcz3qT/V5I
+	grNn0vJTsVhMIps6cexh9JOuxi2K4F8dpfEsCSMOSHIJIfUwfiW1xjYoSj/nH5gs4zyqaxxzLwQ
+	qSe6pGZ2HymZEMDV9fmJXepmeflI5OFOLiJbIXfrjn9DqTASB7StaHyo4s2WICuVtYpHONbG6QQ
+	vCY0ZV3RDtgFRvXh+3EeQI1B6REXeuPilOXACfJnXYew/peAqrdSIyw==
+X-Received: by 2002:a05:600c:83cf:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc27a40f8dmr79778065e9.32.1797011401845;
+        Fri, 11 Dec 2026 09:50:01 -0800 (PST)
+X-Received: by 2002:a05:600c:83cf:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc27a40f8dmr79777565e9.32.1797011401465;
+        Fri, 11 Dec 2026 09:50:01 -0800 (PST)
+Received: from localhost (mx0.herbolt.com. [5.59.97.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc30be4985sm4464525e9.4.2026.12.11.09.49.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:50:00 -0800 (PST)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -113,115 +107,122 @@ List-Subscribe: <mailto:fstests+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AKKx9uB8Yi1R
-Date: Fri, 11 Dec 2026 11:21:14 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Zorro Lang" <zlang@kernel.org>
-Cc: "Darrick J. Wong" <djwong@kernel.org>, fstests@vger.kernel.org,
- linux-xfs@vger.kernel.org
-Message-Id: <20261211-b4-syncfs-flush-test-v1-1-66a0d8b1c312@bacik.io>
-Subject: [PATCH] generic: test that syncfs flushes the disk cache
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 18:49:59 +0100
+Message-Id: <DNI3DK42KGRT.3MN3ICI0TMDMW@redhat.com>
+Cc: <zlang@kernel.org>, <fstests@vger.kernel.org>, "Jan Kara" <jack@suse.cz>
+Subject: Re: [PATCH] common/quota, generic/234: filter unrelated setquota
+ errors about /run/user mounts
+From: "Lukas Herbolt" <lherbolt@redhat.com>
+To: "Christoph Hellwig" <hch@infradead.org>, "Lukas Herbolt"
+ <lherbolt@redhat.com>
+X-Mailer: aerc 0.22.0
+References: <20261207134201.2986157-1-lherbolt@redhat.com>
+ <axuTJrmelJnd3DwH@infradead.org>
+In-Reply-To: <axuTJrmelJnd3DwH@infradead.org>
 
-XFS only flushed the disk cache in syncfs() if its log had something to
-write.  Writing back an in-place overwrite doesn't dirty the log, so a
-power failure could lose the overwrite after syncfs() had returned.
+On Fri Dec 11, 2026 at 7:07 AM CET, Christoph Hellwig wrote:
+> On Mon, Dec 07, 2026 at 02:42:01PM +0100, Lukas Herbolt wrote:
+>> When generic/234 runs setquota against $SCRATCH_MNT, setquota may
+>> iterate over unrelated mounted filesystems and emit errors for
+>> mountpoints that do not support quotas:
+>>=20
+>>   setquota: Unable to get a filedescriptor from mountpoint: /run/user/<u=
+id> ..
+>>=20
+>> These errors are emitted on stderr regardless of the filesystem
+>> setquota was actually invoked on, and they cause spurious failures
+>> (and golden output mismatches) in generic/234.
+>>=20
+>> This is typically observed when generic/234 runs right after
+>> generic/233: the earlier test leaves the system in a state where
+>> setquota's scan of other mountpoints (notably the per-user
+>> /run/user/<uid> tmpfs mounts managed by systemd-logind) starts
+>> tripping over quota-unsupported filesystems, so the noise shows up
+>> in 234's output.
+>
+> Not totally against a filter, but shoudn't we fix this in the quota
+> utility as warning about an unrelated mount seems not very helpful?
+>
+I started working on the quota fix, but then I saw Ted already send it.
+I run (and maybe others too) upstream xfstests on downstream distro kernels=
+.
 
-Overwrite a file, commit its timestamp update with an fsync() of another
-file, and call syncfs().  Then replay the dm-log-writes log up to that
-point and check that the file has the new data.
+Even with the Ted's fix it will take some time to for the distributions to=
+=20
+ship it.
 
-The kernel fix is "xfs: flush device caches in syncfs to avoid data loss".
+>>=20
+>> Add a _filter_setquota_err() helper to common/quota that drops these
+>> unrelated setquota complaints, and pipe all setquota invocations in
+>> generic/234 through it. The quota operations on $SCRATCH_MNT itself
+>> are unaffected; only the noise from unrelated mountpoints is
+>> filtered.
+>>=20
+>> Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
+>> ---
+>>  common/quota      | 8 ++++++++
+>>  tests/generic/234 | 6 +++---
+>>  2 files changed, 11 insertions(+), 3 deletions(-)
+>>=20
+>> diff --git a/common/quota b/common/quota
+>> index 5d351fdf5bec..773aad9a9e1c 100644
+>> --- a/common/quota
+>> +++ b/common/quota
+>> @@ -175,6 +175,14 @@ _scratch_enable_pquota()
+>>  	esac
+>>  }
+>> =20
+>> +_filter_setquota_err()
+>> +{
+>> +	# setquota iterates over all mounted filesystems and complains
+>> +	# about unrelated ones (e.g. /run/user/<uid>) that don't support
+>> +	# quotas. Filter those out.
+>> +	sed -e "/setquota: Unable to get a filedescriptor from mountpoint: \/r=
+un\/user\//d"
+>> +}
+>> +
+>>  _require_setquota_project()
+>>  {
+>>  	setquota --help 2>&1 | \
+>> diff --git a/tests/generic/234 b/tests/generic/234
+>> index 4b25fc6507cc..1f04c772dc29 100755
+>> --- a/tests/generic/234
+>> +++ b/tests/generic/234
+>> @@ -36,7 +36,7 @@ test_setting()
+>>  				type=3D'g'
+>>  			fi
+>>  			if [ $OP -eq 10 ]; then
+>> -				setquota -t -$type $j $j $SCRATCH_MNT
+>> +				setquota -t -$type $j $j $SCRATCH_MNT 2>&1 | _filter_setquota_err
+>>  			elif [ $OP -lt 5 ]; then
+>>  				ID=3D$((($RANDOM*32768+$RANDOM)%$idmod))
+>>  				if [ $UG -eq 1 ]; then
+>> @@ -46,14 +46,14 @@ test_setting()
+>>  					SETGIDS[$SETGCOUNT]=3D$ID
+>>  					SETGCOUNT=3D$(($SETGCOUNT+1))
+>>  				fi
+>> -				setquota -$type $ID $j $j $j $j $SCRATCH_MNT
+>> +				setquota -$type $ID $j $j $j $j $SCRATCH_MNT 2>&1 | _filter_setquot=
+a_err
+>>  			else
+>>  				if [ $UG -eq 1 ]; then
+>>  					ID=3D${SETUIDS[$(($RANDOM%$SETUCOUNT))]}
+>>  				else
+>>  					ID=3D${SETGIDS[$(($RANDOM%$SETGCOUNT))]}
+>>  				fi
+>> -				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT
+>> +				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT 2>&1 | _filter_setquota_er=
+r
+>>  			fi
+>>  		done )&
+>>  	done
+>> --=20
+>> 2.56.0
+>>=20
+>>=20
+> ---end quoted text---
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- tests/generic/816     | 64 +++++++++++++++++++++++++++++++++++++++++++
- tests/generic/816.out |  4 +++
- 2 files changed, 68 insertions(+)
- create mode 100755 tests/generic/816
- create mode 100644 tests/generic/816.out
 
-diff --git a/tests/generic/816 b/tests/generic/816
-new file mode 100755
-index 00000000000000..4e05dd812a4c33
---- /dev/null
-+++ b/tests/generic/816
-@@ -0,0 +1,64 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Josef Bacik.  All Rights Reserved.
-+#
-+# FS QA Test No. 816
-+#
-+# Check that an overwrite survives a power failure after syncfs, even if the
-+# filesystem had no metadata to commit.  The disk cache has to be flushed in
-+# that case too.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick log replay thin
-+
-+_cleanup()
-+{
-+	cd /
-+	_log_writes_cleanup &> /dev/null
-+	_dmthin_cleanup
-+	rm -f $tmp.*
-+}
-+
-+. ./common/dmthin
-+. ./common/dmlogwrites
-+
-+_fixed_by_fs_commit xfs xxxxxxxxxxxx \
-+	"xfs: flush device caches in syncfs to avoid data loss"
-+
-+_require_scratch_nocheck
-+# dm-log-writes only records the main device
-+_require_no_logdev
-+_require_no_realtime
-+_require_log_writes
-+_require_dm_target thin-pool
-+_require_xfs_io_command "syncfs"
-+_exclude_scratch_mount_option nobarrier barrier=0
-+
-+# Use a thin device to provide deterministic discard behavior. Discards are used
-+# by the log replay tool for fast zeroing to prevent out-of-order replay issues.
-+sectors=$(($(_small_fs_size_mb 200) * 1024 * 1024 / 512))
-+_dmthin_init $sectors $sectors
-+_log_writes_init $DMTHIN_VOL_DEV
-+_log_writes_mkfs >> $seqres.full 2>&1
-+_require_metadata_journaling $LOGWRITES_DMDEV
-+_log_writes_mount || _fail "mount failed"
-+
-+$XFS_IO_PROG -f -c "pwrite -q -S 0x61 0 64k" -c syncfs $SCRATCH_MNT/file
-+
-+# The overwrite updates the timestamps.  Get them committed by calling fsync on
-+# another file, which leaves only the dirty data for syncfs to write.
-+$XFS_IO_PROG -c "pwrite -q -S 0x62 0 64k" $SCRATCH_MNT/file
-+$XFS_IO_PROG -f -c fsync -c syncfs $SCRATCH_MNT/other
-+_log_writes_mark synced
-+
-+_log_writes_unmount
-+_log_writes_remove
-+
-+# dm-log-writes holds back a non-FUA write until the next cache flush, so
-+# replaying up to the mark leaves out whatever was still in the disk cache.
-+_log_writes_replay_log synced $DMTHIN_VOL_DEV
-+_dmthin_mount
-+_hexdump $SCRATCH_MNT/file
-+_dmthin_check_fs
-+
-+_exit 0
-diff --git a/tests/generic/816.out b/tests/generic/816.out
-new file mode 100644
-index 00000000000000..152f4ff31296a5
---- /dev/null
-+++ b/tests/generic/816.out
-@@ -0,0 +1,4 @@
-+QA output created by 816
-+000000 62 62 62 62 62 62 62 62 62 62 62 62 62 62 62 62  >bbbbbbbbbbbbbbbb<
-+*
-+010000
-
-base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
