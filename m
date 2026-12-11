@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000956;
-	b=MzmOxaeRe2/Wu9OeGhvkYg1+RSoWNu5U2afT5sf3N31KVR8kR6uRfnCYG042Qrx9C5sr
-	 c9DuDBb91K3+H10wU9cFcB8KPqcriX2b/+mFeCSx7IpcAofgUuK5k2hgAGt08IUj+voFz
-	 4UAhyKxnWixQNhCQi8/f+w4xdHIaKV3nF1KEYLsnARBQcMBJ6F4yeCYjrz6mxhUjQx3iI
-	 Qnf+elbo/IYJscuzIYC+KGv4BpgiomjlUkts5Lgl2UI+dLQQzqOw9UD5Re+sTSdChJuyx
-	 JduM7GUZgcSPxZtx/jQAnoGHeoEZlEdxqPIven/RqSnVEzy0ZcyCbRnslTXp6l3U0Sg==
+	t=1797003811;
+	b=xMyVHRIWCRjcBVRUkOW5aT/Wj3xfX/OHfp+STSqdhVG6S/sIDCgzThNYbSNOmfGQzpeq
+	 1IvMTNX3/hi0Be5QfhRtgRLdfbuq/yTLZubBHOlRV+2vtLR4dodl3tRVBLJ1cqX8TRUpu
+	 rWIJlwc960tuqNuctNoyYKBV9rqDAKcHpQ8WzKyuULVemiqPjSWR9BEQt2SWKFM5r8ItM
+	 rQZVyEbFrKhN/5nZ5rDTOBc27jHDpcyH/85IVaRFct/zwqbZczeT5v5SCw8zWyamFDPel
+	 o2JI/twxXtbKNzz0KOsAuExaOIehmvFM1t4gCRB1dNZsl62gbHMw7ruUCHhTGKan2mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000956;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GO0M+mO9vEINbMnUzr3QLIfALdqlStKX+gtz0ituQRE=;
-	b=PnPDmLBCkEGR9U3V56EyTLod08ky6o7u4hicr37392NG3DqRXrqoF2SLbq0KAUG0JOmC
-	 r82iBPuME43kIAIhwVRYPSm2O86cP3gsvKt7u/xWXf8BKBFiB14FCCQk7ZcCi5XUE0wro
-	 lli/0fxkbTyZi4MJmPOIhoQBbc3MH6Oai0KstEUFlqn+66EU2L7tXvbCGNZ/4sTD8Omrh
-	 hc2BKrVZ4hyZGcOiG1ua/SXp3B1MQo53kY9PBFWPu5/aAmAB1ubxpL9dPLT1hPkeKblhP
-	 4mdd5x8AO6s495a2hMV2lTZWesw/oCbyvhm8+h5ISINfdAzDsxPvv6CBWjfIKXkLmUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003811;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pqyq+LLkp5hFTclwu9sClileAVnXG9fpHNYZMKv5f14=;
+	b=V53DV75s4IQDZqjBl2Shj7FYIz7HtKpFRfNTm831e/Ia1SwqLkouqc5ar6go5DZCYcji
+	 SbxOntJG317oi7qS0OWptv4SlliKrfgF4CiYo2ba5bcAHIAqkWpF5/UyxUqye7o8XBW2v
+	 m1uwIIOiL0m/5nuV2yBLHig1sTzQ11LTednG/oNDrOuBf3gW189z8wlU+YxL/OLQL8Vh1
+	 htYhuI6JySIF7uxn7S0G8/zRNd2c59z5hSQAHO6q4mDqbhVO1xAr6+M0Lo/6IDqvkpWiT
+	 3qMlce0E/dYy8yIDbUk23B1uTBdtj6XIQL8kpIUtTkjivZ9RfPlHKnIRimnmtWBjSdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4sP3iC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyMGqnYK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3381260A381D;
-	Fri, 11 Dec 2026 14:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BDB606A31A;
+	Fri, 11 Dec 2026 15:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4sP3iC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A2C1F01566;
-	Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyMGqnYK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C366C1F01562;
+	Fri, 11 Dec 2026 15:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000956;
-	bh=GO0M+mO9vEINbMnUzr3QLIfALdqlStKX+gtz0ituQRE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EK4sP3iCisLKPSSHnd3nFVGsbV5/RU+joOzpuMcwqmsv27iURix6GOqjSEUSbVg/l
-	 fQaYI8LnMHjXeNqt+odhrRTPrdcUWhLCxFVW2Wf8zu3bSDEJgaK98Lf13hVi3mSLqK
-	 5szb/2dfKVnVNpd+kqx6i0EzGvAOxpJ6XYyAcNQKSzy6v9duhCyswG4VhMR+K6pMg7
-	 DyoVtVui5tm55ujOpJK1fn9ohf5bsGmt7vm7WzO4LnStINGX4Be6T1gZOBOMrrKp4r
-	 fcYNzxrPhGksKO122rqJQ+mqPYAaWdLyHdhzk9Y4InLFYGvvWDGbAyxR75uFw9sj42
-	 NCE8vTVH1LcPw==
+	s=k20260515; t=1797003811;
+	bh=pqyq+LLkp5hFTclwu9sClileAVnXG9fpHNYZMKv5f14=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KyMGqnYKGf0c/6/83yFAqtnOh3ygF26DfdQahKdrnquH/rim71UlK+yQnpJhVAUAn
+	 ZvFuL0jinkDKPf5yvPP7uJABnnjc9nyK5bacpua43WNHFuNNZ6SVHTNa1pPiXNqReV
+	 0ag6N7zoul1sRvuBcQ+Wkbbic8bG45RCd5/+MCE0O3R/CvVCw3Q3+XCgw9iskTlcR1
+	 svbkSleTnPR624zJp+QuJm2UbSAWOSdi5twpgBEdxxX6jwApgXFmmC6LvsfqWIYifx
+	 W0lDqoSExHDthb+/FXknRlzaeUVC+mz7hef1VDD5x4hQIWoys7yUjJW7MOVzTDry2v
+	 T1IdBDx8LErLA==
+Date: Fri, 11 Dec 2026 23:43:22 +0800
 From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Christoph Hellwig <hch@infradead.org>,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH 4/4] check: add --loop-while-successful option
-Date: Fri, 11 Dec 2026 22:55:34 +0800
-Message-ID: <20261211145534.3138580-5-zlang@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211145534.3138580-1-zlang@kernel.org>
-References: <20261211145534.3138580-1-zlang@kernel.org>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: fstests@vger.kernel.org, linux-ext4@vger.kernel.org
+Subject: Re: [PATCH v2] generic: punch a hole past EOF over preallocated
+ blocks
+Message-ID: <axwVLZKAuoaINVc0@zlang-mailbox>
+Mail-Followup-To: Ding Feng <dingf3ng@gmail.com>, fstests@vger.kernel.org, 
+	linux-ext4@vger.kernel.org
+References: <20261203115229.50163-1-dingf3ng@gmail.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -60,127 +59,134 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203115229.50163-1-dingf3ng@gmail.com>
 
-Add one more member of the --loop family: --loop-while-successful runs
-each test up to <n> times but stops rerunning it at the first failure.
-This is faster than --loop for bisecting flaky tests, since the loop
-ends as soon as the failure is reproduced.  The failing run is recorded
-in @bad, so a reproduced failure is still reported as a failed test.
+On Thu, Dec 03, 2026 at 07:52:29PM +0800, Ding Feng wrote:
+> Blocks that fallocate(FALLOC_FL_KEEP_SIZE) allocates past EOF should be
+> freed by a later FALLOC_FL_PUNCH_HOLE over them; fallocate(2) says whole
+> blocks in the range are removed. XFS and tmpfs do so. ext4 returns
+> early for a hole that starts at or past i_size and leaves them allocated.
+> 
+> Write one block, preallocate 16 blocks with KEEP_SIZE, punch the 15
+> blocks past EOF, and check with fiemap that no extent is left there, and
+> that the size and the data below EOF are unchanged.
+> 
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> v2, from the Sashiko review [1]:
+> - Look for extents past EOF with fiemap instead of reading st_blocks,
+>   which also counts xattr and extent tree blocks.
+> - Size the write, the preallocation and the punch in file blocks, and
+>   skip the test when falloc -k allocates nothing past EOF.
+> - Remove the test file on exit.
+> - Renumbered to 811: 810 is "generic: test that insert range respects
+>   RLIMIT_FSIZE".
+> 
+> On v7.4-rc5, x86_64 under QEMU, it fails on ext4 (an unwritten extent
+> stays past EOF), passes with v2 of "ext4: punch hole beyond i_size",
+> and passes on XFS with and without it.
+> 
+> v1: https://lore.kernel.org/all/20261203091452.74081-1-dingf3ng@gmail.com/
+> [1] https://lore.kernel.org/all/sashiko-outbox-247464@kernel.org/
+> 
+>  tests/generic/811     | 52 +++++++++++++++++++++++++++++++++++++++++++
+>  tests/generic/811.out |  2 ++
+>  2 files changed, 54 insertions(+)
+>  create mode 100755 tests/generic/811
+>  create mode 100644 tests/generic/811.out
+> 
+> diff --git a/tests/generic/811 b/tests/generic/811
+> new file mode 100755
+> index 00000000..b8ec6a2e
+> --- /dev/null
+> +++ b/tests/generic/811
+> @@ -0,0 +1,52 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Ding Feng.  All Rights Reserved.
+> +#
+> +# FS QA Test No. 811
+> +#
+> +# Punch a hole past EOF over blocks preallocated with FALLOC_FL_KEEP_SIZE
+> +# and check that the blocks are freed while the size and the data below
+> +# EOF stay unchanged.
+> +#
+> +. ./common/preamble
+> +_begin_fstest auto quick punch prealloc
+> +
+> +# Override the default cleanup function.
+> +_cleanup()
+> +{
+> +	cd /
+> +	rm -f $tmp.* $file
+> +}
+> +
+> +_fixed_by_fs_commit ext4 xxxxxxxxxxxx \
+> +	"ext4: punch hole beyond i_size"
+> +
+> +_require_test
+> +_require_xfs_io_command "falloc" "-k"
+> +_require_xfs_io_command "fpunch"
+> +_require_xfs_io_command "fiemap" "ranged"
+> +
+> +file=$TEST_DIR/$seq.file
+> +bs=$(_get_file_block_size $TEST_DIR)
+> +
+> +# Print the extents of $file in [$bs, 16 * $bs), holes left out.
+> +extents_past_eof()
+> +{
+> +	$XFS_IO_PROG -c "fiemap $bs $((15 * bs))" $file | tail -n +2 | grep -v hole
+> +}
+> +
+> +rm -f $file
+> +$XFS_IO_PROG -f -c "pwrite -S 0x61 0 $bs" -c "falloc -k 0 $((16 * bs))" \
+> +	-c fsync $file >> $seqres.full
+> +[ -n "$(extents_past_eof)" ] || _notrun "falloc -k allocated nothing past EOF"
+> +before=$(md5sum < $file)
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- check | 37 +++++++++++++++++++++++++++----------
- 1 file changed, 27 insertions(+), 10 deletions(-)
+_md5_checksum $file
 
-diff --git a/check b/check
-index 0015b24b..32daa4d9 100755
---- a/check
-+++ b/check
-@@ -26,7 +26,8 @@ do_report=false
- DUMP_OUTPUT=false
- iterations=1
- istop=false
--# Selected by -L / --loop and its siblings: "", "always" or "on-fail"
-+# Selected by -L / --loop and its siblings: "", "always", "on-fail" or
-+# "while-successful"
- loop_mode=""
- # Total number of runs for the current loop mode
- loop_total=0
-@@ -74,6 +75,9 @@ General options:
-                               aggregate pass/fail metrics
-     --loop <n>              run each test <n> times, measuring aggregate
-                               pass/fail metrics (test fails if any run fails)
-+    --loop-while-successful <n>
-+                            run each test up to <n> times, stopping at the
-+                              first failure
-     -n                      show me, do not run tests
-     -r                      randomize test order
-     -s section              run only specified section from config file
-@@ -391,10 +395,10 @@ process_remain_tests()
- 	done
- }
- 
--# Record the loop mode selected by -L / --loop / --loop-on-fail and
--# normalize its count into the total number of runs (including the first
--# one).  The loop modes are mutually exclusive, while repeating the same
--# mode just overrides its count.
-+# Record the loop mode selected by -L / --loop / --loop-on-fail /
-+# --loop-while-successful and normalize its count into the total number
-+# of runs (including the first one).  The loop modes are mutually
-+# exclusive, while repeating the same mode just overrides its count.
- _set_loop_mode()
- {
- 	local mode="$1"
-@@ -402,7 +406,7 @@ _set_loop_mode()
- 
- 	[[ $count =~ ^[0-9]+$ ]] || usage
- 	if [ -n "$loop_mode" ] && [ "$loop_mode" != "$mode" ]; then
--		echo "check: conflicting loop modes: -L/--loop-on-fail and --loop are mutually exclusive" >&2
-+		echo "check: conflicting loop modes: -L/--loop-on-fail, --loop and --loop-while-successful are mutually exclusive" >&2
- 		usage
- 	fi
- 	loop_mode="$mode"
-@@ -422,6 +426,7 @@ parse_check_args()
- 	long_opts+=",iterate:,iterate-while-successful:"
- 	long_opts+=",loop:"
- 	long_opts+=",loop-on-fail:"
-+	long_opts+=",loop-while-successful:"
- 
- 	compat_old_option "$@"
- 
-@@ -537,6 +542,10 @@ parse_check_args()
- 			_set_loop_mode always "$2"
- 			shift
- 			;;
-+		--loop-while-successful)
-+			_set_loop_mode while-successful "$2"
-+			shift
-+			;;
- 		-h|--help)
- 			usage
- 			;;
-@@ -808,11 +817,13 @@ _add_bad() {
- 
- # Print the aggregate results of the current loop once all loop_total runs
- # have been recorded, then reset the loop state so that the next test can
--# start.
-+# start.  A non-empty @force argument ends the loop before loop_total runs,
-+# which is used to stop a while-successful loop at the first failure.
- _try_loop_aggregate() {
- 	local test_seq="$1"
-+	local force="$2"
- 
--	if ((${#loop_status[*]} >= loop_total)); then
-+	if [ -n "$force" ] || ((${#loop_status[*]} >= loop_total)); then
- 		printf "%s aggregate results across %d runs: " \
- 			"$test_seq" "${#loop_status[*]}"
- 		awk "BEGIN {
-@@ -848,7 +859,12 @@ _stash_test_status() {
- 			# any failed run fails the test
- 			_add_bad "$test_seq"
- 		fi
--		_try_loop_aggregate "$test_seq"
-+		# a while-successful loop stops at the first failed run
-+		if [ "$test_status" = "fail" ] && [ "$loop_mode" = "while-successful" ]; then
-+			_try_loop_aggregate "$test_seq" force
-+		else
-+			_try_loop_aggregate "$test_seq"
-+		fi
- 		# the rerun loop updates @bad by itself; @notrun results are only
- 		# counted in the aggregate
- 		return
-@@ -868,7 +884,8 @@ _stash_test_status() {
- 		notrun+=("$test_seq")
- 		;;
- 	pass)
--		if [ "$loop_mode" = "always" ] && ((loop_total > 1)); then
-+		if { [ "$loop_mode" = "always" ] || [ "$loop_mode" = "while-successful" ]; } \
-+		   && ((loop_total > 1)); then
- 			# start a rerun loop
- 			_stash_loop_files "$test_seq" ".rerun0"
- 			loop_status+=("$test_status")
--- 
-2.56.0
+> +
+> +$XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
+> +
+> +extents_past_eof
+> +[ $(stat -c %s $file) -eq $bs ] || echo "size changed to $(stat -c %s $file)"
+> +[ "$(md5sum < $file)" = "$before" ] || echo "data below EOF changed"
 
+_md5_checksum $file
+
+And I'd like to write this part as:
+
+  $XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
+  extents_past_eof
+
+  after=$(_md5_checksum $file)
+  fsize=$(stat -c %s $file)
+
+  [ "$fsize" -eq "$bs" ] || echo "size changed to $fsize"
+  [ "$after" = "$before" ] || echo "data below EOF changed: $before -> $after"
+
+> +
+> +echo "Silence is golden"
+> +status=0
+> +exit
+
+_exit 0
+
+Others good to me, with above changes:
+
+Reviewed-by: Zorro Lang <zlang@kernel.org
+
+> diff --git a/tests/generic/811.out b/tests/generic/811.out
+> new file mode 100644
+> index 00000000..cf30f69b
+> --- /dev/null
+> +++ b/tests/generic/811.out
+> @@ -0,0 +1,2 @@
+> +QA output created by 811
+> +Silence is golden
+> -- 
+> 2.55.0
+> 
