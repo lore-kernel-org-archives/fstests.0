@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969442;
-	b=2z0M0otLq3/jsJjX966Ivvwlv7F3YEHVfaCK5S+pcIU83TUOJb2XB+3MMr+YUg2NJQT8
-	 NwBhp3j57s2JzFGnCVlF2diQ/JdTMqPzTPXjJLWF6PTPX1L3pBigETa/dpw58m6zNBN9j
-	 dNWyzdnwTsN+OkAwwIDGLRQ+b2rPIPKkOOVGtBNf2VMEIBZF4iLJhqILX4stcUxUEIxgK
-	 XqfzdqZuWXsDSLTO9/BUNZKi0kPHDLNOAQxamRKzwZFH1YZbOueof/pi2gwVLPaO2YDPp
-	 d283vnra4s8SooJmBmy/VJQEIbm1ur3Gf83CyS1zTLf2R0nqmmqKF7CPMgD9i9l3yFA==
+	t=1796969473;
+	b=cuBK8HsC2jOWisGFnpuNY/TFrjrGldAc5ygGCH2Jih00FY/rb8n23WpqhRAnWQc0D/Au
+	 AcGxVwVPbLGibLAx0FsTMbnV0uCAu94o3FDYjWzxJfIPzBWiJ+nSA/fehkCEJhpJM2fD+
+	 R2cTpkwjI6HFOAjygyH0rpLGoy2lQL7fIFoK/A4zb9WKNzHyVpgWD3BqMHfKFEmqSsKfT
+	 Nsdv3FQC0EdQ2S867iL99e9ra+nkGjAKmc6XIOAvNnZ/2rwfOiNVSSGteeLlgqwq2JdXZ
+	 fHvDrZ/dwJjl30qNYIf7kbOeLZSHRyJQLzrQFowlhQ93xHPqpybMyo2jLKFYZP3xZiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969442;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=2NKHnhzGYQ1jMyYGaQ0G9dCXL3Rlen2bdocTnys6Ks8=;
-	b=GmvY5PKJTFWNISu50JgtZ6dp9U6knWbKn4P5ksJF2ATvyIO/QbS0/85gOOSK+/W9ih6t
-	 52gO6YGdTpM/MplQiVHvYlpLRS9sIG+DguXX4L9VLNwvf3/vGw/6sSCBreZgLf2Q26IAf
-	 c0BKkKsFj4Tyn7DGQPwbvbAPz6uyEPybzST++5H10SPSE7AZFo+hbd5qkxdaA3wpaFSj5
-	 +0zP1d5ukMJv+ib7AlACq7BeSvVINb/xS3aw67s+a9k7L8ryOgrclaMhFnmBvV6nji6+b
-	 2JfYN0hgs8xKbkN5JIl3xBvOddQLouhO0+HveWtzKXgCEXREQZh3X8rede+O97nJRDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969473;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-SRS-Rewrite;
+	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=;
+	b=BoX6sEQEt7A29LBD0RDbTTGmYK9hiP1sKSGE0nk+AFad45LZNKzqngSV7dI2lSFCcN7e
+	 caSLknImmQXpfd9P0TKAeGyE8kW4WBGs++BaUe6BgP33YJR2nWrj21ydbUFYs3Eae/G5n
+	 cOwfdoohnWwYAyFJ1tt0udlpW7CHjp1j0SsNkKnumVRika51dQCVSGmxQjeMnCAkAr546
+	 gTZKDZtXKU/sGXFVEYUgd+Ry1l51pPM1y/26UF5FrJUcgK/cDUbpCIei0DNnn2AkfVf0q
+	 abAtvUf3HGvD9RXmdAD9kyYX/5K2NlMPSLTPZAkDLkQ9lFHDKVKK7WKh8jPVvRExsrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OatOQzvd;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDC3606A33F;
-	Fri, 11 Dec 2026 06:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FDC3606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FC5606A68E;
+	Fri, 11 Dec 2026 06:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9FC5606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OatOQzvd
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	:References:Message-ID:Subject:To:From:Date:Sender:Reply-To:Cc:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=2NKHnhzGYQ1jMyYGaQ0G9dCXL3Rlen2bdocTnys6Ks8=; b=OatOQzvdGX+4yV+uR5iChS2qaz
-	LxpTcpTuY1VFaa9Wp4RTAoDn28LAujvHW1v010CuSOz6+6MAKuhdDifOLjF/yoNT3m7JB68OOxth6
-	drzlB8zxmzpf7bafgTYAnz/jl6R5OB3yW6Cutf20qoF0oE9gkhD90VIlj8jWLHeYY1yPhWBYLOIBK
-	JOnJN+HjF6d0wGhPFP+zjrcddlrlF42mXmlktCTR9MLSz366KvLV45HInTU5bICbAek7aZVhF3Ciq
-	utaCrvMEPTllPwyeAobBruPFjiDzLliYPY42BLQrAyJrmEFWKvFHdHzZYKaRqIKp9yo0vMq4tbuRE
-	BFDi6u3Q==;
+	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=; b=fD+0VKxQjNJSBWz3lyYRAsWe4Q
+	bQRA/mHc4JtJJ2Z7FMxD9H7ZKMSRwEtVuhQEVaiUX4i8hoZtvpPLqD8/vixdT3r94eXANgT3+k2we
+	0MFjqvQvjK2xZ/4KMHb4nzghb7bdFAeYifc63U8jU11W9XU/7WSDPzdj+GyOX+3tKl28Sy159aVyh
+	mGMn/rV9MsLFwu3GfeSrgt5Ia2PG5cCjq+qT1Gd7RXFMs/IKnXnyLLO+Vsroy6GipjO+Css+tnlkr
+	B9e+/TEgevls6McYCNZQLa5hyI9HuvPJlyou6m4kPemNAMxniGcOapgxtvRM1NG8UIpAsDectAY/g
+	zBGcJqIQ==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtq5-0000000HOHa-2I9J;
-	Fri, 11 Dec 2026 06:10:41 +0000
-Date: Thu, 10 Dec 2026 22:10:41 -0800
+	id 1xbtqa-0000000HOS0-10LV;
+	Fri, 11 Dec 2026 06:11:12 +0000
+Date: Thu, 10 Dec 2026 22:11:12 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: ernest.borowski.git@proton.me
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org,
-	Zorro Lang <zlang@kernel.org>, Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: Re: [PATCH v3 2/4] generic: test that a reflink starting with a hole
- keeps the block count
-Message-ID: <axuT4VS6k8hPo8lS@infradead.org>
-References: <20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38@proton.me>
- <20261208-btrfs-dio-cow-rewrite-v3-2-2d3a7df21a38@proton.me>
+To: fstests@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH 0/4] check: add --loop* family options for repeating
+ tests
+Message-ID: <axuUAJCU3w3puMox@infradead.org>
+References: <20261110170920.3302511-1-zlang@kernel.org>
+ <axb8X6xo7IPmBN2y@zlang-mailbox>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -68,8 +66,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-btrfs-dio-cow-rewrite-v3-2-2d3a7df21a38@proton.me>
+In-Reply-To: <axb8X6xo7IPmBN2y@zlang-mailbox>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Looks good modulo the sashiko nit about using _get_file_block_size.
+On Tue, Dec 08, 2026 at 02:48:26AM +0800, Zorro Lang wrote:
+> Friendly ping here! Any thoughts or review comments?
+
+Looks fine to me:
+
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
