@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003811;
-	b=xMyVHRIWCRjcBVRUkOW5aT/Wj3xfX/OHfp+STSqdhVG6S/sIDCgzThNYbSNOmfGQzpeq
-	 1IvMTNX3/hi0Be5QfhRtgRLdfbuq/yTLZubBHOlRV+2vtLR4dodl3tRVBLJ1cqX8TRUpu
-	 rWIJlwc960tuqNuctNoyYKBV9rqDAKcHpQ8WzKyuULVemiqPjSWR9BEQt2SWKFM5r8ItM
-	 rQZVyEbFrKhN/5nZ5rDTOBc27jHDpcyH/85IVaRFct/zwqbZczeT5v5SCw8zWyamFDPel
-	 o2JI/twxXtbKNzz0KOsAuExaOIehmvFM1t4gCRB1dNZsl62gbHMw7ruUCHhTGKan2mA==
+	t=1797006097;
+	b=Q/p3ZFz5gH+4CtQNIyhZafeDOPuovt6PKvr8Gwn6DabWkPgLXLsVS8jA2Iry1X0szRA7
+	 PloTb5bvSjWPUw/I374UF/1286ol0N/YJ6kCOTsZzPzqwhNS8IBJmtFa0QLQJszdCiu85
+	 PkAus/kTsNOCC3kOyNcdvEaTTIx6z//x6etxcfNUnr349DkyxJA5KiKWgY1X0zabek8tL
+	 Sdyss0DTTiaBpY6E1Dy57Y9FOVmxQ3hNPF5YSX4qv8rAVi+cy5yV3aGEZxMmY/4awf8mF
+	 +GykuERJRDFSBNtsABTBkUfvxY0Bmz5isGwxJbjAhXi/WHMF6zqti8jyLILRQDfLYmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003811;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=pqyq+LLkp5hFTclwu9sClileAVnXG9fpHNYZMKv5f14=;
-	b=V53DV75s4IQDZqjBl2Shj7FYIz7HtKpFRfNTm831e/Ia1SwqLkouqc5ar6go5DZCYcji
-	 SbxOntJG317oi7qS0OWptv4SlliKrfgF4CiYo2ba5bcAHIAqkWpF5/UyxUqye7o8XBW2v
-	 m1uwIIOiL0m/5nuV2yBLHig1sTzQ11LTednG/oNDrOuBf3gW189z8wlU+YxL/OLQL8Vh1
-	 htYhuI6JySIF7uxn7S0G8/zRNd2c59z5hSQAHO6q4mDqbhVO1xAr6+M0Lo/6IDqvkpWiT
-	 3qMlce0E/dYy8yIDbUk23B1uTBdtj6XIQL8kpIUtTkjivZ9RfPlHKnIRimnmtWBjSdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VQg7gy0130O1+sfv1kyQYf6uQIbkvC7llRoiLShnouA=;
+	b=DOVbngjerNWDR6rp6rRd2EWDC+Ho9R5n4RfqY+96RYSzA+cVthorGpe5IoTiHfD0oofL
+	 qSXZyakXfjuutAPUuYoaEAv3pTuSMQ2KEE33MP/MlXanrDImruSicCldz9lSE94W+IXbI
+	 7gSuQL1F15G1yVQuV4dHE7k9JGcQdBiojUMie08CAhhKrw5dEojcBuXaWIkxWEvF0fE8a
+	 iuDVFxV32aalrCRSbGOTtYpuENTIhAAr2ZwLp/U+YLhoKVDpA8nE7Ej8N6jx/+CKTemfv
+	 eIKmYP1jZbpWJoHOmqvYbuVHvIPX1FoUe6+gGUfh5IY1AA/IX3E05+GbxLLVy09pwiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyMGqnYK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YjSHd3kt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aqBX8ukz;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BDB606A31A;
-	Fri, 11 Dec 2026 15:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D61606A31D
+	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 16:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D61606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyMGqnYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C366C1F01562;
-	Fri, 11 Dec 2026 15:43:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003811;
-	bh=pqyq+LLkp5hFTclwu9sClileAVnXG9fpHNYZMKv5f14=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KyMGqnYKGf0c/6/83yFAqtnOh3ygF26DfdQahKdrnquH/rim71UlK+yQnpJhVAUAn
-	 ZvFuL0jinkDKPf5yvPP7uJABnnjc9nyK5bacpua43WNHFuNNZ6SVHTNa1pPiXNqReV
-	 0ag6N7zoul1sRvuBcQ+Wkbbic8bG45RCd5/+MCE0O3R/CvVCw3Q3+XCgw9iskTlcR1
-	 svbkSleTnPR624zJp+QuJm2UbSAWOSdi5twpgBEdxxX6jwApgXFmmC6LvsfqWIYifx
-	 W0lDqoSExHDthb+/FXknRlzaeUVC+mz7hef1VDD5x4hQIWoys7yUjJW7MOVzTDry2v
-	 T1IdBDx8LErLA==
-Date: Fri, 11 Dec 2026 23:43:22 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Ding Feng <dingf3ng@gmail.com>
-Cc: fstests@vger.kernel.org, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH v2] generic: punch a hole past EOF over preallocated
- blocks
-Message-ID: <axwVLZKAuoaINVc0@zlang-mailbox>
-Mail-Followup-To: Ding Feng <dingf3ng@gmail.com>, fstests@vger.kernel.org, 
-	linux-ext4@vger.kernel.org
-References: <20261203115229.50163-1-dingf3ng@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YjSHd3kt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aqBX8ukz
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id F415E1300F5D
+	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 11:21:35 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:21:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797006095; x=1797009695; bh=VQ
+	g7gy0130O1+sfv1kyQYf6uQIbkvC7llRoiLShnouA=; b=YjSHd3kttVyo33gNDt
+	SWgjlFNVc5oa1wuPFlZlU+WOkTU5v7Geh3uIsk3ejMNsqJ5jgYkN7KCfd3l1Nm4c
+	BcJZ2G2Ccu2sM+QfQuyqwnF7qlsZ3nGPByBVtUiIZY+cgBoBV1aFEKZGKthy2d/u
+	BLEBEDWnV155SFMRsz4yhuQxmGDQOZzBdZdKuuC4BPMHwnlF1dpKbDrIrRCUaZjj
+	TxDKWjhuJ/DhhCs4xiKPDhcgNH09rX2TRQLZKAzEiJY8kLAlyZ7srtr1Sq7qtDGG
+	3iGNFpQBKftNAaJ0gikfjgtuu7r5vJE2+4/9QKudmK3E6DZ+CqICELZ9ezyatp0T
+	4LKg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797006095; x=1797009695; bh=VQg7gy0130O1+sfv1kyQYf6uQIbk
+	vC7llRoiLShnouA=; b=aqBX8ukzCfWBFAMv3b6R6UB93kVkiRDltDOI4Nzqui0l
+	e4a50gW+n+ZaEI/sbM+RDiJcOVAII6MBy3apTQkFpS7+cyXR706iS7WLIeJp42gT
+	Eu2vuZas0S/xPQVMYGdzxO/AD00KXa7ENWHZmG7aS/owkn7fr9fG4oA4W8++vkWD
+	53TOuli0qfXIkYpyf7ZUbwmYZepOaXUvseWTmdMqNEt2mgC4oMz7G2YWpAFNpNxQ
+	Ok4q9HnVc5CH4WhzFp2h9XhFGBgiBoXGv2N3ifXGYECVDiLQbh3zUkuDXPs2FJXA
+	V86mRW72uXnLaBWE5WsFunC1x7rBpdjb2d1wsRO6Ww==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797006095; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:mitUx9++ibVwkYRz00mYASXwqTFU3f+J2y90JoGnRilrmpc
+	YSUdZQUgiiAAKt/HqMDtp9HBhNawodxSQlz52kqTbIniOo0MLiCk+YIzyOpPEyH+
+	+LXy5Z4Kzenv8w7E+opw4rk+hUSlaPJvQBnvPmZusKsEq27VCHHg+w/LzJLJXHZr
+	3I70lYd3/e4epPBYAWBJ4p9za1f4SVddRFQ7PNDMGOZedZ+J82hZTmB7HpGv/lt+
+	a2fRmopKm+WrP8bKxx0IGzVHN0cWddcfRFet+WhfCrhO0lasSFXeEoSbKsZNKYr0
+	53+Q5y94LIRB4IX2GGqJZOe7zrc8LWbMIOu00eQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:t+UrbKKubpBDu6LhhpciXTAr3yIkbV35PR2npCgSTZ0=:gcOxzcJ0TWxFYDypxs+3L++SzW9meVcE3FtH7kwr4SM=;
+X-ME-Sender: <xms:DyMca7DB-eaF2DyWp0HcVjL50Yn0UUbbaAIjW3LRfu_ma9rfTe9BDQ>
+    <xme:DyMca8VrKsa-EYmv3yhUQqO2F4k0wTDUxfCguVvAu10cpCXXi7_imHKLpTNDBtI5K
+    zsE2JSz3ofSiWoLFqsmBnqzaUTH9zuZ5zDqJ77iJ0rhje6-2W5xzS6L>
+X-ME-Proxy-Cause: dmFkZTGrMi2ALbhc2VtfEcrCknphE2JxzNinNDt/+vTBHbtHoiyIBeOuvl38NI5xgJ0LEV
+    RnlTDNX9BDZO5nRte0Lz6eEzjImk11+fT4MKagTN6yfWfaWW/4Db3tmDq+jCNLz2x4Ol9y
+    ykiyO1bhgc3JRA1pU+RIoQcsaYg+OJqYpq+9xhlNdBlXwYtfcDgSt7yMasK5oU3zB57s6y
+    zScPcM8U7QLPv9wTko3ruBbET8jlvqEbtoWw4u6uHt6QdBwX2yGcgA5OIKFw5sm2Fhz0HU
+    VKSt5sPU+U8Ma392vztBxGoIInBLgJVmjjkULQHgI91ABBjctRlcvEf0ahlM6UnAZwenQz
+    gQSVilxElqjmt8Z8KMr7W3QCbU2NWyfUTlj5lU72pSoa6bNv/3agWMGXIc25DbifQ8MLEm
+    5STPPWqS4LIuDcOQo9DkmI2No4BU8ujUbr7PdWynoSSADx2sWlzny8stmVDZkAxJHv877F
+    dHdnZ7/bLw4K5t/KfVCvYqGOQioiuMYDmspKSqOF8Bra0zX+J9LDsv8WYKOtQ8QrXK19Uq
+    ffeDpgBniWbz2ceF1dzoDhYy+YTQnZY1Ulm5oNSduzTeFo8khO7ZJ4J/rVBAmGbVJ1O8pL
+    YXgVxJSYgib6jPD8LGe7UKZ3aoPi0mo3f2G/RwjF3QSwi0aIwul5ObVZlCCA
+X-ME-Proxy: <xmx:DyMca8poNevOY1QLREbPbNI3A3RfZb1sTU46ygBTVn5AhHd23vvPgw>
+    <xmx:DyMca-FnsTaSxkQ5erfBoj3YPM1sjfWtAQQDQ7U-kJiphY1vFQJPKA>
+    <xmx:DyMca0t0NBbKCb4GCii5QeBgryCUCbbDjUWwIuBWl_Z30DT4c2XY1A>
+    <xmx:DyMca4XMIe-LaeDGlSErn58-YZea_it2YSL7buPVAVkz7SDw0PSHoQ>
+    <xmx:DyMca4s4aUKROTv8VfkioK0wxdZA-KYj2tl8Os4iAWoleBYz_7-_EzK7>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 4387CB6006E; Fri, 11 Dec 2026 11:21:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -59,134 +114,114 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203115229.50163-1-dingf3ng@gmail.com>
+X-ThreadId: AKKx9uB8Yi1R
+Date: Fri, 11 Dec 2026 11:21:14 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Zorro Lang" <zlang@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>, fstests@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+Message-Id: <20261211-b4-syncfs-flush-test-v1-1-66a0d8b1c312@bacik.io>
+Subject: [PATCH] generic: test that syncfs flushes the disk cache
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 07:52:29PM +0800, Ding Feng wrote:
-> Blocks that fallocate(FALLOC_FL_KEEP_SIZE) allocates past EOF should be
-> freed by a later FALLOC_FL_PUNCH_HOLE over them; fallocate(2) says whole
-> blocks in the range are removed. XFS and tmpfs do so. ext4 returns
-> early for a hole that starts at or past i_size and leaves them allocated.
-> 
-> Write one block, preallocate 16 blocks with KEEP_SIZE, punch the 15
-> blocks past EOF, and check with fiemap that no extent is left there, and
-> that the size and the data below EOF are unchanged.
-> 
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> v2, from the Sashiko review [1]:
-> - Look for extents past EOF with fiemap instead of reading st_blocks,
->   which also counts xattr and extent tree blocks.
-> - Size the write, the preallocation and the punch in file blocks, and
->   skip the test when falloc -k allocates nothing past EOF.
-> - Remove the test file on exit.
-> - Renumbered to 811: 810 is "generic: test that insert range respects
->   RLIMIT_FSIZE".
-> 
-> On v7.4-rc5, x86_64 under QEMU, it fails on ext4 (an unwritten extent
-> stays past EOF), passes with v2 of "ext4: punch hole beyond i_size",
-> and passes on XFS with and without it.
-> 
-> v1: https://lore.kernel.org/all/20261203091452.74081-1-dingf3ng@gmail.com/
-> [1] https://lore.kernel.org/all/sashiko-outbox-247464@kernel.org/
-> 
->  tests/generic/811     | 52 +++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/811.out |  2 ++
->  2 files changed, 54 insertions(+)
->  create mode 100755 tests/generic/811
->  create mode 100644 tests/generic/811.out
-> 
-> diff --git a/tests/generic/811 b/tests/generic/811
-> new file mode 100755
-> index 00000000..b8ec6a2e
-> --- /dev/null
-> +++ b/tests/generic/811
-> @@ -0,0 +1,52 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Ding Feng.  All Rights Reserved.
-> +#
-> +# FS QA Test No. 811
-> +#
-> +# Punch a hole past EOF over blocks preallocated with FALLOC_FL_KEEP_SIZE
-> +# and check that the blocks are freed while the size and the data below
-> +# EOF stay unchanged.
-> +#
-> +. ./common/preamble
-> +_begin_fstest auto quick punch prealloc
-> +
-> +# Override the default cleanup function.
-> +_cleanup()
-> +{
-> +	cd /
-> +	rm -f $tmp.* $file
-> +}
-> +
-> +_fixed_by_fs_commit ext4 xxxxxxxxxxxx \
-> +	"ext4: punch hole beyond i_size"
-> +
-> +_require_test
-> +_require_xfs_io_command "falloc" "-k"
-> +_require_xfs_io_command "fpunch"
-> +_require_xfs_io_command "fiemap" "ranged"
-> +
-> +file=$TEST_DIR/$seq.file
-> +bs=$(_get_file_block_size $TEST_DIR)
-> +
-> +# Print the extents of $file in [$bs, 16 * $bs), holes left out.
-> +extents_past_eof()
-> +{
-> +	$XFS_IO_PROG -c "fiemap $bs $((15 * bs))" $file | tail -n +2 | grep -v hole
-> +}
-> +
-> +rm -f $file
-> +$XFS_IO_PROG -f -c "pwrite -S 0x61 0 $bs" -c "falloc -k 0 $((16 * bs))" \
-> +	-c fsync $file >> $seqres.full
-> +[ -n "$(extents_past_eof)" ] || _notrun "falloc -k allocated nothing past EOF"
-> +before=$(md5sum < $file)
+XFS only flushed the disk cache in syncfs() if its log had something to
+write.  Writing back an in-place overwrite doesn't dirty the log, so a
+power failure could lose the overwrite after syncfs() had returned.
 
-_md5_checksum $file
+Overwrite a file, commit its timestamp update with an fsync() of another
+file, and call syncfs().  Then replay the dm-log-writes log up to that
+point and check that the file has the new data.
 
-> +
-> +$XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
-> +
-> +extents_past_eof
-> +[ $(stat -c %s $file) -eq $bs ] || echo "size changed to $(stat -c %s $file)"
-> +[ "$(md5sum < $file)" = "$before" ] || echo "data below EOF changed"
+The kernel fix is "xfs: flush device caches in syncfs to avoid data loss".
 
-_md5_checksum $file
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ tests/generic/816     | 64 +++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/816.out |  4 +++
+ 2 files changed, 68 insertions(+)
+ create mode 100755 tests/generic/816
+ create mode 100644 tests/generic/816.out
 
-And I'd like to write this part as:
+diff --git a/tests/generic/816 b/tests/generic/816
+new file mode 100755
+index 00000000000000..4e05dd812a4c33
+--- /dev/null
++++ b/tests/generic/816
+@@ -0,0 +1,64 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Josef Bacik.  All Rights Reserved.
++#
++# FS QA Test No. 816
++#
++# Check that an overwrite survives a power failure after syncfs, even if the
++# filesystem had no metadata to commit.  The disk cache has to be flushed in
++# that case too.
++#
++. ./common/preamble
++_begin_fstest auto quick log replay thin
++
++_cleanup()
++{
++	cd /
++	_log_writes_cleanup &> /dev/null
++	_dmthin_cleanup
++	rm -f $tmp.*
++}
++
++. ./common/dmthin
++. ./common/dmlogwrites
++
++_fixed_by_fs_commit xfs xxxxxxxxxxxx \
++	"xfs: flush device caches in syncfs to avoid data loss"
++
++_require_scratch_nocheck
++# dm-log-writes only records the main device
++_require_no_logdev
++_require_no_realtime
++_require_log_writes
++_require_dm_target thin-pool
++_require_xfs_io_command "syncfs"
++_exclude_scratch_mount_option nobarrier barrier=0
++
++# Use a thin device to provide deterministic discard behavior. Discards are used
++# by the log replay tool for fast zeroing to prevent out-of-order replay issues.
++sectors=$(($(_small_fs_size_mb 200) * 1024 * 1024 / 512))
++_dmthin_init $sectors $sectors
++_log_writes_init $DMTHIN_VOL_DEV
++_log_writes_mkfs >> $seqres.full 2>&1
++_require_metadata_journaling $LOGWRITES_DMDEV
++_log_writes_mount || _fail "mount failed"
++
++$XFS_IO_PROG -f -c "pwrite -q -S 0x61 0 64k" -c syncfs $SCRATCH_MNT/file
++
++# The overwrite updates the timestamps.  Get them committed by calling fsync on
++# another file, which leaves only the dirty data for syncfs to write.
++$XFS_IO_PROG -c "pwrite -q -S 0x62 0 64k" $SCRATCH_MNT/file
++$XFS_IO_PROG -f -c fsync -c syncfs $SCRATCH_MNT/other
++_log_writes_mark synced
++
++_log_writes_unmount
++_log_writes_remove
++
++# dm-log-writes holds back a non-FUA write until the next cache flush, so
++# replaying up to the mark leaves out whatever was still in the disk cache.
++_log_writes_replay_log synced $DMTHIN_VOL_DEV
++_dmthin_mount
++_hexdump $SCRATCH_MNT/file
++_dmthin_check_fs
++
++_exit 0
+diff --git a/tests/generic/816.out b/tests/generic/816.out
+new file mode 100644
+index 00000000000000..152f4ff31296a5
+--- /dev/null
++++ b/tests/generic/816.out
+@@ -0,0 +1,4 @@
++QA output created by 816
++000000 62 62 62 62 62 62 62 62 62 62 62 62 62 62 62 62  >bbbbbbbbbbbbbbbb<
++*
++010000
 
-  $XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
-  extents_past_eof
-
-  after=$(_md5_checksum $file)
-  fsize=$(stat -c %s $file)
-
-  [ "$fsize" -eq "$bs" ] || echo "size changed to $fsize"
-  [ "$after" = "$before" ] || echo "data below EOF changed: $before -> $after"
-
-> +
-> +echo "Silence is golden"
-> +status=0
-> +exit
-
-_exit 0
-
-Others good to me, with above changes:
-
-Reviewed-by: Zorro Lang <zlang@kernel.org
-
-> diff --git a/tests/generic/811.out b/tests/generic/811.out
-> new file mode 100644
-> index 00000000..cf30f69b
-> --- /dev/null
-> +++ b/tests/generic/811.out
-> @@ -0,0 +1,2 @@
-> +QA output created by 811
-> +Silence is golden
-> -- 
-> 2.55.0
-> 
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
