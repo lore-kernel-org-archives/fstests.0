@@ -1,109 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997919;
-	b=rDLaXY8Nnmg2y8sW/Yxlw+R7anUyrWbdrvOCEEdUByoQOeSXeVOU2JkmC8IFySKZQcK2
-	 RB6iXuXVjr8cpH637QbrcLMJpMAfzkYG8LwcKmYadgKLyGPJl4YgGSp0YQf83WdZocrEq
-	 EvpJp7sGy+dBcWmZQvaPDhWK8D0ebUgkZ1rl2aTnmBeQLvFkmSbSNL7iORZQM0u/Zq+YS
-	 cpI0wHOAGaaZkrqX/+K7QasWfkAMTWFa1P2g3ie0xP+QPTJ4dSNT0lgffTZuR4CboCwCw
-	 P7Wvqt394XHXY4bN0lYS6FD1c3y47SOfmjFAektmZWNpWksNTn+Fllt5kf0CWQyTz5g==
+	t=1796999999;
+	b=vP8AGncjSil8owIxZrquZ5+/aHIrVwvcAphfY80Bl9260OPYPTqvzyt+BTSP6MB3MfF0
+	 5nes1eGP6yhDKi2cxmTNOjK4hlO8ccpwSrN3NhRBWfiwqnXKwfCk2QV7HC+KqNoY7PVBe
+	 yvc/Un6TpnFMZEDGOp5jaBUCegc+3NEbrQnOSeiVnwjNsWmYHBPgou2JhTOvTkHgh2aaB
+	 tLAtS7i4SB1QoRvDHIJW21XQiEhWMfMB/+hEvOxZTXkZo9fOsfBRprroA+xvSm8RCjnul
+	 uoMjz7x+ZpuurV4KdPRgWzAFOKwQt/aQFO1CtTmMTzP1rmiWjbtolaNfK1S8SCE/mCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997919;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=JYvOusxrjhutZv+utk7P698u+ZA2xvqYNtvXu9gVXBg=;
-	b=4DiN5NfVKIDdDq60MJxdb+jkN55/r6P9Qcw2uH8wgpVdgDnjqA23vMt4hsfrAcbpF0Ub
-	 yCWW6eNiO+FsXLNtGfV80Zn0XNtRBksAzG5KIXSs/2paHH3CtYnuourpt2KN0qeQUA+nk
-	 2Iq1FpDy2rJF5znVNTDBedn5XK88oHTCThwhVIMKTlW2PqTnVkuQKiHD6U0q8D+ZNbvKt
-	 e94+APutd7WU4sfjLbT2+heFQVMnappenaKe4GGGHZpgYMUtbBkS00T3Aw3K/GhQhAkAT
-	 FjHZmUxdIOrIQ+8Me4dUSd72VmVx2+bp3/RwRGTevtNDLtqWLG4Q49zxwNq1JbrRWmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999999;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9ca98YI7e6TJonI0+YNQFysUBH7lEX3BaZCW1lpWj8o=;
+	b=MJkIszFOu/rXqnfLWfwBFkE0kFm9GwcnHeEpHIFQ8Hvwu2l2R2g5NJkPdWk2yVj3HsA4
+	 VbG5yLpCm128wvRoX0RBVcAiEvI2tDob3QE0QlTAuqC9g5YKKm9loozyuxA5ZUC2KIFpX
+	 OIpUa6l1kFkcAdoXJh8ZnhYNI0HSzRxicmw63yUBXSRp/J621SMYLzyawJLfLPwgTGi+k
+	 Es+h180x7Og0x/KMl0KDpEtc43CVmwYHqyiY9T1dinOLuhBFnFsQZEBVNJFo4BrL27qwD
+	 97XdNKRYmCZUSLtNidY7Q0glpwdIcTEi/xSQMG4D9Q5FpM5Vffrfo0mDzDxyBIFCw8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vdQwIN13;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=COcKlEu+;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vdQwIN13;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=COcKlEu+;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3Bj9zUj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FA8606A31A
-	for <fstests@vger.kernel.org>; Fri, 11 Dec 2026 14:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FA8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF2606A31A;
+	Fri, 11 Dec 2026 14:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vdQwIN13;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=COcKlEu+;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vdQwIN13;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=COcKlEu+
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A305A1F8BE;
-	Fri, 11 Dec 2026 14:05:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796997916; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JYvOusxrjhutZv+utk7P698u+ZA2xvqYNtvXu9gVXBg=;
-	b=vdQwIN13XeVNfpM+wBwj8JO+zuFb0maXpd46GJ7bQMfQh5UzNHTPhavzNkwgrx1qJKPjf5
-	2GI4FA+SyCe+Vftg1IkFhq4VvggY+/3jxAdVuTmHhpCOQGq04W4Q/s3QHW0pL+2hAhxNLd
-	S+RGRy4DmK9V0jlPewE2glv0gNZwlnY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796997916;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JYvOusxrjhutZv+utk7P698u+ZA2xvqYNtvXu9gVXBg=;
-	b=COcKlEu+n3kDoUTqSDrAzUk/ypSKtCQwKIhsfSWi8FBvU1q2zW+AWTbqWnPY6q6Xwz8nhf
-	yu9wxiO8q5JAYfDQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vdQwIN13;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=COcKlEu+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796997916; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JYvOusxrjhutZv+utk7P698u+ZA2xvqYNtvXu9gVXBg=;
-	b=vdQwIN13XeVNfpM+wBwj8JO+zuFb0maXpd46GJ7bQMfQh5UzNHTPhavzNkwgrx1qJKPjf5
-	2GI4FA+SyCe+Vftg1IkFhq4VvggY+/3jxAdVuTmHhpCOQGq04W4Q/s3QHW0pL+2hAhxNLd
-	S+RGRy4DmK9V0jlPewE2glv0gNZwlnY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796997916;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JYvOusxrjhutZv+utk7P698u+ZA2xvqYNtvXu9gVXBg=;
-	b=COcKlEu+n3kDoUTqSDrAzUk/ypSKtCQwKIhsfSWi8FBvU1q2zW+AWTbqWnPY6q6Xwz8nhf
-	yu9wxiO8q5JAYfDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 271F1134D6;
-	Fri, 11 Dec 2026 14:05:16 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id e3guOhsDHGsQbAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 14:05:16 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9DD0FCA1F4; Fri, 11 Dec 2026 15:05:15 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:05:15 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Lukas Herbolt <lherbolt@redhat.com>, zlang@kernel.org, 
-	fstests@vger.kernel.org, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH] common/quota, generic/234: filter unrelated setquota
- errors about /run/user mounts
-Message-ID: <iw5jj3tbhyb3fndwkuoqjme5mw4iarl2d6755pe2wmioz7assr@qodgls4b3jjo>
-References: <20261207134201.2986157-1-lherbolt@redhat.com>
- <axuTJrmelJnd3DwH@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3Bj9zUj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14BA21F01562;
+	Fri, 11 Dec 2026 14:39:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999998;
+	bh=9ca98YI7e6TJonI0+YNQFysUBH7lEX3BaZCW1lpWj8o=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=B3Bj9zUjUVokdWnKpOfQH/9ZX8cGJl946IpUYoYNQhUZ+il96aMDE3nHoCLXmScHL
+	 ar3WkfrTCU+v/WakWMTnzRxmY63Fpc/cUyfM4xP3SN7cx+OfObSdcwtAwt5sUZ7zmi
+	 jnBk3lJ0H6+EMSdABYUoEi57qoDYNz1hKK+UIRNow0ZbFEj7sMRqtnKjOsrjEFcSFZ
+	 Y2su9kCB8Qfd4G2T6/vu2C48mouW0WEhXmSk7wVYa+Z5nfvFxfVY0L6QEy/SNlFbaG
+	 8vu/uwuRcw/KIjMN9Spk7uiYB4eo/cEge3cBWGafZdS3EgRpUNcYuoiDVgoAMts9XI
+	 HnPWexsArblew==
+Date: Fri, 11 Dec 2026 15:39:53 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: fstests@vger.kernel.org, Andrey Albershteyn <aalbersh@redhat.com>,
+	Dave Chinner <david@fromorbit.com>, linux-xfs@vger.kernel.org,
+	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org
+Subject: Re: [PATCH 0/6] Add test hook infrastructure
+Message-ID: <axwLOTj_GTNuQ9p9@cronus.toxiclabs.cc>
+References: <20261125212823.3389430-1-zlang@kernel.org>
+ <axb_uMhr3dL8U-IO@zlang-mailbox>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -115,134 +59,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axuTJrmelJnd3DwH@infradead.org>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	DKIM_TRACE(0.00)[suse.cz:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: A305A1F8BE
-X-Spam-Flag: NO
+In-Reply-To: <axb_uMhr3dL8U-IO@zlang-mailbox>
 
-On Thu 10-12-26 22:07:34, Christoph Hellwig wrote:
-> On Mon, Dec 07, 2026 at 02:42:01PM +0100, Lukas Herbolt wrote:
-> > When generic/234 runs setquota against $SCRATCH_MNT, setquota may
-> > iterate over unrelated mounted filesystems and emit errors for
-> > mountpoints that do not support quotas:
-> > 
-> >   setquota: Unable to get a filedescriptor from mountpoint: /run/user/<uid> ..
-> > 
-> > These errors are emitted on stderr regardless of the filesystem
-> > setquota was actually invoked on, and they cause spurious failures
-> > (and golden output mismatches) in generic/234.
-> > 
-> > This is typically observed when generic/234 runs right after
-> > generic/233: the earlier test leaves the system in a state where
-> > setquota's scan of other mountpoints (notably the per-user
-> > /run/user/<uid> tmpfs mounts managed by systemd-logind) starts
-> > tripping over quota-unsupported filesystems, so the noise shows up
-> > in 234's output.
-> 
-> Not totally against a filter, but shoudn't we fix this in the quota
-> utility as warning about an unrelated mount seems not very helpful?
+On Tue, Dec 08, 2026 at 02:49:55AM +0800, Zorro Lang wrote:
+> Friendly ping here! Any thoughts or review comments?
 
-Yeah, Ted actually already sent me a patch for that about a week ago. So
-once I release next version of quota-tools, this should be fixed.
-
-								Honza
+Sorry, I'm overloaded with other stuff I couldn't come to this yet (same
+reason why I didn't follow up on your replies to my tmt patch.
 
 > 
+> On Thu, Nov 26, 2026 at 05:28:17AM +0800, Zorro Lang wrote:
+> > Hi all,
 > > 
-> > Add a _filter_setquota_err() helper to common/quota that drops these
-> > unrelated setquota complaints, and pipe all setquota invocations in
-> > generic/234 through it. The quota operations on $SCRATCH_MNT itself
-> > are unaffected; only the noise from unrelated mountpoints is
-> > filtered.
+> > This series adds test hook support to fstests, allowing users to
+> > customize a test run (e.g., collecting traces, capturing extra debug
+> > data, or reporting results to an external framework) without modifying
+> > fstests itself.  It is inspired by Dave Chinner's earlier hook
+> > infrastructure RFC [1] and also addresses the use cases from a recent
+> > fstests mailing list discussion [2], supporting both in-process and
+> > out-of-process hooks as well as a post-result event.
 > > 
-> > Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
-> > ---
-> >  common/quota      | 8 ++++++++
-> >  tests/generic/234 | 6 +++---
-> >  2 files changed, 11 insertions(+), 3 deletions(-)
+> > Hooks are registered on the command line via --hook-pre-test, --hook-post-test,
+> > and --hook-post-result:
 > > 
-> > diff --git a/common/quota b/common/quota
-> > index 5d351fdf5bec..773aad9a9e1c 100644
-> > --- a/common/quota
-> > +++ b/common/quota
-> > @@ -175,6 +175,14 @@ _scratch_enable_pquota()
-> >  	esac
-> >  }
-> >  
-> > +_filter_setquota_err()
-> > +{
-> > +	# setquota iterates over all mounted filesystems and complains
-> > +	# about unrelated ones (e.g. /run/user/<uid>) that don't support
-> > +	# quotas. Filter those out.
-> > +	sed -e "/setquota: Unable to get a filedescriptor from mountpoint: \/run\/user\//d"
-> > +}
-> > +
-> >  _require_setquota_project()
-> >  {
-> >  	setquota --help 2>&1 | \
-> > diff --git a/tests/generic/234 b/tests/generic/234
-> > index 4b25fc6507cc..1f04c772dc29 100755
-> > --- a/tests/generic/234
-> > +++ b/tests/generic/234
-> > @@ -36,7 +36,7 @@ test_setting()
-> >  				type='g'
-> >  			fi
-> >  			if [ $OP -eq 10 ]; then
-> > -				setquota -t -$type $j $j $SCRATCH_MNT
-> > +				setquota -t -$type $j $j $SCRATCH_MNT 2>&1 | _filter_setquota_err
-> >  			elif [ $OP -lt 5 ]; then
-> >  				ID=$((($RANDOM*32768+$RANDOM)%$idmod))
-> >  				if [ $UG -eq 1 ]; then
-> > @@ -46,14 +46,14 @@ test_setting()
-> >  					SETGIDS[$SETGCOUNT]=$ID
-> >  					SETGCOUNT=$(($SETGCOUNT+1))
-> >  				fi
-> > -				setquota -$type $ID $j $j $j $j $SCRATCH_MNT
-> > +				setquota -$type $ID $j $j $j $j $SCRATCH_MNT 2>&1 | _filter_setquota_err
-> >  			else
-> >  				if [ $UG -eq 1 ]; then
-> >  					ID=${SETUIDS[$(($RANDOM%$SETUCOUNT))]}
-> >  				else
-> >  					ID=${SETGIDS[$(($RANDOM%$SETGCOUNT))]}
-> >  				fi
-> > -				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT
-> > +				setquota -$type $ID 0 0 0 0 $SCRATCH_MNT 2>&1 | _filter_setquota_err
-> >  			fi
-> >  		done )&
-> >  	done
+> > 	--hook-<event> path=/path/to/hook[,mode=in|out][,match=<glob>]...
+> > 
+> > Options can be repeated and hooks run in the order given.  Optional
+> > match=<glob> patterns restrict a hook to matching test names; without
+> > them, the hook runs for every test.
+> > 
+> > Two execution modes are supported:
+> > 
+> >   - mode=in (default): a bash script defining hook_execute(), sourced
+> >     in a subshell with full access to the test environment and fstests
+> >     helpers.
+> > 
+> >   - mode=out: a standalone executable written in any language, invoked
+> >     via env(1) with the test variables in HOOK_ENV_LIST and the hook
+> >     context.
+> > 
+> > All hook output is appended to $seqres.hooks, and hook failures are
+> > logged there without affecting the test result.
+> > 
+> > Series overview:
+> > 
+> >   - Patch 1 adds the core hook infrastructure (mode=in) in common/hooks.
+> >   - Patch 2 adds out-of-process hook support (mode=out).
+> >   - Patches 3-5 wire up the pre-test, post-test, and post-result events
+> >     and CLI options in check.
+> >   - Patch 6 adds README.hooks documenting usage and examples.
+> > 
+> > [1] https://lore.kernel.org/all/20210722064725.3077558-1-david@fromorbit.com/
+> > [2] https://lore.kernel.org/fstests/20261119123910.294544-1-cem@kernel.org/
+> > 
+> > Feedback and reviews are welcome.
+> > 
+> > Thanks,
+> > Zorro
+> > 
+> > Dave Chinner (1):
+> >   common: add builtin test hook infrastructure
+> > 
+> > Zorro Lang (5):
+> >   common: add out-of-process hook mode
+> >   check: introduce pre-test hook and CLI option
+> >   check: introduce post-test hook and CLI option
+> >   check: introduce post-result hook and CLI option
+> >   doc: document the test hooks
+> > 
+> >  README.hooks | 156 ++++++++++++++++++++++++++++++++++
+> >  check        |  30 ++++++-
+> >  common/hooks | 230 +++++++++++++++++++++++++++++++++++++++++++++++++++
+> >  3 files changed, 414 insertions(+), 2 deletions(-)
+> >  create mode 100644 README.hooks
+> >  create mode 100644 common/hooks
+> > 
 > > -- 
 > > 2.56.0
 > > 
 > > 
-> ---end quoted text---
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
