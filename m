@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184252;
-	b=1NZKvqKo9wUoog1G0wAY6PVGfgY7Fvyz6451vFRFga3pt2wWDZySAV8S9fIy8ddcTcq8
-	 20Bkm/ZwSx5YrtqDWlB/EHDcFhtVVwQGfkpTSocz3P4KWgZ62dYGgJIUvyU5azr0qJT5C
-	 4rAliRfBLNEYA4JE6HVNNJzocVpOuP+R6mbi72T05cItptX1+HZlHfd2qVrXmKiRU76hC
-	 GLGKkGlXexn+W8foA8xt4+q9K/2H3JI5X1Y2cx1mmztm1a76iIxi3W/zmtqFmcZJNz5cv
-	 hXLfFp0IjXW9yg2TZM7wCwx+UTp6ty7jbIC0Tmv7G7uR3vQQtgcaZOiD2VO5Yob2YYw==
+	t=1797184255;
+	b=ASoPGOCefjz2fdhxn+OV44Ht0nmXja2UcAA/78sFsUCv78gCu5sH+WwTcIIlhX5DICXH
+	 cTTqtEajUUvo45ZGQpFhBPKNDFA/4p8ThtRIjzSUCL/vyb87hz916Zaa/mza7tIXo5L22
+	 0YCBw5ucZUlK64AQdRGj7hAG8JMybjIQbbilYdropVao9G+e/26Yh2eB0G6EB2s/l1cuk
+	 3yOhcl3Hr33/vORpBQVnV+3h+G5OKvF3VMM9QJqZTwgzl+3YsZnm4jPlIf+F+obIkXXTs
+	 oVH91bgeRcCLdO7YZwbQIbapHP32IqCS+/WtjyXtCd66S21wnhXiwoLChPFWqVQOXjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184255;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Rd8SrHx6V1qiSQxCzTMNR68NsxC+bq2x/GwkLlBTCwc=;
-	b=Ile/oDN06armFyPzCWp4eVblJpMvxD2Uu5KGZbQtJRj/QpHEkhtPRUn9BAHq3sPPy5VW
-	 jw2JhauNRm/ZePJ44GTt+03ieAKhhpLZZjHemffDBdSrbaqOxAn/ZOT66R+Puk37iuHIm
-	 Yz9f+I14FzXPfVhoiLKQHdAV9FGk/XBfUNaXsBecUrqGCdW+ReTZ+M19WxpQC2u5143sK
-	 mM+28YrPpKwFHcEG/wcaSL0ZBrvjOEk8g5QqwnldtUJe4Ip5ZeBWGhUHL2MVFYsEQnufD
-	 pyJ9lQz+8kc3/mt0YDrwK74xqwehd5AR5OJ98wQ2OqSD9yUW7xEPS/eB54oXTtzF0Dg==
+	bh=ihNOVBWzbAMXtH6rtRfCeWMEaOSh+FxpFp7WPzNv1JI=;
+	b=MLByGxulMiVtw94ipjaywQTVERiAuug1AbgI+UR1pyXKa0ltfFMxf36VHrpHIg3p+oaO
+	 R46BeOYxObDtnS8IAyrlN2rYnOKL2/pgNQxiUhdDXS/+oYeZRBkRrOcB5DtC3sK1JO5c+
+	 GxqXCiVSDZ6SJXHnygQSrXeH/qzywtNNmksrhj/2ehvfbQT5Y2FGQwWcQ8iWH/EdWW1op
+	 YTnihSGvjRE0ykP8x/vO1beZaypyhYAtdQty1EGreid5yDYk5puQYl5Hb2k79+s514JXK
+	 /MSeI3+BSwP0IdvJFG/BE21rdaQB9OpYAC3X4Hn714Fihr/E02MPIEehZ0XJ3A+QTLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6uLj4ol;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah9sjp+r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBF4606A32C;
-	Sun, 13 Dec 2026 17:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D47606A331;
+	Sun, 13 Dec 2026 17:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6uLj4ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5871F01572;
-	Sun, 13 Dec 2026 17:50:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah9sjp+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023061F0157A;
+	Sun, 13 Dec 2026 17:50:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184252;
-	bh=Rd8SrHx6V1qiSQxCzTMNR68NsxC+bq2x/GwkLlBTCwc=;
+	s=k20260515; t=1797184254;
+	bh=ihNOVBWzbAMXtH6rtRfCeWMEaOSh+FxpFp7WPzNv1JI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=f6uLj4olcep8jLPYSBf/yC5yD2dblpdWvjdwgeNwj4Dyg0VgTNsMhBkmkz9HPf7SQ
-	 XTvqQNZVBCsIFXXxhfwqGntbixnbP8tm/nFCL4EBolKeVxHuZWCql4pY70LAa0+U+s
-	 RamZWTlFgwW9z6xrwUycIpPW25YjtQ0LAvFGaSGbuRXZGbXM8tShgUxT+bW5zOnV74
-	 j0pFV9+5ULbzWK2VPefjcFvBbs1Ol7EWTUs6MV+BmTj391bz/W4QzGuBxZIqwQ/4BQ
-	 x2E2KWVU9P4jftI1csePM1HUsvPOQXTRPey2kdCkMaRSpoU5PQe7xV/c4YGoMz6PXE
-	 Nb5JsAjqFRN0Q==
+	b=ah9sjp+rkPLM/j773SZn+gYS1DtQ94dBGLDSHD3bNh0L/VyDzcSR87whsZR8Vn4Is
+	 B/QxXx2XFRvcRLw0u9BmHCJvoZJGv4npsgwn207plVPPpcQLvaXaae3wcr9xwWsqeY
+	 QochTuK3Dzo4OhUZxTQUsoLtxEvgUPntPQ7/0TcUlE89LYpCnrH/aI+qXl5mL4Slaq
+	 QZ52kLfKWkJymMqzcdAaBwUhjF4DDKHp5NOVz+aPEBQs7yq4ywFy8XfIDMH0RXNRok
+	 jBGasmB2N3W9Sn2a/vcIs1Nbj0C/S8EzwB8IXEGDfNGEens8EoSRnLOKcEawVNWWFB
+	 q2KRzueOAONlQ==
 From: Anand Jain <asj@kernel.org>
-Date: Sun, 13 Dec 2026 23:20:08 +0530
-Subject: [PATCH v3 05/20] fstests: add _require_fanotify_fid
+Date: Sun, 13 Dec 2026 23:20:09 +0530
+Subject: [PATCH v3 06/20] fstests: add _require_unique_f_fsid() helper
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
+Message-Id: <20261213-f_fsid-v3-6-528f214bf54b@kernel.org>
 References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
 In-Reply-To: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
 To: fstests@vger.kernel.org
@@ -62,175 +62,70 @@ Cc: linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org,
  linux-xfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  zlang@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3965; i=asj@kernel.org;
- h=from:subject:message-id; bh=w3RffZE43ghBoohBOJbKju1Pxb4WSJGMolvzBX9cxAk=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbj3v3tsX5FXrFyqe7cF0eo2ys7n9+lYj6xzN4rbYI
- 7MONOl1lLIwiHExyIopssz9aBz/rmdGo9X5iTdg5rAygQxh4OIUgInkMTL8T1Qt2/POcIKLtKVi
- /7wltw5ufal6ZJlJk9iRe86JSi+/OTD8z9y558vNRGFVv8ypvpWXl7je7jdJEq6yfm906zxDoaw
- bHwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2177; i=asj@kernel.org;
+ h=from:subject:message-id; bh=6F+EjaQAn5HYq6e3NIXSucdMT+6rwxerPnLPnto5QBQ=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbj1vXG6844TTvu8e0b4Covec9qxJrUzMeljF5y+QN
+ 68mTOFCRykLgxgXg6yYIsvcj8bx73pmNFqdn3gDZg4rE8gQBi5OAZiI02lGhv9OvFd+/OKTl/l7
+ srfZZFfNY7XlJ9Z9ml1wnfWbfEXk01MMfyVsmvhmXSoONM8sqVA8ffWo0bK6FRHTfz3JqjVRWMV
+ tzAgA
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-fanotify fid support may not be compiled into the kernel or older
-kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-fid is disabled / unsupported.
+Add a helper to check if the target filesystem supports unique f_fsid
+tracking across cloned or snapshot instances.
 
+Certain filesystems like XFS, Btrfs, and F2FS ensure unique f_fsid
+identifiers per filesystem instance. However, Ext4 derives its f_fsid
+directly from its superblock UUID, which leads to identical f_fsid
+values on cloned images until the UUID is manually modified by userspace.
+
+Introduce _require_unique_f_fsid() to allow test cases requiring strict
+f_fsid uniqueness to skip gracefully on unsupported filesystems.
+
+Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc     | 16 ++++++++++++++++
- src/Makefile  |  1 +
- src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
- 3 files changed, 60 insertions(+), 3 deletions(-)
+ common/rc | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/common/rc b/common/rc
-index 83a371fd7f48..7380572f4d54 100644
+index 7380572f4d54..e3c2cb72765c 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
- 	esac
+@@ -6495,6 +6495,33 @@ _require_fanotify_ioerrors()
+ 	_notrun "$FSTYP does not support fanotify ioerrors"
  }
  
-+# this test requires that the kernel supports fanotify
-+_require_fanotify_fid()
++# Skip the test if the filesystem does not enforce unique f_fsids
++# natively. Checking this dynamically requires recreating a clone
++# layout, so we use a static lookup based on FSTYP.
++#
++# Across all filesystems, a UUID collision causes libblkid tools to return
++# non-deterministic device mappings. It is ultimately the responsibility
++# of the userspace utility or use-case to enforce uniqueness when a clone
++# diverges. For details, see mailing list thread discussions:
++#   Link: https://lore.kernel.org/linux-ext4/20260409131238.GC18443@macsyma-wired.lan/
++_require_unique_f_fsid()
 +{
-+	$here/src/feature -F
-+	case $? in
-+	0)
-+		;;
-+	1)
-+		_notrun "fanotify FID not supported"
++	case "$FSTYP" in
++	ext*)
++		# Ext4 derives f_fsid from the superblock UUID, meaning
++		# clones share the same f_fsid until their UUIDs
++		# diverge.
++		_notrun "Target filesystem ($FSTYP) does not guarantee unique f_fsid on clones."
 +		;;
 +	*)
-+		_fail "unexpected error testing for fanotify support"
++		# Conversely, XFS, Btrfs, and F2FS ensure f_fsid remains
++		# unique per filesystem instance (often by deriving it
++		# from the UUID and underlying block device.)
 +		;;
 +	esac
 +}
 +
- _require_fanotify_ioerrors()
- {
- 	local x
-diff --git a/src/Makefile b/src/Makefile
-index a1fc38d88b8a..a6cfafd57878 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -108,6 +108,7 @@ endif
- 
- ifeq ($(HAVE_FANOTIFY_FID),yes)
-      LINUX_TARGETS += fs-monitor
-+     LCFLAGS += -DHAVE_FANOTIFY_FID
- endif
- 
- ifeq ($(HAVE_LIBBTRFSUTIL), true)
-diff --git a/src/feature.c b/src/feature.c
-index 7df36acf4caf..ac546d408cb0 100644
---- a/src/feature.c
-+++ b/src/feature.c
-@@ -19,6 +19,7 @@
-  *
-  * Test for machine features
-  *   -A  test whether AIO syscalls are available
-+ *   -F  test whether fanotify FID syscalls are available
-  *   -r  test whether mount_setattr syscall is supported
-  *   -R  test whether IO_URING syscalls are available
-  *   -o  report a number of online cpus
-@@ -46,6 +47,10 @@
- #include <liburing.h>
- #endif
- 
-+#ifdef HAVE_FANOTIFY_FID
-+#include <sys/fanotify.h>
-+#endif
 +
- #include "vfs/missing.h"
- 
- #ifndef USRQUOTA
-@@ -68,7 +73,7 @@ usage(void)
- 	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
- 	fprintf(stderr, "       feature [-v] -c <file>\n");
- 	fprintf(stderr, "       feature [-v] -t <file>\n");
--	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-+	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
- 	exit(1);
- }
- 
-@@ -224,6 +229,34 @@ check_aio_support(void)
- #endif
- }
- 
-+static int
-+check_fanotify_support(void)
-+{
-+#ifdef HAVE_FANOTIFY_FID
-+	int fd;
-+
-+	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
-+	if (fd >= 0) {
-+		close(fd);
-+		return 0;
-+	}
-+
-+	/*
-+	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-+	 * is not supported.
-+	 */
-+	if (errno == ENOSYS || errno == EINVAL)
-+		return 1;
-+
-+	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-+		strerror(errno));
-+	return 2;
-+#else
-+	/* fanotify support was unavailable at build time */
-+	return 1;
-+#endif
-+}
-+
- static int
- check_uring_support(void)
- {
-@@ -279,6 +312,7 @@ main(int argc, char **argv)
- {
- 	int	c;
- 	int	Aflag = 0;
-+	int	Fflag = 0;
- 	int	cflag = 0;
- 	int	tflag = 0;
- 	int	gflag = 0;
-@@ -295,11 +329,14 @@ main(int argc, char **argv)
- 	int	oflag = 0;
- 	char	*fs = NULL;
- 
--	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-+	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
- 		switch (c) {
- 		case 'A':
- 			Aflag++;
- 			break;
-+		case 'F':
-+			Fflag++;
-+			break;
- 		case 'c':
- 			cflag++;
- 			break;
-@@ -355,7 +392,7 @@ main(int argc, char **argv)
- 		if (optind != argc-1)	/* need a device */
- 			usage();
- 		fs = argv[argc-1];
--	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-+	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
- 		if (optind != argc)
- 			usage();
- 	} else
-@@ -383,6 +420,9 @@ main(int argc, char **argv)
- 	if (Aflag)
- 		return(check_aio_support());
- 
-+	if (Fflag)
-+		return(check_fanotify_support());
-+
- 	if (rflag)
- 		return(check_mount_setattr_support());
- 
+ # Computes a percentage of the available space in a filesystem and
+ # returns that quantity in MB. The percentage must not contain a percent
+ # sign ("%").
 
 -- 
 2.43.0
