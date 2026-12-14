@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797209647;
-	b=wqWsPAMeIgBYRs0yH8kGx3sFq/jbxCYzHQ8g7gUvhDWxLXPGOWGdEoyYNTbQ4Kp8pWMI
-	 9m0nT58z/h3CDXSlTy2Bw/1x6KV9nGyhcfCORfNQVMLe1hYzVx4oh+pz/ve50ahRlcKCj
-	 QG3tcnEtT5XBZ+gb66lNuaz0B6DYTy5yyB/2EZPFiyblaKYq+sV4bqTYGpk/xsnyiY8P9
-	 OH31fhcfZIQ3dBwVZQhLC12RCoFTZJRGtmQVCPG+dvN04uL2CO5UvO6A/0SmiMY4e6Anl
-	 7OMqm1gNDhkyEXPEsrGLa5bPD1uE7IsbdH2+G3plX0LvGy/EMOiTn9MiF/5ZDRQojCQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797209648;
+	b=aRViJLB5SBty9iLOLx1H9U+MbkYE2v/SxaBYCWxdqNIOe2zaCW4YQldxMxRkkIwGFL75
+	 J2+AiA2zIR3MJ2SuXfSqBHZJqTauXxTWrkRud6Z4aAYEYUDxklyNCr8MY7Vcsrjqrwz/1
+	 BMp1qkcsadXing/nyypLl2DRPaB1cms2BALu5fLEaesVX9sPaZaL9IljAa47y6PHBRPlJ
+	 mF4WNe4hNcjjMCOV57XtcaNNXnolVeVhHQGbnL649cXeOMUY1JHjKEBwY+uS7Fmbtc+xv
+	 jGLYxSvyTdg12V9X0SLHRKJKQq1oPf0P5yxohaOH8umHruy/XjmrIJr2qTatr01xjzA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209648;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f4SmQk1rjq8DFLAq9TbF4P4XVTKc+CxA8xX2z1dWyVI=;
-	b=a0V1RVPSZBwehk36pNjCCfvcZr4a51lP/xt+/eDPgNnFToUinIXqsFuio/b7EACOiLNe
-	 bhsLU3w4cLMAlW/vbpwi6umtBGzLpJl4TclJo3S1PSAKFHXG1ZHWXtRO+gMTMXLB5U118
-	 KlaIYmky7WkgxXt1LedP+RSyU8m63b1iXukoH6pJDsXndlHqVcjF1NXnBwJvcRQLrmC8H
-	 x7Vbhg3U59o7dxGD+HF0mVKzernfEErs6q1zmiOFR1perR2TOR+PC7ufi4HoKlHoRMhos
-	 Ow1JgoTaQy/mieSlxeN+6vD0jKhVbkeoA4031orvN1j0QWEJGHEJ3dfjw6RkyzjuGqQ==
+	bh=bbndzoYIbH+GaE/QImMI1IexqrFvSCMbqHsgHlDqJkY=;
+	b=zF5YHIs42rYuIP54U/Q0SgEyLNZBXYBvxy0aGlJWGPYDSGU2htfUhm62+lYSUOBIllBM
+	 xikAkZ/G9Fkfcyl/BWtu8LFFgwBAT8xfK+G+CfDAtDDZpncdV8dHNbEbr8JmNy9e5nh8j
+	 Rt59IlR0WOVXkJYiozDb8QmiQrONKyVSBsnWCye4FXspluFBxMyW9eH1nWnTYGWLqAsLw
+	 HQNDQ0wqu2ycIokjIE7PLVQ5TWgJaTM618Mbt1sXNk3hpnN07nRiGuqrdykKiHxO23ij+
+	 L9ViSOJixCKG833kEqBAsdEGZBPXjTViZqr5Nu73IyyIF6i3P/QgToY9NP+RkoP+rBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqul8MZ1;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ki/LA4EU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7463606A327;
-	Mon, 14 Dec 2026 00:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D83F606A329;
+	Mon, 14 Dec 2026 00:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqul8MZ1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ki/LA4EU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797209647;
-	b=j+/U/FuM+70af+9PeLpIeMuxdky0JBQgeITzr/3FsEeUhQCagKGZjOp+qC9iOtKsSe3l
-	 nTfVEmF7kY5JzeN1KLQ9cX+Nmc0MWWROBqacGNwpBgnpblgsJGSzkeln2qAcef8haN+AV
-	 TCS25rzLB5BxAehoc92K9Gx2tu8XPC0MjbO39M7i4Epcz/+jkumsqDmwdn7y4DF/WF2ns
-	 WoGAqrfOMe0CrHt71/ByENpFMZe5JQW0vYOj2o/pPSuhQ3ddrJHaEoEagTf8D6k3XD8gF
-	 TujRNMvlq6DgZW7kVz/XAKk4yV0yT3mJAl7MQM5pW/a1u4LYOh3oPE/01HP8UsCjgIw==
+	b=i2yH8LJHaVxoHlxem5nVJNBoi+v1rn8C/cViAZ4sTfmNgbhZbd5aSHeloHJJnelWQc8t
+	 7+UzA655oSEZTeaDW/G73BY/ccTGUCQerosoNV0LDGngHzXHz9X4TgI9Gn+/3yn1VBM0U
+	 su6AWqk23Wx39MkiopZjw9zvzumfzDWmPvq4TZDAYtWMli5rjPa0gxos5mdVGfVSAoQWX
+	 Rcfbbk9MgUKApjNVj2Vv4sjjy0NNBAoqh8GLEhXNc5+cme9fWlnBGzNyQcKDfvfYR40sQ
+	 qpzwWn4EjKpo9tL5foARdYZRNJUWA/z5pQq2lPRwCjODjh9NfQheEfn9pmoJahkWM7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797209647;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f4SmQk1rjq8DFLAq9TbF4P4XVTKc+CxA8xX2z1dWyVI=;
-	b=d5d0ZmccwtXgXFc3Dj//0gIc1FDKq81xBCl/2pgq20NMe3GhG1FmZhNgcNcB/9xyjXbY
-	 lDmP9cTo+fa1AdvIc6LQxkOwaGx+fRTgWsOOFWXbL3DPz7EFWd3cjz/T0IKjg17B8usaI
-	 NYi2mokBUdh+c1qLE+WT6wPMlkS3yfqeOy8y7ba+pjCaSteuXqx6dQQK3icXx05ki7lFk
-	 /4yBqTtyhxKQ8IW23ILD2ybjEc9OipuMJlUNB7PDVGUbT2skQ9TE3txOOD+SoAdwNHjwU
-	 l8hBx66+Gz51pKM+LPsxjUaoS2XoRKzDKytf7dL9DugpKTqAtammeCy5gu2ttgbP++Q==
+	bh=bbndzoYIbH+GaE/QImMI1IexqrFvSCMbqHsgHlDqJkY=;
+	b=SxUwG6GTb67ArKhuhvfyG7cg9N5IA9KIoiXFwnxawdDSsLl2Ps/dA7EswAW+eX94jrVG
+	 4Dg/OLaz5Y+/pYAdQEulUJBF8GToihG06yrmyN262qJ6OfPdOZ8s5HaGbCHk5dT9XYnor
+	 ZaawpBV74S2oDZmIZ/rrw99u5VnvtzscbDe24pA6os553r0drZ8qBelBgQ5/eswTyR0js
+	 egtHaLIqgw5mNO0ANnddH8kAc++F5R9RW5Sz1aLPiNMKO7NCBjgYb8guJtVI89jRjISwS
+	 YeKjxyxmiPKV9Cd59SL4GeEVg4nAs5HmTgUZ3kaIAaovF+ar5OI+uk/ys2KwQ5JqfYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE9621F01565;
-	Mon, 14 Dec 2026 00:54:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 296591F01563;
+	Mon, 14 Dec 2026 00:54:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797209647;
-	bh=f4SmQk1rjq8DFLAq9TbF4P4XVTKc+CxA8xX2z1dWyVI=;
+	bh=bbndzoYIbH+GaE/QImMI1IexqrFvSCMbqHsgHlDqJkY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cqul8MZ1inbNva1NK+95gvApd50Jwmhq0f5lXCAGSDcORofNCP6joi6iCw/8RHyiR
-	 FYKxUYoytoPD8qeJYNGP0E9k18tYs2FuZIRcQo3X7uHPmcU3iLhrhgQsrM0Elo+7kf
-	 JWKnU4gPtgB3as2H+L0HuQATEhGk46QjGaQsAJgW9Ps/VrWkVvLB2uhqZKmv6K8C2+
-	 84dVdCrUfCsPJFwmJmZixDp5O00wCMl80Ub96CZ7eeQVqqFbZYij7RodbILlPAWZUe
-	 1G43YcVN3K3egvbZm599OSHLwbkCxz1JMDdCT2+rFMhk2DxIukcjMndM5AG3D8aKD/
-	 nBLDJ8CK5KSqw==
+	b=ki/LA4EUkiR1Ri1uJV+ZolqvsImPnSZYVl9a3D21pBsPvCQznGf3jJMpOwd55hFeg
+	 vkOUPPmsF0oYjOMD9CezIUc1ry/t4dUfREQE0z9CCJkR6efhizpQiwFFtG77OaKvVC
+	 8SNvXWLJpQbH6PxNByuq+dq0U87EezQfKhQ//Ic6BzFDNON2U8lwdygSlAsUe6DcgL
+	 +e9NA+u71yrVIGqJ3kxRKH2vW32xpQVyvG/8rGs8jKlvNk+RbM/wxhvaI8vK8bIUAz
+	 l0OjWit6p7J763+c3eo5LjNvZoFOOUCpO7S0CjKoNR34MyTDpt2HLsBLXycudQ/iZy
+	 GnnZead24ugSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D4BF5380A;
+	by lkml.kernel.org (Postfix) with ESMTP id AD68453811;
 	Mon, 14 Dec 2026 00:54:06 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 01:54:05 +0100
-Subject: [PATCH 1/2] common/ceph: don't fail _ceph_remove_snapshot on a
- missing directory
+Date: Mon, 14 Dec 2026 01:54:06 +0100
+Subject: [PATCH 2/2] ceph/006: update the kernel fix commit
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -84,18 +83,18 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ceph-snapshot-cleanup-v1-1-1fff327629b2@clyso.com>
+Message-Id: <20261214-ceph-snapshot-cleanup-v1-2-1fff327629b2@clyso.com>
 References: <20261214-ceph-snapshot-cleanup-v1-0-1fff327629b2@clyso.com>
 In-Reply-To: <20261214-ceph-snapshot-cleanup-v1-0-1fff327629b2@clyso.com>
 To: fstests@vger.kernel.org
 Cc: Zorro Lang <zlang@kernel.org>, ceph-devel@vger.kernel.org, 
  ethanwu <ethanwu@synology.com>, Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797209644; l=1011;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797209644; l=891;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Udy8t2SGSxrZC+zp18CZO2rHTf4Li3ppM824uurFCHE=;
- b=xYGYFG/9IhQwTGd/5e+etZwgmIfBuvcERZN2Isc6H65OOJnFImd1xb0x4MyCkByoggspnquwk
- 35zYXDbK/WSDiyn+UyxzMwbEyxWWt92L0xJu1W27tfVm2yFvxcBvViR
+ bh=f+ndFa+LOjA9xSDpbHERKYceoozxmec3Maciv6CfVqE=;
+ b=Rckwbw6+QG/s95gRNJl6wNw+eFp4EJWSjGdSKRVHlBZM+rLEPkh3v11HZ3cmcmhJD5uElTjnI
+ N90/xPe/RAsCj4xg5EZSM/30YBj0rkC2Q3SG9tLuBEY9vkJZI1gcrrY
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,37 +105,30 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-ceph/006 removes a leftover snapshot from a previous run before it
-creates its work directory.  On the first run that directory does not
-exist yet, so the df call in _ceph_remove_snapshot prints
-
-  df: /mnt/xfs-test/test-006: No such file or directory
-
-to stderr, and the test fails with an output mismatch although the
-snapshot data is fine.
-
-There can be no snapshot under a directory that does not exist, so
-return early in that case.
+The kernel fix was merged in v7.0-rc1 as commit f16bd3fa74a2 with a
+different subject.  Replace the placeholder with it.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- common/ceph | 3 +++
- 1 file changed, 3 insertions(+)
+ tests/ceph/006 | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/common/ceph b/common/ceph
-index ff707bb0..79bcde73 100644
---- a/common/ceph
-+++ b/common/ceph
-@@ -98,6 +98,9 @@ _ceph_remove_snapshot()
- 		return 1
- 	fi
+diff --git a/tests/ceph/006 b/tests/ceph/006
+index 35e9123b..982f7e16 100755
+--- a/tests/ceph/006
++++ b/tests/ceph/006
+@@ -25,9 +25,8 @@ _require_xfs_io_command "fpunch"
+ _require_ceph_snapshot
+ _exclude_test_mount_option "test_dummy_encryption"
  
-+	# Nothing to remove if the directory does not exist (yet)
-+	[ -d "$dir_path" ] || return 0
-+
- 	# Find the mount point for this directory
- 	mnt_point=$(df -P "$dir_path" | tail -1 | awk '{print $NF}')
- 	snapdirname=$(_ceph_get_snapdirname "$mnt_point")
+-# TODO: commit is not merged yet. Update with final commit SHA once merged.
+-_fixed_by_kernel_commit xxxxxxxxxxxx \
+-	"ceph: fix snapshot context missing in ceph_zero_partial_object"
++_fixed_by_kernel_commit f16bd3fa74a2 \
++	"ceph: supply snapshot context in ceph_zero_partial_object()"
+ 
+ workdir=$TEST_DIR/test-$seq
+ _ceph_remove_snapshot $workdir snap1
 
 -- 
 2.53.0
