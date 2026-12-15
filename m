@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287534;
-	b=S+had1g069/khWI6hqQElFeBSpYIbn815Te0i5Zyx36eaUOqBn0874VODOCuiz0kV/cI
-	 SPAd2VAjRWS6bGX/Ef1sjnvlfZCDq0u6/XXjZnxGdS5YoZ42084AQpcUiO6qCmaNVfooO
-	 9OWUNT43oUObDKhQMYTDXS5FD1ee9QdCwxOH3KHV625TErlGpUEHW+Kih0ikk9aG0tKqP
-	 Of64VaYO3hFzPsoQkfFMuHNH1HQMw+oti3OfUQjRpwQAzwTJ4p1xFSF72KcbfxJpYOTO/
-	 GCBoqJ8Ug6WVQRwmjmLXU1oa2GzwrnP7OZRHV82GjclAAgFa8KhVX2yYYtlvzlRRhQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SC++yCA8eOA1/xXHFGAsoN9q3XLoA2Zl43ikGxT2n2Q=;
-	b=fHo+ETVklI+6/UnbnnD8EYa7LCCxX57cyyO0Jm78iZmq/o+rUVz+7xUx5NODlV2A3Zzz
-	 h+uvLKiqLG0FbxuOLgoYTLyR+f6oDiPSNMh0nThtnb8tdeh/vWbI1iZsLCovmC55YAjN7
-	 XGPLjtuc9GzO3eO0urAIQuzeWNn10zV1gcoHf9QjPZHQ5+rRkMqptz/NiDu8d9UgvBfqq
-	 CBIHRYCoDIEobBaHOSQ1//srnJiIwuIcMXm/OJP0di369ebEBZ7xNPj5OwaYZAy9xuaSC
-	 fRw3qJF/6SAonfIrrUaxsKK7Xizv+yQp1NcSE0z/TjwZMzudIcQ/Yln+jjaCcAxJRHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=AJzsX7su;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297266;
+	b=h5V/uClttkbn+HCPrarzeizLbJTKqt9qdKt7grEwa/DlVg4j4gFFToCUV+JpJ/9vNyCI
+	 PuWQrV1y0WobVHyRlJaZ25g4P9cQEjGpT/Dy4sQDkk+ujs30RWDgmmyJgPOcqr1rXutu3
+	 7iNqewxG+r93cmkh8XrtjQJ1/+Nrrx+tQlFn4fcIQaEALZSfWdnOZArb8FFL1nDAMnz5I
+	 wbPOzhx0ouLIV5WWd2++TE4CREETu9LWYMVUl/u4B87i2nqGZI6SmCR29Z4e7QMfwg4QC
+	 jVFPyYMzou3Ww0bmbOkQ5nROlBJ3SvnOxR9+OCb//Hlp/Q4gOBjLbYZcvxkA+b0iyZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297266;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9cUPkbMAzomiwDzZahBxeBhUF6XVPj5NaXKZE8m2Eoo=;
+	b=P3+kt+SPro4rzp7H7HFWuYZchqUQxiyQ66Z8lAH4hDohCHVnNJeGOt6Ex+jl0V5JGDkr
+	 9W3WQ5azxM4TbS8ALiDRn5rimjd6NXOrQGE4u/qJc2HE8Pkv9ohxJRRYpmHZ9bOjeGo43
+	 Z+wcfQuZJPGJskRLyLx6v0sSTFTKQum4uX881hHG1wBIm+6u8nnvilk5AotUKBHHdSTTP
+	 gwlBRgz5swGK2Bita9Ed4dmcbme9n0yxGdUMoJc/eZ8/KW1ko9+GrxRfIIBT14/GRP7KS
+	 uyFn/lPvVVZlCh353qOVDvioSRQo+rUx7drfwRk9098XnybR/WuRJHDA15wA/IsP6Sw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WM+2PX/K";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFD4606A31D;
+	Tue, 15 Dec 2026 01:14:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WM+2PX/K
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797297266;
+	b=EIOzZADkjn5xz2AC3aFwRqIEcyFkGTFp8T4cWKr6yYDdoGmrq0I1/O2oWT4xdv9Q7p1j
+	 LwAfneiYP+S1aNJJnP8dT7HukVbgQen+3TDsquWq5W1MpMEaBK88YZjRfpw2zIbhYCaY3
+	 rHjIkwwp0a3zouYu/f57nOKGTrAgjAqB6yIcND9yBnBdUKc0LfrosesPivR5NsPD3uWJ1
+	 McWp5hdhEaC77gZLTzyvc8wYmNh9CUWnEHJYyJhoUSbnnh/8Ut7kGS2LwbEtElsEuVkGt
+	 xrfxsdgD7h5qFKIRS1hWWqW8Odl48GmY1Q8KQdBiUe/7FgG5tFJha6vxolQbAna6ZwA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797297266;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9cUPkbMAzomiwDzZahBxeBhUF6XVPj5NaXKZE8m2Eoo=;
+	b=Mq7mKp1TdiOkBHMrz52T7ze4EEd2glHATjmSFnx9kGpmb/PBPxo/k2xQizucBEN0mVsT
+	 qlb1q4kcBHNhiaHrRbStwlF1juJBpfoTburfSyG81QKH2ixyc4dZESj3x056Al76ZXgTn
+	 2SBDH5QP/hzbajlnsCIALZeCgS8SE5Vcuohjj2QF1qZ3X4L6x8reGD9UWobKHjg/H0P6c
+	 ksPjpcxr07KdILWwJlsW7jY/hmFMLMx+KHJROYHHDhavrkjFjhgiO7iK0j/3JSuv6GJSq
+	 RUnx0JI1lCRi1noO6QpFBjQgnVWEqO5lSFgDrR8NRGBSEdRLvLgAlkenZ0uRGbx/XcQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336B7606A31D
-	for <fstests@vger.kernel.org>; Mon, 14 Dec 2026 22:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=AJzsX7su
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso63335f8f.3
-        for <fstests@vger.kernel.org>; Mon, 14 Dec 2026 14:32:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797287532; x=1797892332; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SC++yCA8eOA1/xXHFGAsoN9q3XLoA2Zl43ikGxT2n2Q=;
-        b=AJzsX7suO1egOVB4Ytf6lmqBTdSmMix58nKQ6VQ0dJ5XkReIK39T/1rZlYre9XaSvv
-         Xjr+MNkW83+UWkEXo+f/n6q0crivu2HGNZmbf04wVS96CNuBbdFMc3neYw/m5VJ8AGYZ
-         PyAumrkRwfLYVzEtpx0afc8B22M42sTmygnzvp3+QeCKtmdUmrx/uffVHM0YIT4qOTqi
-         ce5Nx+aa/M5TDIs0177NmG2+SeCHyZwCxi/8AAqfs4EihX12JmUEmLC/ZnI3CUeQ1Cfd
-         EQtjbSWSJfbA4QwyXwine6FfzxtFphmrr1IMXLRn9DZfbPVY5JBl4elvJaDmQr3MCdUI
-         Xe7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287532; x=1797892332;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SC++yCA8eOA1/xXHFGAsoN9q3XLoA2Zl43ikGxT2n2Q=;
-        b=WzVLQU+KCdy6oYpLrrrkRTQ/fPaPHP0CEpE7L2S4sdGPAJdNlneiSd6jLYZMb3r2tC
-         NjdlYUKh8UUMdLIsbWDnsJIRCwHbgoHUv973Z23/kqRXA1yOjeODksdifmANypBX0gz5
-         gOd1g+wiu08MRiy+q6PGoMJubzUtkipjf7UryeYYXBQgb6qiX0/twYuQu+W47OvjSNFQ
-         Z16b6C7MNHaZtvieIRFt1CtswugWy5hTLcxGmFhW52/91fx5auGhsU7KHqlcTabK1ZTh
-         fBC+RCSWrzwyleF+he9zEBVTXCDlS+ABkbmjuY2aMmfdRPAqz4wmhcvKiU5OfYRCiBXf
-         IiCg==
-X-Gm-Message-State: AB4q+uFqSK8j8naCQadLMVnlLwoDMri9aduljBeJ6Kr+8PVSfd1b/lso
-	qd0jxAsUX4sCF1EqVteq1+yYmnafXMwf9HTnZ1lX51pJ/Om4OXCfRrTSVqrxUh0+l9XmrzDyvln
-	0XYUUZ1c=
-X-Gm-Gg: AZFdTZfKMp8cm3W3OWXoGsdCpETWto4XuTc8pilo82GmxyPs9bKkWq1Lvjva0VBoDH6
-	uU/4yCZMrOadzxt3u4mrPHS/HHWYbjU1gKe19nrdGIhdML4SwW879TNuMSWCjC9tSmhR2fsBpxM
-	L3MFnAQCdkLoRm9bTY7GR7omqM1iyrQtKeCicg0kuTfL1cv7XDbEkc0Kr7aSzU88xcLuiR2MU3T
-	uQ9xZ9yVz1+Btm8w0K1OeGgYuKn91cJ0Vbh/3YM7Iy8gFA/9K7p91csMSQBD1D7es78zKhyhFko
-	fKNRNqBrBX0eCyWoX2njZFoQsY4j4tFq6Nm3NBoTFbNXLAXjVezFcwDWBIaOGH0g6optv29hNr2
-	aJGRJSi9L3StCr76DNIq3xJG7jJJxxVsk1RCtpKi7PIfTxkixhsiGjGhy0kWnGveTR0Wx47iJmZ
-	i503k5G53AkSaYtD8x/WMKEYbYSI5tsgtU57GtX+RpecjnO1myTbN0D9vTmmcqTld5Cnr454FsC
-	mwKpk4KQOTRyltWULh1k2LI5QzoVDSNDS264doKladztZ8SF1q6sVGs//sjPP+VHhDOtOZzuQ+8
-	WUrUbViVhies3EyzlXI5PmG97NM7
-X-Received: by 2002:a05:6000:2789:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4e91d723fe3mr143246f8f.0.1797287532512;
-        Mon, 14 Dec 2026 14:32:12 -0800 (PST)
-Received: from localhost ([176.114.240.8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90487d180sm737420f8f.49.2026.12.14.14.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:32:12 -0800 (PST)
-From: Avinesh Kumar <avinesh.kumar@suse.com>
-To: fstests@vger.kernel.org,
-	zlang@kernel.org
-Cc: djwong@kernel.org
-Subject: [PATCH] xfs/681: skip if the kernel lacks online scrub support
-Date: Mon, 14 Dec 2026 23:32:09 +0100
-Message-ID: <20261214223211.253449-1-avinesh.kumar@suse.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 73AF51F00936;
+	Tue, 15 Dec 2026 01:14:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297266;
+	bh=9cUPkbMAzomiwDzZahBxeBhUF6XVPj5NaXKZE8m2Eoo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WM+2PX/KbkeN53uh+dDaP+tf6S8Q7s7k/EvTyGTrxnZhxQTy9AsihzjesoOXwzJrW
+	 KBEyR1WRvKFfxkp0q0OPFYQ1I7ZWRujlTuDOKiU8WXaMf9XfF2kXr3yAPL+oOqaVIj
+	 uZV8XoXjjiaCaVlS30gOIo+X4m6JGK485OpBUSb/Dm+415OM0cQ88dPPdS+6XlJbVU
+	 +dzwvsuo7sWuD5xFwf42DnsI7ykZcVVtvj2O3G2JF2BPI7mMZFxD8XJxG7YFzu567x
+	 JF6p2ezIS1cc0xN6clzfBr8vKLtlrZxvwYJ6bbS7gDZhhceQsTcPycA+sl1/AIDrnR
+	 XGGDu0sA5Z4xQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0120453EAC;
+	Tue, 15 Dec 2026 01:14:25 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v4 0/4] fstests: tests for btrfs truncate, nbytes and COW
+ direct write fixes
+Date: Tue, 15 Dec 2026 02:14:23 +0100
+Message-Id: <20261215-btrfs-dio-cow-rewrite-v4-0-f4a25a34c2ef@proton.me>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -93,36 +84,90 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOTU7DMBAF4KtUXjPUP2nisuIeiIVjj5uphF2NT
+ VpU5e7EZVOQKpZv9ObTu4qCTFjEy+YqGGcqlNMauqeN8JNLBwQKaxZa6l5p2cFYORYIlMHnMzC
+ emSpCtMbKPVo1GBTr74kx0uXmvr3/5PI5HtHXhrXG6ArCyC75qZ0y04HSNmaGhJfaGhOVmvnrN
+ m1WTfpvxaxAwWh8kKYPGJV9PXGuOT1/oGgrZn2v9I8UDRKkj10/4M7ZbvdXMfeKfaSYVdHBuCF
+ ErZz5tWVZlm/wm4cSegEAAA==
+X-Change-ID: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
+ Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2847;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=AP9+nr2vIxl8VGb5gs/nJuVOhsFeqzq13Mtf8tVKGug=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKfk73Xq61C/VWVzzazkUOtfGf/JUt3uTHht9+qz0z
+ sr3n/mljlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExEPoThr8yRz2KXbts/59U8
+ OdXj0+UJxSsvBG84+bBi6ZnXC3bMfOfFyLA+b96pVZ+3sGwwP2vRzf2FW3ndHXG/XI9Ph9N/X5S
+ 4U8UNAA==
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-From: Avinesh Kumar <avinesh.kumar@suse.com>
+Tests for four btrfs patches sent to linux-btrfs as three submissions:
 
-If the kernel is built without CONFIG_XFS_ONLINE_SCRUB, the scrub ioctl
-returns ENOTTY. The existing probe only looks for "Operation not
-supported" (EOPNOTSUPP), so the test carries on, never repairs the
-corrupted unlinked inode lists, and fails with kernel corruption reports
-and a bogus golden output mismatch.
+  btrfs/366    a direct IO rewrite of a fragmented file is not split at
+               the old extent boundaries [1], now in btrfs for-next
+  generic/819  reflinking a range that starts with a hole keeps the
+               right block count [2] (was btrfs/367; nothing in it is
+               btrfs-specific)
+  btrfs/368    a truncate near the qgroup limit followed by a write past
+               EOF keeps the right block count [3]
+  btrfs/369    a truncate of a compressed inline extent that fails at
+               the qgroup limit keeps the old size [3]; the test fails
+               only when the patch that btrfs/368 tests is applied
+               without this fix
 
-Use _require_xfs_io_command "repair" to _notrun in that case.
+Tested in QEMU on btrfs for-next 2375ccb8d8d8 with 16K and 64K nodes.
+btrfs/366, generic/819 and btrfs/368 fail without their patch and pass
+with it, and btrfs/369 behaves as described above. generic/819 also
+passes on XFS. The _fixed_by_kernel_commit hashes will be filled in once
+the patches are merged. btrfs/365 is taken by two patches on the list,
+so renumber as needed.
 
-Fixes: d07dca72 ("xfs: test unlinked inode list checking and repair with loops")
-Signed-off-by: Avinesh Kumar <avinesh.kumar@suse.com>
+[1] https://patch.msgid.link/20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me
+[2] https://patch.msgid.link/20261208-btrfs-replace-extents-nbytes-v4-1-97d44bb7ceb1@proton.me
+[3] https://patch.msgid.link/20261215-btrfs-truncate-qgroup-v5-0-902ae52bca92@proton.me
+
 ---
- tests/xfs/681 | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v4:
+- generic/819: use _get_file_block_size (Christoph).
+- btrfs/368: add _require_btrfs_no_nodatacow. A nodatacow write reuses
+  the extents left past EOF, so the test passed without the fix.
+- btrfs/369: say in the test that it needs the truncate transaction
+  patch to show the bug.
+- The patch that btrfs/366 tests is now in btrfs for-next.
+- Link to v3: https://patch.msgid.link/20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38@proton.me
 
-diff --git a/tests/xfs/681 b/tests/xfs/681
-index 8218249d..300b22c8 100755
---- a/tests/xfs/681
-+++ b/tests/xfs/681
-@@ -16,6 +16,7 @@ _begin_fstest auto quick unlink
- 
- _require_command "$TIMEOUT_PROG" timeout
- _require_xfs_db_command iunlink
-+_require_xfs_io_command "repair"	# online repair support
- _require_scratch_nocheck	# we'll run repair ourselves
- 
- _scratch_mount
--- 
-2.56.1
+---
+Ernest Borowski (4):
+      btrfs: test that a direct IO rewrite does not keep old extent boundaries
+      generic: test that a reflink starting with a hole keeps the block count
+      btrfs: test a shrinking truncate close to the qgroup limit
+      btrfs: test a failed truncate of a compressed inline extent
+
+ tests/btrfs/366       | 116 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/366.out   |   9 ++++
+ tests/btrfs/368       |  70 ++++++++++++++++++++++++++++++
+ tests/btrfs/368.out   |   2 +
+ tests/btrfs/369       | 103 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/369.out   |   2 +
+ tests/generic/819     |  62 +++++++++++++++++++++++++++
+ tests/generic/819.out |   3 ++
+ 8 files changed, 367 insertions(+)
+---
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
