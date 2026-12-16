@@ -1,118 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374742;
-	b=T+r8xDGs6efeMT5p4K7VyS578xuHTYceZ6JDjfdGeDPEpuButW3on4+KLXoep1PU44X3
-	 uoeWrpc4uyc88/ZofkSRzstzbw2+dyJDApMHEIRMuc33BT7QAuzIJsatbiS38AfggM8C3
-	 DOiXBDJCUJxPHqcS04mG7Va4lVES3VoMBNTVOqUwlC5CeWZgY4wxHoGhF/g27iM5/+rA4
-	 WrDCHNKSMjrWlL/eK0a8sf4I+g4wROev5v9J76ZsEBBY8bQau1Uoq5vpdLno4KU6PVxpw
-	 u1tkMfUVeFl0zYA1K/BWv12kR/8JmfUIS2ltzwA//vsn1N3Cg6INHA6R2G1X5wgvlaQ==
+	t=1797414004;
+	b=s7bZn+DKGNolTTOdITJQZDMe3KO1qsAaN75TgXt7hrYkOQmzjKotx40rzi1SR5w7tP3E
+	 xp8mvU7D+E9YB8K2EL7RWESz+Hxiv3OX0UsgXUzpzYcsP3fpyUg2TS+/5rhbCGchRglWH
+	 h23ID9c1qqlffEButi2ofemuv234UDMjg1QLKEh1y897eZlFAqlNLsH6+C28s/AYb+d1H
+	 Jr6cGQ8PzyYIkmmgpX8cp/WkvgGPWhpH9TAjjJyF6PwNc4abieOi5L4S+OO0mVVb+zL3G
+	 WFErx+/0Djz3dTIE2sceDx9B5lAm0tJR220HjprrIl+ZUk5XUTh7Ta4T9WU9N+UKnqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374742;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=HzPVKZPPiW+bimy2M3ctMl9MnenRizxZ15uqScLCf8U=;
-	b=TbIz8cVTxSH1NoygFqUrc7TiiETFpbAcjAy4Se55HEQy8MHakfrak7/ZVSgRCdcNln7n
-	 9oWG22y9QO1TwWJRlmNjvu/RelepE5gwYc8+e0DWLGYUTEOyzHPE8B/DlrH7k7BP8I2Jr
-	 h91m42p1wGeKSCwVVVsqPFh6WlxD6TADYzrfWpUgVRySY5mohFZatHQSPphGJkR7qGZlL
-	 TOHJnGkNzlekFsMp8TQu9LEwXFvs2teQbzcBNaX6gh3YIIYGAQCUxUZ7iDqV1qJS8Ovof
-	 g+qibQuFUJeVtsjOU2sBSSzmy8vEXa+Kt/GLBSAPF+WQ7oDYotKRaR9TvXzZsQ7S+BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PyA2OxU5aQIe4eyyBsGhko5lLjf4sZBIS8wAMxsWDbw=;
+	b=RSWzqpdetWqvy7Xa2AcyxSMYjpjDRf7+KJUfQoi1um9gtXfGzOwPxIQE9Ag//ZGUMG+5
+	 CfogHZhYaLa3Pb8cCno4w4hG5Ei+C7/hqViQxFeaaq7P5OYZ8Vp4Sa2NUU+TWaBoC+NE1
+	 KQizYBubwQUqjVrCI4ap52a6PHHUu+emxcYNq+T7/ER/sKkdyPzEE4oIJo8K4JIDAqOCw
+	 tDGIOwTXlzIBQOes+WxghPU6ZsrhKxf1vB979W5Cap2ey3+62Znxa+2lwMVSbneTXyI0e
+	 r+gcqqcjEuHjKW5ptfkAKdn09x0m+Nn1B4JCqr7r0Lj0KBa3Vn8VQwHQzxVKZgcQvEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=bur.io;
-	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=WTFTKIpn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xkDZtKu7;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=K7JhMkRX;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09459606A31F
-	for <fstests@vger.kernel.org>; Tue, 15 Dec 2026 22:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09459606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B328606A322
+	for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 09:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B328606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=WTFTKIpn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xkDZtKu7
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.phl.internal (Postfix) with ESMTP id 4A751EC030C
-	for <fstests@vger.kernel.org>; Tue, 15 Dec 2026 17:45:41 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Tue, 15 Dec 2026 17:45:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1797374741; x=1797461141; bh=HzPVKZPPiW
-	+bimy2M3ctMl9MnenRizxZ15uqScLCf8U=; b=WTFTKIpn2qa3odEf2IiHcmDIzn
-	TWb5GN/+hzcbsSuPhDeIXf0yjGFhMHzojnof3HYcKp+HkG/4jFrU0UfF3VUdiS2t
-	bFyytGSYhMl2pQO8FlifcneicG7OSttR7h5+Ah3L4iKP2xdaRZL/6IdK7Svn/mDC
-	TT1IAw2l5Wc+NjrbqEB5VWmWuxqGNwG/9Hu7CXMw9JGOSusc+QCNqdFUDomTqPBF
-	Mmsw08qKza1gNrSM3649G0eOF06NusOC3ZDJNxNFTERY5OwUo2flDMeHwBx58B4H
-	0CvFUIF/V7gTYLkjlre3MUXxh8V4L88HIouxeWdbuikTmmWhniA+tYZR3jUA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797374741; x=1797461141; bh=HzPVKZPPiW+bimy2M3ctMl9MnenRizxZ15u
-	qScLCf8U=; b=xkDZtKu78Npc2l9hRY7bIYyNkv6pGq64+d6kpb/ielqZ1Znyb01
-	ptP+vXmvAZxHz/T6vMhK79HSk3oODKeBx5nnDOXTHNvl4YZHWWQiwRxEqXiijC2c
-	4Uh8OV89iDqhqnU9pjQ1sLz21RSqcJrUjR2baMZKJXe+Q2BAGVyxTSexjNCVjZd7
-	T+dwXLiepz/uFJOEFkCWGuKmgjQnBy2XEUvVNLQBB482m6MhbYOh5NLvZ/15v6VG
-	M0iYd/3FHcu25vegZr375cwC6LLqXN3ghn9LGjuLn2R3USiU04522FYdAiWK1OY7
-	TJk/FcgKawRtXhQ2D8kKJHQl8E4rGOQcrIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797374741; d=bur.io;
-	mf=PGJvcmlzQGJ1ci5pbz4=;
-	rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:vaX5pVQdQ4skE2Guv/3NEcb0eSmFT69pdwzFvgGImqTMYfg
-	ir2vFAaFzRon27ddCc5SbxffRBmMATnd0LPaiGW7IHBAKx17XCHpWqe9gH54hleq
-	wwjJU67dq/QRdfpg0nXh6LYFnvpxa65eLuBWaokUvQqHvXm/3uItQfHGD5XSaVd7
-	AROt8mWCCFpGyKMlxLQMByo8D547Vh5y/Lj21uNdxXys/+dKlpencaPKbtRqjkvD
-	YjfxRgc+lCZBBGmYN1ehSAQL1C5qGQWRFVX/fwFLW86UfV13W8gZIwAbOidsRpuW
-	Yqo0BdEXOIq4MjCkxtZJdp5UCg6+Md2Y5+IFn4A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:sKuhk+Na3BBre70V9EpvI49q0zbxom8ExkESPBCR6A0=:E2YeMvq12QH/Uu+MzGzMTaqQWsluIp13e0e30qQT28w=;
-X-ME-Sender: <xms:FcMha48Iaem28YmJQqVBWOznpZbmNt6YYOvqFVsDcrJ3RsQGjufS_g>
-    <xme:FcMha-gsXX6M3VIamdrZBx6671I-Wr1mgYGFmgBYKVs8EwyBlTB3-49Ao0-OfcVP6
-    x6lc7-CH4f5a8jnVUNRjYYN6aOafy8KzKCvxBJhZoBtAZAqS2459qm_>
-X-ME-Received: <xmr:FcMha4fEJcfGfyIXX6cfM-NCV83xY7gc9-TR1O-yrAIbPqYkMC2gSULz>
-X-ME-Proxy-Cause: dmFkZTE7uJ8RTFRBgGhtkUGyCYggaq3hnCkBdj7B56JZu/okqarJy30ArCyrZ8TltKzf4K
-    +2r93ir1ZUdCsbye3MJy+pcLs6tMMTda3EmWpPwtmiUxqtCXJXT5Ia948eC/Nqpw+219NF
-    bKmPnCnab1BnUAtyBAaYxpzgefGp5OUIsJ0iR5dRVIpcE0e4M8ndaTAR3OdptOk1YgLcnu
-    NVKbkkP+jt0IXNGgUZ4VL9mITkna0v3WoGFNYIsLXk3AXL6Jh+Q8SN4i6BrkXwYo0Ip94m
-    Tq6RJPzxNpWwh9nqr/XplVe/yadl+L/tCTbbmPpdcqFyHLCzUXuLjaL/ixZNbsCzlNoknz
-    pz/dCcrJ47guRYq3309I570wNe/1CP4sqV8oNi6oZpXFyAiJkSYagyegwvhv/LurFBwl4O
-    jn1uUvHLuCc6PrPaF4JZXR2VafhLGLrYNCTktGqp+cElhCv6ICNOegpxaeP5FWT9v3q4RR
-    uX7CrA4JL9Dr8Bi8GmxmyhB0OKQKZ4LIP6/NfVVPW9h3Nlh4K2m4MAF+cjswYnS8OYy6gR
-    eK1oQPjwwDI8sXUwIdlHc60CMEi+qyUe+Ak8jPzLZlqRIMgLoRusvgGaTI162gHPd3ng5l
-    abYWzL+CxCNoV0lyg752epjjBqgKrNvnzHjttDjGeroKwM6+rvE2MSiU5yqA
-X-ME-Proxy: <xmx:FcMha1pFsEY1Y9mTGEbhuSSVOXvdgMNVHglPRxFfkHIQMoZzBBPm9g>
-    <xmx:FcMha9B2P_q8QWXmSp6P6_9LlBJDv_3-syxkOH4jH1lEfn7oYQf3WA>
-    <xmx:FcMhayZdsZRj_nH_WciwY_91TE8ZpU6Cw3eHnAFMEEW4ihYHArR60w>
-    <xmx:FcMhaw5gTx_-sSoOpIpVmXr08IkCJJIX-4VnAVzZ7XAWo5MdaSU2yg>
-    <xmx:FcMha-eqTHnZ1q-AdjPnbTjkFnrWbkYjtNUty7JLY62uAPO2BJBgUC1R>
-Feedback-ID: i083147f8:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 17:45:40 -0500 (EST)
-From: Boris Burkov <boris@bur.io>
-To: fdmanana@kernel.org, fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Filipe Manana <fdmanana@suse.com>
-Subject: Re: [PATCH] generic: test fsync of a file in a new direcory with a
- hardlink removed
-In-Reply-To: <0e9facfab3e5b9750b551524cf95d8a29d0a3726.1795541960.git.fdmanana@suse.com>
-References: <0e9facfab3e5b9750b551524cf95d8a29d0a3726.1795541960.git.fdmanana@suse.com>
-Date: Tue, 15 Dec 2026 14:46:19 -0800
-Message-ID: <878q1qxiv8.fsf@bur.io>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=K7JhMkRX
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so18047035e9.0
+        for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 01:40:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797414003; x=1798018803; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PyA2OxU5aQIe4eyyBsGhko5lLjf4sZBIS8wAMxsWDbw=;
+        b=K7JhMkRXnhyRJzjR5g3khYw+6AO9vNP3Dr/UQwT3hUR3vBseJrDSdHM0R1bTqFg3sc
+         0OHb8BkOiVDoeU8HTZnlVdgjV27OtEg0ShivDzn+TTfo5qZ8qSZ9QSE2PfIEF7XsNsEM
+         YKLsiABomLLEwgY4FbjP+2jLLJDby5riS5MNHNl67iXOtO+sIna8vLTWnS3GEvRTXlNh
+         CtSOnglvYbWZ5R6MbNNWEVUr4j7pWHBhaJgfTAyaFhwgrC5XoBubnOe/Ga8oyGOzE5wC
+         m2XLbpCroeMuIg5HtEjSqKcWPJIoI6NKlYbu/0aDg/V/Mkdb055XgqfplJWO2g8Qhy/t
+         0Zmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414003; x=1798018803;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PyA2OxU5aQIe4eyyBsGhko5lLjf4sZBIS8wAMxsWDbw=;
+        b=mKcST+zxBwec6XXoPZVMQYqjOfL9r9NdZicuwY80p/Cv64g4u9B9S1P9LxJ+Qm1+JI
+         9xaNvqmD76Jl7XiVCml6NumW3ElZlJPU0vCg/qfjw98Nrn8u22DSDA5Bv/0Orl6xCnvg
+         yCyPhgpCLcyr0UwJe4fmWklaim1qFFTfrYcRcUGaVgT2a2NQPGlD/hSh1n7K+ki0/xj6
+         +2lFqS2z17WanYpSRoXsJ53yCQEEsuMeGTETIv43i16wMg5X+33IHfLXjIjC7rJJA3hV
+         P7sbJ3LRiGWf5GYyuWFoNGSpaA7u/SOXP3BpF6KPxAWnIaI5JdOEVuawIvjdzeGPXPlj
+         ym/w==
+X-Gm-Message-State: AB4q+uEkKBaxCIwIb1CyF3g4xU6bgExsCFjyxfzyuXPRLyla0jNtD+gC
+	5DUBBUXFNZdmUWxZcgdSY9GDPwiRsI64JnqVK6AMk2qLoaiWQjFyAw+q42KsXJTNcxWUsUSHbuo
+	Txn+4DUc=
+X-Gm-Gg: AZFdTZcI9do7ryPRMWYmbj3n43Ff1eTIc3/ueln9uaJAK6Hn4j4PYlAAiJJIvXuQ0Pz
+	Y6Q65QDA/BdyoJjniNey0rqqsGml4B/CPwNHv/i0FlQ+n0B7Khm+FgD5m4yTwZ8wlXYZyjuG1R0
+	e9OGkr0UhBUhimA7elhZfKL/kwK5AxKQRJmuD4dFvNtGh6f2msHVwzAmpHTLFiZ1MQECJmnGy/K
+	6A/yojMkf043mD/e14ZGWrnxclJ7J7YJFOkStoZ2rLnvXuSwbD+5i+hsQb8o6K6YXnzyfZo6BvC
+	QC2Z5A22JjIWRIdOccKfhSrmdSUGCoo2VT/HvTDECESL246h5VB6s54kG8yicRvqZPnAHpO4aIy
+	IcE9yZDNbfbHv+mVJeUH6goB9c7h6NoE7LUOMJsPcrwQ1VVEUUiayhWhhjUblry8ngLFNhmQv8j
+	cMiFu8eooZLwns1wQrWl0sx4RCu2FFvq0ADXMLzU2pLPe57Mpvxm3k0DsgSNrLmHPKTSzZBJTkk
+	z6zIQ5GUC1nNE1JrWeuIAvhPMzxNXU4aQctJpP315DaXQoM0nvJJpcS/5RMb01Odw6cnA9cWTiT
+	0e9DjKxWXsQ/Uxihy9e7mbb8ZJWAuSy4E1lVxlqaDQ==
+X-Received: by 2002:a05:600c:a316:b0:4bd:8d60:42ea with SMTP id 5b1f17b1804b1-4bd9369db29mr28338055e9.7.1797414002690;
+        Wed, 16 Dec 2026 01:40:02 -0800 (PST)
+Received: from mbp.lan ([64.186.255.109])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm12569361eec.8.2026.12.16.01.40.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 01:40:01 -0800 (PST)
+From: Su Yue <glass.su@suse.com>
+To: fstests@vger.kernel.org
+Cc: l@damenly.org,
+	linux-btrfs@vger.kernel.org,
+	Su Yue <glass.su@suse.com>
+Subject: [PATCH] btrfs: call _btrfs_get_fsid instead of findmnt
+Date: Wed, 16 Dec 2026 17:39:55 +0800
+Message-ID: <20261216093955.79961-1-glass.su@suse.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -122,122 +94,110 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-fdmanana@kernel.org writes:
+btrfs/285 fails like this, after
+btrfs/284 left its last filesystem on the scratch device:
 
-> From: Filipe Manana <fdmanana@suse.com>
->
-> Test creating a file in a new directory, creating a hardlink inside a new
-> subdirectory, open a fd to the file, remove the first link, fsync the file
-> using the fd previously opened and power fail. After the fs is mounted
-> again we expect the file and the directories to exist, but only the second
-> link for the file exists.
->
-> This exercises a bug in btrfs that is fixed by the following patch:
->
->   "btrfs: fix loss of fsynced file after link into new dir and unlink"
->
-Reviewed-by: Boris Burkov <boris@bur.io>
-> Signed-off-by: Filipe Manana <fdmanana@suse.com>
-> ---
->  tests/generic/900     | 65 +++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/900.out | 15 ++++++++++
->  2 files changed, 80 insertions(+)
->  create mode 100755 tests/generic/900
->  create mode 100644 tests/generic/900.out
->
-> diff --git a/tests/generic/900 b/tests/generic/900
-> new file mode 100755
-> index 00000000..1bcf2e59
-> --- /dev/null
-> +++ b/tests/generic/900
-> @@ -0,0 +1,65 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 SUSE S.A.  All Rights Reserved.
-> +#
-> +# FS QA Test 900
-> +#
-> +# Test creating a file in a new directory, creating a hardlink inside a new
-> +# subdirectory, open a fd to the file, remove the first link, fsync the file
-> +# using the fd previously opened and power fail. After the fs is mounted again
-> +# we expect the file and the directories to exist, but only the second link for
-> +# the file exists.
-> +#
-> +. ./common/preamble
-> +_begin_fstest auto quick log
-> +
-> +_cleanup()
-> +{
-> +	_cleanup_flakey
-> +	cd /
-> +	rm -r -f $tmp.*
-> +}
-> +
-> +. ./common/filter
-> +. ./common/dmflakey
-> +
-> +_require_scratch
-> +_require_hardlinks
-> +_require_test_program unlink-fsync
-> +_require_dm_target flakey
-> +
-> +_fixed_by_fs_commit btrfs xxxxxxxxxxxx \
-> +	"btrfs: fix loss of fsynced file after link into new dir and unlink"
-> +
-> +_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
-> +_require_metadata_journaling $SCRATCH_DEV
-> +_init_flakey
-> +_scratch_mount
-> +
-> +# Create our test file with some data.
-> +mkdir $SCRATCH_MNT/testdir
-> +$XFS_IO_PROG -f -c "pwrite -S 0xab 0K 64K" $SCRATCH_MNT/testdir/foo | _filter_xfs_io
-> +
-> +# Create a subdirectory and a link in it for our file.
-> +mkdir $SCRATCH_MNT/testdir/subdir
-> +ln $SCRATCH_MNT/testdir/foo $SCRATCH_MNT/testdir/subdir/bar
-> +
-> +# Now open an fd to our file using its first link, unlink that path and fsync
-> +# the fd.
-> +$here/src/unlink-fsync $SCRATCH_MNT/testdir/foo
-> +
-> +# Simulate a power failure and replay the log/journal.
-> +# Our file should exist with a single link, as $SCRATCH_MNT/testdir/subdir/bar.
-> +_flakey_drop_and_remount
-> +
-> +echo "Filesystem content after power failure:"
-> +# Remove the 'lost+found' directory which only exists in some filesystems like
-> +# extN and remove empty lines to have a consistent output regardless of the
-> +# existence of the 'lost+found' directory.
-> +ls -1R $SCRATCH_MNT/ | grep -v 'lost+found' | grep -v -e '^$' | _filter_scratch
-> +
-> +echo -e "\nFile data after power failure:"
-> +_hexdump $SCRATCH_MNT/testdir/subdir/bar
-> +
-> +# success, all done
-> +_exit 0
-> diff --git a/tests/generic/900.out b/tests/generic/900.out
-> new file mode 100644
-> index 00000000..01988d0c
-> --- /dev/null
-> +++ b/tests/generic/900.out
-> @@ -0,0 +1,15 @@
-> +QA output created by 900
-> +wrote 65536/65536 bytes at offset 0
-> +XXX Bytes, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
-> +Filesystem content after power failure:
-> +SCRATCH_MNT/:
-> +testdir
-> +SCRATCH_MNT/testdir:
-> +subdir
-> +SCRATCH_MNT/testdir/subdir:
-> +bar
-> +
-> +File data after power failure:
-> +000000 ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab  >................<
-> +*
-> +010000
-> -- 
-> 2.53.0
+  cat: /sys/fs/btrfs/<uuid of 284's fs>/allocation/data/size_classes:
+  No such file or directory
+
+Some btrfs tests call `findmnt -n -o UUID` to get fsid but
+findmnt reads the UUID from the udev database not from the kernel.
+Right after mkfs + mount, udev may not have processed the change
+event for the new superblock yet, so findmnt returns the UUID of
+the previous filesystem on the device and the sysfs path does not exist.
+
+The race can be reproduced with:
+======================================================
+  for i in $(seq 100); do
+	mkfs.btrfs -fq $dev; mount $dev $mnt
+	f=$(findmnt -no UUID $mnt)
+	r=$(btrfs fi show $mnt | awk '/uuid:/ {print $NF}')
+	[ "$f" != "$r" ] && echo "stale: $f, real: $r"
+	umount $mnt
+  done
+======================================================
+
+So use _btrfs_get_fsid, which calls "btrfs filesystem show" and gets the
+fsid from sysfs in btrfs/10,215,282,296.
+For btrfs/285, call _get_fs_sysfs_dev_attr.
+
+Signed-off-by: Su Yue <glass.su@suse.com>
+---
+ tests/btrfs/010 | 2 +-
+ tests/btrfs/215 | 2 +-
+ tests/btrfs/282 | 2 +-
+ tests/btrfs/285 | 3 +--
+ tests/btrfs/296 | 2 +-
+ 5 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/tests/btrfs/010 b/tests/btrfs/010
+index f6114c59619b..ed3851227b87 100755
+--- a/tests/btrfs/010
++++ b/tests/btrfs/010
+@@ -42,7 +42,7 @@ done
+ sync
+ 
+ # Make sure that we didn't leak any metadata space.
+-uuid="$(findmnt -n -o UUID "$TEST_DIR")"
++uuid="$(_btrfs_get_fsid "$TEST_DIR")"
+ cd "/sys/fs/btrfs/$uuid/allocation"
+ echo "$(($(cat metadata/bytes_may_use) - $(cat global_rsv_reserved))) bytes leaked" | grep -v '^0 '
+ 
+diff --git a/tests/btrfs/215 b/tests/btrfs/215
+index bd82fb79bfb0..ce9d360f07ca 100755
+--- a/tests/btrfs/215
++++ b/tests/btrfs/215
+@@ -52,7 +52,7 @@ else
+ 	_notrun "this test doesn't support sectorsize $blocksize with page size $pagesize yet"
+ fi
+ 
+-uuid=$(findmnt -n -o UUID "$SCRATCH_MNT")
++uuid=$(_btrfs_get_fsid "$SCRATCH_MNT")
+ 
+ if [ ! -e /sys/fs/btrfs/$uuid/bdi ]; then
+ 	_notrun "bdi link not found"
+diff --git a/tests/btrfs/282 b/tests/btrfs/282
+index e3bce0fe99f3..7ad9cecfed3f 100755
+--- a/tests/btrfs/282
++++ b/tests/btrfs/282
+@@ -39,7 +39,7 @@ fi
+ _scratch_mkfs >> $seqres.full 2>&1
+ _scratch_mount
+ 
+-uuid=$(findmnt -n -o UUID $SCRATCH_MNT)
++uuid=$(_btrfs_get_fsid $SCRATCH_MNT)
+ 
+ devinfo_dir="/sys/fs/btrfs/${uuid}/devinfo/1"
+ 
+diff --git a/tests/btrfs/285 b/tests/btrfs/285
+index fb4b4e1f4ac9..77e289cc77a7 100755
+--- a/tests/btrfs/285
++++ b/tests/btrfs/285
+@@ -10,8 +10,7 @@
+ _begin_fstest auto quick
+ 
+ sysfs_size_classes() {
+-	local uuid="$(findmnt -n -o UUID "$SCRATCH_MNT")"
+-	cat "/sys/fs/btrfs/$uuid/allocation/data/size_classes"
++	_get_fs_sysfs_dev_attr $SCRATCH_DEV allocation/data/size_classes
+ }
+ 
+ _require_scratch
+diff --git a/tests/btrfs/296 b/tests/btrfs/296
+index 19e3fdea7912..df2a50e33d5e 100755
+--- a/tests/btrfs/296
++++ b/tests/btrfs/296
+@@ -23,7 +23,7 @@ _scratch_dev_pool_get 3
+ _scratch_pool_mkfs -m dup -d single >> $seqres.full 2>&1
+ 
+ _scratch_mount
+-uuid="$(findmnt -n -o UUID "$SCRATCH_MNT")"
++uuid="$(_btrfs_get_fsid "$SCRATCH_MNT")"
+ per_fs_features="/sys/fs/btrfs/${uuid}/features"
+ 
+ # First we need per-fs features directory
+-- 
+2.54.0
+
