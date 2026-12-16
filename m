@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418491;
-	b=PFrUcvgGd4hMNE63Y6kwVujseSqHKda6yDOLKCs8DCy+hx5kkUrkV970UvdBVyZqYxZ3
-	 wswKK0TkShwEWT5IYaFyiVMpfGCXhHHcwLmi6gV7QVrYZSR/XQ/84+yH4AA1rzybFVGcl
-	 mt1zfnwL4hk/wMnAem7p2bV9xlpsA/z3VWtE07qTFPCZxKKQ9AvQv874Ftm352K/9zdfO
-	 gSYhHPKKqpXU56hxEb4B07SBfSO9vzmuacDO6BPaA9ippkVKlq+d3/4FzZkTo9X/eWtNT
-	 tkdsQxfqjSyA+tCusvc7Ci6Cw7fIMaG/63exyZeuXZEdPLYqIYYwl4LshPDh62o/xPw==
+	t=1797444570;
+	b=kVBK92srvYjMVHnjpCn3YrZivQIC3CO9pCBN6+tk9UeUaY5cevuSZ+EOA1bT7MRvmA1T
+	 8x6XVxUyy1ncSebOEN+p48hyadfPSYyofjEDCVRZz7ZzV+mm7LEy/yrghjIVH4BGoX88c
+	 v5nrBlZYoWw1Dzfd5GrZLpxPQWsjCHyMghcS4bJYUi577cc/KNAQnAbc9phuic/LnZNRV
+	 toBCJ6TgRlwb4ygOb0dNtgJR3cpEfbY00KWX5gvzd18AdMN7WWgje6VyyhWA20xG7cSjo
+	 JUjItGmyHG+5BGLRLLttl6bufB8DhGdEX/SRpb/aGXudCemkssKyQfC7lPdymyBM5rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418491;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
-	b=b85wimpXXURkVq4hIhS0fGLewJ6ViRbrEkm+AEeSE3cfFlVqBqTr4xYC+UP+LUdeQZBC
-	 b9SsxlriIRMKNmUEytBNJ2Y3F+y+9OCIJAcVW7/RVupGVkuK7to8+d3XwYMue/uqvunvj
-	 3NA5XOrIWs6/vkIHztWE5RljVg1mhOxCozms/F02gBFUZNMORqIBHYk0TsiZhktb6gpdn
-	 vvw86bQqAJRf+V5tuZtMA/WnVQPxbHom50zA4bzhd1B/enNi4UeF4h0dSI0ru4APN79XG
-	 f/ZjLbzJ8jkQQUaVvf3fhuq3YGWvVct/BytbwOVyJWDdhXSUo7a4u/XLX19JoMjQ//Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444570;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Mud642Y6UWgo+lawgITStSLsvbqYHtf4PrVEz6+cozI=;
+	b=dMuG0EtckRcC8XZ/bpUdWa9W6Ns8MsWIcJ+P5qNHTRxKIuwH4my3mtzYobz1b6U3unqV
+	 ZRBCdftTxW9VB1doOdUDUpWGUmuWRkAlUUn23N/QlacAqhzAvMONGxcFD6a2Pa/ibnYQ/
+	 9zwQrdRx8NSSI4pFb5YP25nUEgQfVhxSBNrd1Tr38cJlYDAA94AETESzoyWSaU3zautEr
+	 NiUH2c6QPGJDSQfJ79SP+cnaq0rywBYOO38liQysoXolB/Ck1k25rgu0gyc5owkSnJBb0
+	 Wv+tmrlfBb/UPZh/zVnGUbVVIMD+3ghYnQoBaaq7QZmsiDtlVkspbSAd5blcOTVfhWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BSj7hRZA;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/IbwUAu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B67606A698
-	for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 10:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B67606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2AB606A6A8
+	for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 18:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BSj7hRZA
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1187788b3a.0
-        for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 02:54:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418487; x=1798023287; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
-        b=BSj7hRZAUclnv0vr+o6Dg15nzpEJTYsopusnw0mIZ5eX2Kc4sYBChJIOflfTtoWpUG
-         HnAW0tvEAQcPj1gymCMxXCmgqcsjRKZSrMCK5k6jR66rEC3L0IF5HYNzRiQ/iSJI4iQI
-         shMeKFFm+mYq1PYNnJ3irAIVNqLjZOY44w1/XOEQiP568sEqPqI4YJqpuLHuludcHop4
-         ufNnDm7hwoi0BlnDk9mZM4BwmhClirbincEA41JCnl4mSnCgbNlfYVO4ljujy90TzS4b
-         mgpbro+tKIJ1seQb0G0UZOD7/BjD/YuGdeOgA9dzIjTsiOYlVxZxm27ins/QJG9947wo
-         2rzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418487; x=1798023287;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
-        b=mTXnPvc1CvnovlcHgEECdZ/S2uw0/DNOutMdVrDXqKdYCR9VXWLtfKwvUvGbSpWi9x
-         C+psxUWhmaLUHXqlbVtI+rjjc9IIvKVpgPZPzhVmaSiK1agvPmHQaQ67gdFc6XHT5nRb
-         nRGckZQW3S8ilCkUqMrq8bWpg8aVs2e2roIUCGpuYw/ihuyeX88uB+Mc3Qmwj5LoZqrD
-         s1dhvGJNEcE6qWoUR3jIG9Hx396rwzwqTZ8YkTW1b2U4ZUVopUQ18s+FUfvCEPOfv5s5
-         HvUzpXpVu2ewrVwKIC7mNFZ+56kXxGFoDNZlgLx8EN1nmyD7bWhck+ayo1s8lE/h05bh
-         fPRQ==
-X-Gm-Message-State: AB4q+uH4q/2pyriCoTsbHOHrOPKLUeOdb1CLVoi68RstQaron85dBFW1
-	AkaAHDWDI1jINDSy1CTyL+g/d85GTIWHWux+449U4PkLGNFZ5u6GpLVboig32T+A6qUDadbDCU6
-	H8k30HS+Jgw==
-X-Gm-Gg: AZFdTZcHlPX+xHPw70LCsP7iT4h+disybMhqf0YOJCQg5ouiDysKWeK3rXd9bFapDnA
-	FXeFHiqueC3C+FxymUiIUSKoiVK4ACfR4+YA7TfZJgft5RtTX62uIxDoHkALTn1F6oF/UM2MOEk
-	bauQTvkc9WPeOKX+exySNKoo0MXJmol5uBTEd/A0xQIAioKpfFLnwL7qsAUWI/XYjnYf3W5Aush
-	5s/QyASiwKgJ6uMwok68TX7oxeaAYJMsH0AoDG4Gp42cn2KXYYuHngEp1jl98ACirxJmhKNtCsA
-	Ejm6j8PJBFwITZugFXHbOfi4n0HzZMzD56sT19QM1Ys5LG8rTuBt5OLyb02sYE4FFAOJE20h+lh
-	sEd7dHQkxkS3qfBfmEtnWpmttNoFLi2A6hrq0A4EQJ4ZrMhXFai3UC1teNQTXxJIZIJAqdYsx3P
-	RJ9B9PVdcZZ+wMCkWGHk9DTCfF1MIpLoJOFKKvQW8lEtkJiKL1S8hqLvmzFrS0GD0nVtlos4uNs
-	SE77cW2xDKt4PFQ+jBQS1OxpdC/vSSCQ4KnI/pKczivIT3sB7GxItDJLRS9jYj10tstNtDOaDKj
-	XgPJOqSXSsMZaCx+JchGFbbUoSEC8+KyNJZO/RspT09XABqYW3qblZQWVkikgWPrRx760tENqIQ
-	AUTJpeVZyqyVadHo=
-X-Received: by 2002:a05:6a00:3c89:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8f0a3905734mr1672488b3a.60.1797418486929;
-        Wed, 16 Dec 2026 02:54:46 -0800 (PST)
-Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm4761873b3a.53.2026.12.16.02.54.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:54:46 -0800 (PST)
-From: Andreas Dilger <adilger@dilger.ca>
-To: fstests@vger.kernel.org
-Cc: Zorro Lang <zlang@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	David Howells <dhowells@redhat.com>
-Subject: [PATCH 1/2] src/stat_test: check stx_projid and STATX_ATTR_PROJINHERIT
-Date: Wed, 16 Dec 2026 03:52:36 -0700
-Message-ID: <20261216105434.1376465-2-adilger@dilger.ca>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216105434.1376465-1-adilger@dilger.ca>
-References: <20261216105434.1376465-1-adilger@dilger.ca>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/IbwUAu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23FD21F0156A
+	for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 18:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444570;
+	bh=Mud642Y6UWgo+lawgITStSLsvbqYHtf4PrVEz6+cozI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=J/IbwUAu4Zxt+og1RChFBF+B4+OjSjeE3MyoIQYhOii5O0zsOSypttveu8EdG2O2z
+	 2A5BWTeDU3KMIV73Q9pi33EgVP28X2n+9Idpxvn6jQHZ1B+zCAmQ0vt6NklBeoMiQX
+	 M+YxzyxBpsHtx9q4uqVERhFwwjS3lvcmY80wdrV6ZBVy4B/DA2q9/V/rm0TvgIsPCa
+	 TZ/GdmLhCHZK70FFoVaoaU4NbYCfH5K1noZXYrwtVDdT1evDbDOR7IC35ypusg3btb
+	 JthZUzgH/kxSm8HX1Iwxi8EVmq5/iEJVaIsMgf5h9rrW/G9TNn6/f3Zjt4UKBAAuoK
+	 RlgxoT/QLUs6A==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so25195521fa.0
+        for <fstests@vger.kernel.org>; Wed, 16 Dec 2026 10:09:30 -0800 (PST)
+X-Gm-Message-State: AB4q+uHGK+WIZX1+RpsReUQvTWoKpvbdOx5In4jH6MySQGxet9g4aMt0
+	nacf1P63VlXBxqntLOu3Sa4tAE/W6R6dvuEmXAU3bhQKKN+uPa8lBPBLKEhSahGLmb3UybeYF6P
+	9OVkeZDYP/prBR6zgjaXDPxziHsmXB+8=
+X-Received: by 2002:a05:6512:159d:b0:5c5:4aa5:6b55 with SMTP id
+ 2adb3069b0e04-5c54bcd0e5amr1094721e87.2.1797444568514; Wed, 16 Dec 2026
+ 10:09:28 -0800 (PST)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -103,124 +58,135 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216093955.79961-1-glass.su@suse.com>
+In-Reply-To: <20261216093955.79961-1-glass.su@suse.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Wed, 16 Dec 2026 18:08:52 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H6-FNXK-OTJEDeDDs7aLHAaTKV-qbg+saLOkySjhAkkXw@mail.gmail.com>
+X-Gm-Features: Aa3M54oBuA1hvKQPZzslq6y8gUTl75zMYLfCvFo-TFd_STmwa9DdT0N8lVKKhhI
+Message-ID: <CAL3q7H6-FNXK-OTJEDeDDs7aLHAaTKV-qbg+saLOkySjhAkkXw@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: call _btrfs_get_fsid instead of findmnt
+To: Su Yue <glass.su@suse.com>
+Cc: fstests@vger.kernel.org, l@damenly.org, linux-btrfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add STATX_PROJID, stx_projid and STATX_ATTR_PROJINHERIT to statx.h,
-and let stat_test check them with "stx_projid=<id>" and
-"attr=[+-]projinherit".
+On Wed, Dec 16, 2026 at 9:40=E2=80=AFAM Su Yue <glass.su@suse.com> wrote:
+>
+> btrfs/285 fails like this, after
+> btrfs/284 left its last filesystem on the scratch device:
+>
+>   cat: /sys/fs/btrfs/<uuid of 284's fs>/allocation/data/size_classes:
+>   No such file or directory
+>
+> Some btrfs tests call `findmnt -n -o UUID` to get fsid but
+> findmnt reads the UUID from the udev database not from the kernel.
+> Right after mkfs + mount, udev may not have processed the change
+> event for the new superblock yet, so findmnt returns the UUID of
+> the previous filesystem on the device and the sysfs path does not exist.
+>
+> The race can be reproduced with:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+>   for i in $(seq 100); do
+>         mkfs.btrfs -fq $dev; mount $dev $mnt
+>         f=3D$(findmnt -no UUID $mnt)
+>         r=3D$(btrfs fi show $mnt | awk '/uuid:/ {print $NF}')
+>         [ "$f" !=3D "$r" ] && echo "stale: $f, real: $r"
+>         umount $mnt
+>   done
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+>
+> So use _btrfs_get_fsid, which calls "btrfs filesystem show" and gets the
+> fsid from sysfs in btrfs/10,215,282,296.
+> For btrfs/285, call _get_fs_sysfs_dev_attr.
+>
+> Signed-off-by: Su Yue <glass.su@suse.com>
 
-A project ID of 0 is a valid value, so stx_projid=<id> also fails if
-STATX_PROJID is not set in stx_mask.
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-Signed-off-by: Andreas Dilger <adilger@dilger.ca>
----
- src/stat_test.c | 12 ++++++++++++
- src/statx.h     |  6 +++++-
- 2 files changed, 17 insertions(+), 1 deletion(-)
+Looks good, thanks.
 
-diff --git a/src/stat_test.c b/src/stat_test.c
-index 95cfdc4f8c..de9ebccca7 100644
---- a/src/stat_test.c
-+++ b/src/stat_test.c
-@@ -49,6 +49,7 @@ enum fields {
- 	stx_mtime_tv_nsec,
- 	stx_mtime_tv_sec,
- 	stx_nlink,
-+	stx_projid,
- 	stx_rdev_major,
- 	stx_rdev_minor,
- 	stx_size,
-@@ -84,6 +85,7 @@ static const struct field field_list[nr__fields] = {
- 	[stx_mtime_tv_nsec]	= { "stx_mtime.tv_nsec",	STATX_MTIME },
- 	[stx_mtime_tv_sec]	= { "stx_mtime.tv_sec",		STATX_MTIME },
- 	[stx_nlink]		= { "stx_nlink",		STATX_NLINK },
-+	[stx_projid]		= { "stx_projid",		STATX_PROJID },
- 	[stx_rdev_major]	= { "stx_rdev_major",		0 },
- 	[stx_rdev_minor]	= { "stx_rdev_minor",		0 },
- 	[stx_size]		= { "stx_size",			STATX_SIZE },
-@@ -113,6 +115,7 @@ static const struct attr_name attr_list[] = {
- 	{ "encrypted",	STATX_ATTR_ENCRYPTED },
- 	{ "immutable",	STATX_ATTR_IMMUTABLE },
- 	{ "nodump",	STATX_ATTR_NODUMP },
-+	{ "projinherit", STATX_ATTR_PROJINHERIT },
- };
- 
- static int attr_name_cmp(const void *_key, const void *_p)
-@@ -155,6 +158,7 @@ void format(void)
- 	fprintf(stderr, "\t\tencrypted -- The file is marked as encrypted\n");
- 	fprintf(stderr, "\t\timmutable -- The file is marked as immutable\n");
- 	fprintf(stderr, "\t\tnodump -- The file is marked as no-dump\n");
-+	fprintf(stderr, "\t\tprojinherit -- New files in the dir inherit its project ID\n");
- 	fprintf(stderr, "\tcmp_ref -- check that the reference file has identical stats\n");
- 	fprintf(stderr, "\tref=<file> -- get reference stats from file\n");
- 	fprintf(stderr, "\tstx_<field>=<val> -- statx field value check\n");
-@@ -460,6 +464,7 @@ static void cmp_ref(const struct statx *stx, unsigned int mask)
- 	cmp("%llu", stx_rdev_minor);
- 	cmp("%llu", stx_dev_major);
- 	cmp("%llu", stx_dev_minor);
-+	cmp("%llu", stx_projid);
- }
- 
- /*
-@@ -489,6 +494,11 @@ static void check_field(const struct statx *stx, char *arg)
- 	if (!field)
- 		bad_arg("Field '%s' not supported\n", key);
- 
-+	/* A project ID of 0 is valid, so it must be marked as returned. */
-+	if (field->mask_bit == STATX_PROJID)
-+		check(stx->stx_mask & STATX_PROJID,
-+		      "%s not returned in stx_mask 0x%x\n", key, stx->stx_mask);
-+
- 	/* Read the stat information specified by the key. */
- 	switch ((enum fields)(field - field_list)) {
- 	case stx_mask:		uval = stx->stx_mask;		break;
-@@ -506,6 +516,7 @@ static void check_field(const struct statx *stx, char *arg)
- 	case stx_rdev_minor:	uval = stx->stx_rdev_minor;	break;
- 	case stx_dev_major:	uval = stx->stx_dev_major;	break;
- 	case stx_dev_minor:	uval = stx->stx_dev_minor;	break;
-+	case stx_projid:	uval = stx->stx_projid;		break;
- 
- 	case stx_atime_tv_sec:	sval = stx->stx_atime.tv_sec;	break;
- 	case stx_atime_tv_nsec:	sval = stx->stx_atime.tv_nsec;	break;
-@@ -562,6 +573,7 @@ static void check_field(const struct statx *stx, char *arg)
- 	case stx_rdev_minor:
- 	case stx_dev_major:
- 	case stx_dev_minor:
-+	case stx_projid:
- 		ucheck = strtoull(val, &p, 0);
- 		if (*p)
- 			bad_arg("Field '%s' requires unsigned integer\n", key);
-diff --git a/src/statx.h b/src/statx.h
-index 0a27bf030b..41b2197568 100644
---- a/src/statx.h
-+++ b/src/statx.h
-@@ -181,7 +181,9 @@ struct statx {
- 
- 	/* Optimised max atomic write unit in bytes */
- 	__u32	stx_atomic_write_unit_max_opt;
--	__u32	__spare2[1];
-+
-+	/* Project ID, used for project quota */
-+	__u32	stx_projid;
- 
- 	/* 0xc0 */
- 	__u64	__spare3[8];	/* Spare space for future expansion */
-@@ -216,6 +218,7 @@ struct statx {
- #define STATX_SUBVOL		0x00008000U	/* Want/got stx_subvol */
- #define STATX_WRITE_ATOMIC	0x00010000U	/* Want/got atomic_write_* fields */
- #define STATX_DIO_READ_ALIGN	0x00020000U	/* Want/got dio read alignment info */
-+#define STATX_PROJID		0x00040000U	/* Want/got stx_projid */
- 
- #define STATX__RESERVED		0x80000000U	/* Reserved for future struct statx expansion */
- 
-@@ -252,6 +255,7 @@ struct statx {
- #define STATX_ATTR_VERITY		0x00100000 /* [I] Verity protected file */
- #define STATX_ATTR_DAX			0x00200000 /* File is currently in DAX state */
- #define STATX_ATTR_WRITE_ATOMIC		0x00400000 /* File supports atomic write operations */
-+#define STATX_ATTR_PROJINHERIT		0x20000000 /* [I] Dir: new files inherit project ID */
- 
- static inline
- int xfstests_statx(int dfd, const char *filename, unsigned flags,
--- 
-2.43.0
-
+> ---
+>  tests/btrfs/010 | 2 +-
+>  tests/btrfs/215 | 2 +-
+>  tests/btrfs/282 | 2 +-
+>  tests/btrfs/285 | 3 +--
+>  tests/btrfs/296 | 2 +-
+>  5 files changed, 5 insertions(+), 6 deletions(-)
+>
+> diff --git a/tests/btrfs/010 b/tests/btrfs/010
+> index f6114c59619b..ed3851227b87 100755
+> --- a/tests/btrfs/010
+> +++ b/tests/btrfs/010
+> @@ -42,7 +42,7 @@ done
+>  sync
+>
+>  # Make sure that we didn't leak any metadata space.
+> -uuid=3D"$(findmnt -n -o UUID "$TEST_DIR")"
+> +uuid=3D"$(_btrfs_get_fsid "$TEST_DIR")"
+>  cd "/sys/fs/btrfs/$uuid/allocation"
+>  echo "$(($(cat metadata/bytes_may_use) - $(cat global_rsv_reserved))) by=
+tes leaked" | grep -v '^0 '
+>
+> diff --git a/tests/btrfs/215 b/tests/btrfs/215
+> index bd82fb79bfb0..ce9d360f07ca 100755
+> --- a/tests/btrfs/215
+> +++ b/tests/btrfs/215
+> @@ -52,7 +52,7 @@ else
+>         _notrun "this test doesn't support sectorsize $blocksize with pag=
+e size $pagesize yet"
+>  fi
+>
+> -uuid=3D$(findmnt -n -o UUID "$SCRATCH_MNT")
+> +uuid=3D$(_btrfs_get_fsid "$SCRATCH_MNT")
+>
+>  if [ ! -e /sys/fs/btrfs/$uuid/bdi ]; then
+>         _notrun "bdi link not found"
+> diff --git a/tests/btrfs/282 b/tests/btrfs/282
+> index e3bce0fe99f3..7ad9cecfed3f 100755
+> --- a/tests/btrfs/282
+> +++ b/tests/btrfs/282
+> @@ -39,7 +39,7 @@ fi
+>  _scratch_mkfs >> $seqres.full 2>&1
+>  _scratch_mount
+>
+> -uuid=3D$(findmnt -n -o UUID $SCRATCH_MNT)
+> +uuid=3D$(_btrfs_get_fsid $SCRATCH_MNT)
+>
+>  devinfo_dir=3D"/sys/fs/btrfs/${uuid}/devinfo/1"
+>
+> diff --git a/tests/btrfs/285 b/tests/btrfs/285
+> index fb4b4e1f4ac9..77e289cc77a7 100755
+> --- a/tests/btrfs/285
+> +++ b/tests/btrfs/285
+> @@ -10,8 +10,7 @@
+>  _begin_fstest auto quick
+>
+>  sysfs_size_classes() {
+> -       local uuid=3D"$(findmnt -n -o UUID "$SCRATCH_MNT")"
+> -       cat "/sys/fs/btrfs/$uuid/allocation/data/size_classes"
+> +       _get_fs_sysfs_dev_attr $SCRATCH_DEV allocation/data/size_classes
+>  }
+>
+>  _require_scratch
+> diff --git a/tests/btrfs/296 b/tests/btrfs/296
+> index 19e3fdea7912..df2a50e33d5e 100755
+> --- a/tests/btrfs/296
+> +++ b/tests/btrfs/296
+> @@ -23,7 +23,7 @@ _scratch_dev_pool_get 3
+>  _scratch_pool_mkfs -m dup -d single >> $seqres.full 2>&1
+>
+>  _scratch_mount
+> -uuid=3D"$(findmnt -n -o UUID "$SCRATCH_MNT")"
+> +uuid=3D"$(_btrfs_get_fsid "$SCRATCH_MNT")"
+>  per_fs_features=3D"/sys/fs/btrfs/${uuid}/features"
+>
+>  # First we need per-fs features directory
+> --
+> 2.54.0
+>
+>
