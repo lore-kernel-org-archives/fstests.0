@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517663;
-	b=Enh2cKbupTyDbjUCzppkiigDAze7QxISF8RWRruZ44p5s+NG1s2wTn+yq8BIZ96lTTIp
-	 6HW+0KJbiWIGSefHQyk+LqvIFDO0Ua+4IQjhITv+2wg/v6OX0UuP3QfXQetwp10ErGe3D
-	 7nE0UAJ1x5WLKdmpT04ZzG1mIgLtqnx/8+DwjbgoH7MqOE26EroHPmjvQmFfq10ZOB3k6
-	 B5tcOz/BR9T5P42saJOAfJFGdg3MAPzk2GcjLfZUqeVWV5gjtoZoxMDd+0gOaK2VUkqiA
-	 Lp+UN1I61qA+ZXgL3xg7T5EjLaACQ65GF0VR5J18Ac87vyLMzhDc6q1tUupdr6g9m+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517663;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
-	b=08Y/c9UxP5yTGApyXYjgUtjGmIbExLTdtssMExUUqKAf42nq5llzzCKAGG27kLTZ7QJx
-	 eEbyNHdIyh21YZwKyDgI+IzF/RZ8DMUjgrr1DM3oycj5RTSXLFJ3nJFKx5ObyF8Sucp91
-	 j1JMP2gegPymkNu07lDP4aO7rp8sd1ycPMgghsNFUz00v98XNdyvsEAF70GnPLvxOB/aG
-	 btlXrAB4PwjbAlARmoih2Cji4kwEj9AVGB5bUjLa3LSarG+KMY7itdYG2aEmcnuNpVCzg
-	 BmKC01dtANkzPu2fY9JmvAyNkrVZJS8hWgZZ7Sghyy++FO+jTcqLRfoy5sB2ymD33ZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797519881;
+	b=CvLpy/3aQL30pj6fmadKwEj/I7MC25P9ufpGFT4FBzZdKrpX/6/fN3OM76HnRN+LlwS3
+	 QsBk1lSUwOxcm0hTawl3J9ruFleZWkkiK8kTeXEadNldjKSUZDOM5LY+2KOpTx2I9fM3c
+	 +b+W5pu+UXuVjuvrvWB1mI805pjJD9yUqeJqY8qdMeD+uCsZ/FcIGoGVpxBq3ZQ5NKdL5
+	 Me6i8nkin47VPjpIpvMlK6TmT6ZT1V4YosXwo7f7tzlK7QK/ynGMf22nRaiJICS1Uy3hE
+	 HT+F1lewNlhozyvGdPjfiTtOjqTD15/LTPqy5FIFT6KH/RV6kzOlvlcA7n79uUI2ehw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+	b=MN8KWTorvmCaDqc14PboFJwVHD7EP+YQeKIn3xNNBN5Qwxz4jDGvw13/OfYljEHqqAHu
+	 PFAZUbBp4U69tYuMEwGvgd7OSEpJmuX71r9yi3nLHTmJqehG7Z2ExZTCv6cHkJ9dXQHbk
+	 I65uGj9vyYNu9n3M1gxnTPc7pbPg0Zv94Wpr1XvNZuEOHJeKsrIPMoKTe2dmsTghAiadJ
+	 N4PiBfMbf1KC2nyWDJXKsTes3DqjEpdVD4OYpN9552u2nEYBMO0bjqfW6xWsY0UZF4EZE
+	 AWupdHI4NTstePcBbDTjnHB29bb24LWJBAT+hOuYlO+0K0z169wnxIMGpS428Owb4xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=northecho.dev;
+	spf=none smtp.mailfrom=northecho.dev;
+	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB;
+	arc=fail smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8527606A31D;
-	Thu, 17 Dec 2026 14:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677CC606A329
+	for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 15:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 677CC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4881F00936;
-	Thu, 17 Dec 2026 14:27:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517663;
-	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PnKYbWOYzdz9Y8KxWVycyMoUZuT4RcGuWWywqc54N4DyLn8i48uWXAKhpWHNh+LdT
-	 oV7Lrx4Qj9XsCKaLtjZNXYEAG6B1quS1s8Rovoa3Tb3XbVp0paA5HJF2ChHzdfBBTx
-	 U1tKRf7x1+Z9RYhIyGKfZHDJvDzVhnxYoINZI0Fj0ft2KJzH6Y5dvzY1712DmZ2b0r
-	 06TuFwJfH92MVujDZIdhAf54SnQwbhxhW+/oa1F/OdQC7cyIb2rS118gRHhy0pDKHQ
-	 bPsTb4klLmNIEC97cZzOmmOBMJvZeOAO19OR0DJBn6Mog2QutdgjQtg6ySgD/QjY08
-	 Gcv03Ww4vJJPQ==
-Date: Thu, 17 Dec 2026 22:27:34 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Amir Goldstein <amir73il@gmail.com>
-Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
-	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
-Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
- and add nfs support
-Message-ID: <ayPoZ5Jvn0nySuEc@zlang-mailbox>
-Mail-Followup-To: Amir Goldstein <amir73il@gmail.com>, 
-	fstests@vger.kernel.org, linux-nfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
-	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
-References: <20261214052929.3854084-0-zlang@kernel.org>
- <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
- <ayPKWRLsooCE3HGs@zlang-mailbox>
- <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4a7d3b51156so16466fac.0
+        for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 07:04:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519880; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Rjrds1d+jZQ+zDMCTiQXTillxFxncy7xN5svo0Uw/Mqms2ZDCDeXTprshvsaaqExK1
+         pVvIZKq1zo9heNLePg3aqOPWIlBThf1FIGnMJTmOghE8rm8dxYzw8afZ2V86/gvMzekU
+         wDcBQC0vkao0ep0F76dKBtb2lAuCwAwXK62qg6y6Erqno6GHOssiRN8HCPFVKPrpOH/X
+         6EaEPR0RoVGVssDoUh0sUSxEkS0gNPnAs+QDZSXt0fToqQnpaAPYHzc9hK49l6GoDmII
+         FMMTNrti5j/o5e6gxqAVZrgXvlvSp5ib+2iYjXde0lPx/ebdbk+eKPnfIKPpXY3iRXfN
+         8cUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        fh=6qAc5X2H8nsXhbx6dlMLEuNbr1tkKaLy/O4d1fUGlYM=;
+        b=h0S/JwDC/EKfr75VZ/8vDG0GFaG5Hr/5RuKObsxSC82zJ50PuMxaO0n7fhsEU+jqVm
+         85yFFdTsB8eUkiYp88UcccKXI5+VxDpT1S3TK+Xpab88N8hq3i7E77Cdu2ekmz+Po/P+
+         PESMZHwdGYMufDsHROdAhSipIBKmL5eJIIIPEzwtkTnB1EIWkVeh2oAxBMhOvHCru/cx
+         5Pv0tIpwrIfHbTy7oAnrn/WakiwrK9sGgzcURpYJlsydm/RTr8FiWFyszaDW55I66GNv
+         cp8NyZ/GsuhlYNeViWAh11og64wU9nCb2jWtKVqlQG4RbwdNyOLCL/Qicsh06p0D6OMP
+         dpdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797519880; x=1798124680; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        b=jl9T+8UBEc+TNPD3KA2qeEOCcUEdA/0xWVZWCzShP9VToWMl8/Xh9mV/k/McuszfhQ
+         5/Spb5jI7IKWmd/8Mc0hhZghiMAhGrHWNVd8kABJ+DFQVdfiKIR73SAjZ87R6wVuRTTG
+         X5OYMx5cpYNR0QQOoAvax1ScWYYgNuk+CSJ12t8ryyztwfgEhq4nhEzzREG93f68KBz/
+         WLl6ch/ViHs2S54yt2ROgyAPIJkPI2ouPBBe5EIIeYCRoXRrt+SjmtUSpjZrLyutHVRo
+         mANhv5q0Vo61eJbVUsQqZs+kfIA9lYsQ4vPmsICsA69ojHK+nwpn96Boqhs+kyZDCeFz
+         AvFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519880; x=1798124680;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        b=agkE1++l4buuueHydEQ413Y7ME2qYnWYW5xQLqSFHc9cQ0PrxZzSMa+SoKVuCoDKdy
+         eXIiC699nB2hCHZ9nDWoV/+kLk7vF/EBTB4PfgLRCigUBK6FIMlCyn2uqnuJ8bss7v0+
+         8kSoYDCs8n9R7FPCCs9TWlLxjb6SRfDFSFdNa/E+BP6bzo6RMBuhV2nWjPMl13t7dEEF
+         7z5TrOalUR9wpXHZmiflW4vVNEf04yHQHrVzfpv2Ad98xJ+RGh5OeXiwmWpV8ZGJ51AD
+         9157lZ1aXpTeuuxoY9tR+ZN/BJGyCayKPIoziA0BAMieZoNV4rNjX3mc0OSv132yHAX3
+         WMhg==
+X-Forwarded-Encrypted: i=1; AL+hErFMbEIA1nplk8s1xgUeOVJ61Dp7DhWYVgcNkdAOCqewXbGodkwxInktdsJOc1PAvLLzlHo37L3a@vger.kernel.org
+X-Gm-Message-State: AB4q+uHILCIA8xHJQ2REk7LDxckd3k2/PFRejVuGv+ehYgbWOVorb1EZ
+	MIKXCR62/2guEOCZEFs2z3xOxMZ2a/wf8RvzxbckBfVyYLMYO86mpoxeehVp0ZPg0Mw2d3qj0Tm
+	eDnWwUoFjIgnyjPYnXF74ShI0W/BF+w/jQV48F5tx28s=
+X-Gm-Gg: AZFdTZdfR+FuGDQRjhe9BNkLbC3/aT1ovWUAGYuHKVekd88kEAGIAqJe1cGotO5uZqk
+	Nk1cebL1mZFiurGbEVjX8PjY7Y5A9IPWTmZB+NsDRqSW2S1BlKO1a+v0KIJeIiYKiFMAxYyPpY0
+	woUkoY2/8Ei/X0iD4Cr3/gRbJKDbOwTF4Fc5Lj9DiS4SrOFVQXysj8BX7QOthGPuk5VPn5ozhUE
+	DV3mpsSQDdPi0sBDqX4oI7NPXoDZq3uGL1QAUCA2swkWHKECV2pt37bDdTQbTpv8THtkmlX0yRC
+	/EwTA6V3meoBjlT7NUaNxeikcCCsecZ0GMgpgdvkyK0Qwt3rolSEmfSpYqT13KxQcccswaeO6kJ
+	0s9XRn//tBBq71KVKwgqC2Lyrm1H7g5ET0vFZEuFNImyYKQMbqcr1yeboTMsTVnzyg8LKEGmRDj
+	LmMdc=
+X-Received: by 2002:a05:6870:b295:b0:46f:5b3c:90f1 with SMTP id
+ 586e51a60fabf-50c8d857b27mr2222250fac.3.1797519880145; Thu, 17 Dec 2026
+ 07:04:40 -0800 (PST)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -66,138 +104,34 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
+References: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev> <sashiko-outbox-275443@kernel.org>
+In-Reply-To: <sashiko-outbox-275443@kernel.org>
+From: Christopher Lusk <clusk@northecho.dev>
+Date: Thu, 17 Dec 2026 10:04:29 -0500
+X-Gm-Features: Aa3M54pi5J5X5IGYmE0pEGir7DCiCYl5L_DvDeaTp5yvFi03BCaBjTjNfQDURNg
+Message-ID: <CALgo1C9C-xbC_WpyS-MJpiftJ3R5CYXa5HBrKd6j-mMO-S3fDA@mail.gmail.com>
+Subject: Re: [PATCH v2] generic: kill a truncate just before it zeroes the EOF block
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
+	zlang@kernel.org, fstests@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 02:30:23PM +0100, Amir Goldstein wrote:
-> On Thu, Dec 17, 2026 at 1:04 PM Zorro Lang <zlang@kernel.org> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
-> > > On Sun, Dec 13, 2026 at 10:29 PM Zorro Lang <zlang@kernel.org> wrote:
-> > > >
-> > > > fstests currently supports managing an underlying base fs only for
-> > > > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
-> > > > FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
-> > > > mechanism into a generic upper/base fs architecture and uses it to
-> > > > add managed nfs support ('check --fs nfs').
-> > >
-> > > Zorro,
-> > >
-> > > I like this very much.
-> > > The generalization is so much nicer than all the scattered if overlay
-> > > conditions.
-> > >
-> > > I won't really be able to review the patches one by one, but I skimmed
-> > > over the diffs of each patch set and they look very nice.
-> > >
-> > > I also ran a quick overlay run and found no regressions compared
-> > > to the baseline, so feel free to add Test-by and/or Acked-by for the
-> > > overlayfs parts.
-> >
-> > Hi Amir,
-> >
-> > Thanks a lot! Generalizing the base fstype is something I've been wanting to
-> > do for a while. Initially, I planned to fully abstract out the base fstype
-> > layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, completely
-> > symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I realized
-> > that approach was overly complex, had too wide of a blast radius, and would
-> > break a lot of existing usage.
-> >
-> > So for now, I'm trying to preserve existing behavior as much as possible and
-> > keep the changes manageable, and we can revisit further refactoring later.
-> > Since overlay is the most affected by this change (followed by tmpfs), getting
-> > your confirmation is a huge help.
-> >
-> > I'll wait a bit to see if there are any review points from the NFS side or
-> > others, and if not, I'll look into merging this into mainline with your
-> > "Acked-by".
-> >
-> 
-> One thing to note about the blast radius.
-> 
-> This change also affects test runners which are built around fstest,
-> such as Ted's fstests-bld.
-> 
-> I had to apply this minor patch below to fix it.
-> 
-> I imagine other test runners such as kdevops might need minor adjustments,
-> but this is worth it.
-> 
-> FWIW, both fstests-bld and kdevops already have their own support
-> for testing with local nfs server and AFAIK the nfsd maintainers are using
-> kdevops for CI nowadays.
+On Thu, Dec 17, 2026 at 2:07 PM <sashiko-bot@kernel.org> wrote:
+> - [Medium] fstests: foreground sync_range -w can deadlock on suspended
+>   dm-delay
+> - [Low] generic/816: missing sync mount option exclusion causes spurious
+>   failure
+> - [Low] fstests: stale PID kill in _cleanup() and polling timeout in
+>   generic/816
+> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
+>   generic/816
+> - [Low] fstests: generic D-state poll and unchecked wait allow false
+>   pass
 
-Thanks! As far as I remember, I haven't changed my previous workflow yet.
-Still specifying localfs in the local.config file, e.g.
-
-FSTYP=xfs
-TEST_DEV=/dev/sdb
-TEST_DIR=/mnt/test
-SCRATCH_DEV=/dev/sdc
-SCRATCH_MNT=/mnt/scratch
-MKFS_OPTIONS="$localfs_mkfs_options"
-MOUNT_OPTIONS="$localfs_mount_options"
-...
-
-They are then automatically substituted into the BASE_FSTYP transparent layer.
-
-
-If NFS wants to use or develop "modern" mode test cases, it can leverage this
-framework. However, NFS can involve more complex multi-server architectures
-like pNFS. Since I haven't implemented a mode for cross-system server-side
-operations yet (which I plan to look into later), I'd suggest keeping the
-original legacy mode tests for NFS, while considering adding modern mode tests
-for broader test coverage.
-
-By the way, I have a quick question for you. While working on this patchset, I
-noticed that overlay has legacy mode, but the related code has bit-rotted
-and no longer works properly. I left that part untouched in this patchset
-since I'm not sure whether we should remove it or fix it. Does overlay still
-need testing for legacy mode?
+Ack. I'll run sync_range in the background with a timeout, exclude
+the sync mount option, kill before resuming in _cleanup(), and check
+that the truncate was blocked for two polls and died from SIGKILL. v3
+early next week.
 
 Thanks,
-Zorro
-
-
-
-> 
-> Thanks,
-> Amir.
-> 
-> commit 0a2d0d6045949399aa39739df9893f126ed9370e
-> Author: Amir Goldstein <amir73il@gmail.com>
-> Date:   Wed Dec 16 19:03:47 2026 +0100
-> 
->     test-appliance: export BASE_FSTYP for overlay
-> 
->     fstests is generalizing the overlay base fs config into a generic
->     upper/base fs model and renames OVL_BASE_* to BASE_*, without
->     transitional aliases. Such fstests ignores OVL_BASE_FSTYP and only
->     finds the base fs type by probing TEST_DEV with blkid.
-> 
->     Export BASE_FSTYP as well, so the base fs type stays explicit with
->     the new fstests. Keep exporting OVL_BASE_FSTYP for older fstests,
->     which never read a plain BASE_FSTYP.
-> 
-> diff --git a/test-appliance/files/root/fs/overlay/config
-> b/test-appliance/files/root/fs/overlay/config
-> index f252a70..422f78e 100644
-> --- a/test-appliance/files/root/fs/overlay/config
-> +++ b/test-appliance/files/root/fs/overlay/config
-> @@ -100,6 +100,7 @@ function setup_mount_opts()
->      fi
->      export OVERLAY=true
->      export OVL_BASE_FSTYP=$BASE_FSTYPE
-> +    export BASE_FSTYP=$BASE_FSTYPE
->  }
-> 
->  function get_mkfs_opts()
-> @@ -136,4 +137,5 @@ function reset_vars()
->      unset OVL_BASE_SCRATCH_MNT
->      unset OVL_BASE_TEST_DEV
->      unset OVL_BASE_TEST_DIR
-> +    unset BASE_FSTYP
->  }
-> 
+Christopher
