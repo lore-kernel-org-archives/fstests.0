@@ -1,51 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797462562;
-	b=kNtyObSJiIC0GaOCjbew2L7DuwCRBRcMNJaOaqNOpTptVGRA3F69nU9YFitpTTgblJJ+
-	 Ms8Nj2/q1ZdKarxD7jQ0OoJ5VKAH6vYxe+Zf9hQRo7jSI3R4pt4DXzm8M/6RFvbH0IrqO
-	 QJ83wzr92AkmD5v0CrkvUzuyfr4T6II85wZjCzgcuJwTUvgmqZqfWuLrKdR/NVB9bmmYU
-	 j8/P0rsCptNrtzCnertw3bDsCCUQwzcBDI7VacKW63bsJQSvBlne8uvrw6q3moqn0QeBo
-	 yYBxt8TY3uwzqDvs4+C0vOyUQARd5tEktzZ6+VMX/FFvNOa8lXndGHQzwOZa+cnJfCQ==
+	t=1797509096;
+	b=OmoxdukgWHhapebdmRze3stvpmVbdLvsg25PNw2lBaYcqMTU5ujiZgior8Pk6+h2vCV2
+	 T+07gMEqxZf1ntJ7cXV1aJvq0VJS+Fp02RoD0sWjmfbZKJhti/vxFU4rq6cmg0bnJqu9P
+	 REzFrjdR9+V9Fnytt4ChDIGaM3CxChhG0QLU2eVhrc+aGUbzVK+iuXOAXNmKRtnTPBREG
+	 SWGjvy452H+nBwqOQTjBm4gyWH6gvVzsfUIQpQ2m7n8tJjEQ9kpZflfO/FwXrP/xr+Uc4
+	 LM6rLjLGaGDGb8Y2OIXhV9YwUA1P3R9s3YqGSQRVOFkXAfINdRR2kWfarsY1OpEjW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509096;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HX3FqNpATsB4lTxQsriQh/V5TnrIEz1NsHID2Xig/UY=;
-	b=4+QldJJJXx4Bx77hn58UYjbgpuLOj9VrJ/rBAicOq2KhGUsQInzRWgdg6qrJYhkXaCKg
-	 ZftHx0GapYnFb/FGW+iiVW1AqvjoQvJrVcAfw+s9ROkAo/5xxw+9qejupH0XceMZw+XsI
-	 9fa2DaS0/QS+zvNrA1gosU+saXAotpBGTErQJ9Rcr/P2DsTYVJqAN9NCE39wryiA1uvxj
-	 8WEI/X72rz+j79QimwdeI3xW4nE0tqrwFsuNprtW1WYjMI0D/zenAf7vNkdmvBh1wKtLH
-	 dOZLR7ek6ru/uzwk63REnRQJfs3U2sw3x6n9Epfk6wwl3N6lrVeYF2T42sZFrpQCSGg==
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=As4IU9M7nYxfsXuJz3D5JgAtG9q7VBXmdf+IvyahRZM=;
+	b=Wsv7vGIil6JQgUl4JpAw4vcRxcHVCs3AF3PnAiSK46Vlb6BQYIcNPW2P2TQ24zJT7b+N
+	 OQjhkxfEXTl1MRb2Dm2EbGU0HK7/I4qllBShjekmla9Q9KTJnVX+mBICEUG8ieU3KrJRk
+	 7OEIikTm/lo5CU9AFlDiN7Rdw7uGfGd2/dCkCCxOM3F3b1bKgpecfqCyE1459u4DsrTuT
+	 JFz+jxl5vlYzWzwBWLd1W5LQnVyn4FBVYJxSQss07GkUjcHfwVs2bwJFWczmTaF2gT4wh
+	 LStLbrzeWy/iKqIfTOSvXkTDJc+JjIv8JQwar/6HbKfIgPN+aEdTk6CkT+LVf6hiBjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeGtlskV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLuYfqba;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0C7606A320;
-	Wed, 16 Dec 2026 23:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39869606A31D;
+	Thu, 17 Dec 2026 12:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeGtlskV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B101F00936;
-	Wed, 16 Dec 2026 23:09:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLuYfqba
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551311F0156C;
+	Thu, 17 Dec 2026 12:04:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797462562;
-	bh=HX3FqNpATsB4lTxQsriQh/V5TnrIEz1NsHID2Xig/UY=;
+	s=k20260515; t=1797509095;
+	bh=As4IU9M7nYxfsXuJz3D5JgAtG9q7VBXmdf+IvyahRZM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OeGtlskVg0AxYa5Ma0oPqKGT6KfSjWTPAaLa+7FN0icLBQw7NNaK4t4HHPXz+176C
-	 RWEoqbzo6wZ3lstlWb+WFeMivJaO5MjayCfLuc1uHlBtuRF76eh2wFC++PXO4EUSni
-	 LO6GuVBDvMUb3ToZDmr9Uh6mmVstlpWSk1V4siJy46ob0wE7L5nkig+pYuK09M2zsj
-	 JNQjKFepEl8PzOWRBDkcav65rXOOyud6rU0zm5P6290pQ6szZ0ZcNkP8ic9/hfHUTI
-	 QSnbalk8N10CQqHPMe933wxg5VewRRcEevobz297EnuVpYW9xkwlApb+gBMLu2MV7B
-	 zAMmbiqLK2e3A==
-Date: Wed, 16 Dec 2026 15:09:20 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: fstests@vger.kernel.org
-Cc: fsverity@lists.linux.dev
-Subject: Re: [PATCH xfstests] generic/572: remove check for EBUSY
-Message-ID: <20261216230920.GB17828@quark>
-References: <20261212221701.266611-1-ebiggers@kernel.org>
+	b=kLuYfqbaZyLlRJElvaCxODcyA2E8pgLf50MostZGotTRYJOSDtyogpTaeWsWbl8fR
+	 0KYF5THJKYX9Mj0j5LJkaoZD3UGS2rL7Ngjj56qeMR5VL9RJ9hobmy9r8GjG9LSFFk
+	 dxqv4DDrzIO2cEqI6RywADmeDg/VEyGz3+DXbX0nOCdrT78YI0Mxsi8mQxOq9lz9rB
+	 F4NTSIrAoVjYr2E25UFtxWJ4BpiCS7gGFiNx44KOIhUUl6TsxPQK39pylYGbKjard8
+	 YrlKbAj3ksahrWjDj2B1ijg1Uky5BP44fhZse5tKVuYv85NuNGRij/B2RE2rO5iLo5
+	 aeUAkLdzAP+tg==
+Date: Thu, 17 Dec 2026 20:04:51 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org
+Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
+ and add nfs support
+Message-ID: <ayPKWRLsooCE3HGs@zlang-mailbox>
+Mail-Followup-To: Amir Goldstein <amir73il@gmail.com>, 
+	fstests@vger.kernel.org, linux-nfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org
+References: <20261214052929.3854084-0-zlang@kernel.org>
+ <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -55,24 +62,75 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212221701.266611-1-ebiggers@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
 
-On Sat, Dec 12, 2026 at 02:17:01PM -0800, Eric Biggers wrote:
-> Remove the sub-test in generic/572 that tests that FS_IOC_ENABLE_VERITY
-> fails with EBUSY when another task is already running
-> FS_IOC_ENABLE_VERITY on the same file.
+On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
+> On Sun, Dec 13, 2026 at 10:29 PM Zorro Lang <zlang@kernel.org> wrote:
+> >
+> > fstests currently supports managing an underlying base fs only for
+> > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
+> > FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
+> > mechanism into a generic upper/base fs architecture and uses it to
+> > add managed nfs support ('check --fs nfs').
 > 
-> To fix various race conditions, the kernel needs to start holding the
-> inode lock during FS_IOC_ENABLE_VERITY
-> (https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org/).
-> As a side effect, a concurrent call will now wait until the first
-> completes, which makes this sub-test take a long time (as it builds a
-> Merkle tree over a 16 GiB sparse file) and then fail due to the error
-> code being EEXIST rather than EBUSY.
+> Zorro,
+> 
+> I like this very much.
+> The generalization is so much nicer than all the scattered if overlay
+> conditions.
+> 
+> I won't really be able to review the patches one by one, but I skimmed
+> over the diffs of each patch set and they look very nice.
+> 
+> I also ran a quick overlay run and found no regressions compared
+> to the baseline, so feel free to add Test-by and/or Acked-by for the
+> overlayfs parts.
 
-The kernel patch is now in mainline as commit dd909128b1cd.  Let me know
-if I should resend this with an updated commit message.
+Hi Amir,
 
-- Eric
+Thanks a lot! Generalizing the base fstype is something I've been wanting to
+do for a while. Initially, I planned to fully abstract out the base fstype
+layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, completely
+symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I realized
+that approach was overly complex, had too wide of a blast radius, and would
+break a lot of existing usage.
+
+So for now, I'm trying to preserve existing behavior as much as possible and
+keep the changes manageable, and we can revisit further refactoring later.
+Since overlay is the most affected by this change (followed by tmpfs), getting
+your confirmation is a huge help.
+
+I'll wait a bit to see if there are any review points from the NFS side or
+others, and if not, I'll look into merging this into mainline with your
+"Acked-by".
+
+Thanks,
+Zorro
+
+> 
+> 
+> >
+> > The work is split into three series:
+> >
+> > - Part 1 (patches 1-8): Generalize the base fs config model.
+> >   Rename OVL_BASE_* to BASE_*, introduce a (FSTYP, BASE_FSTYP)
+> >   state machine (none/legacy/modern), and replace overlayfs-specific
+> 
+> nit:
+> 
+> #   upper fs     local fs       modern    fstests manages the base fs,
+> 
+> _is_base_fs_managed()
+> {
+>        [ "$(_base_fs_mode)" == "modern" ]
+> }
+> 
+> Why not call it "managed" mode?
+> 
+> Up to you.
+> 
+> Thanks,
+> Amir.
