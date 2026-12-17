@@ -1,101 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540783;
-	b=Ld1d5rPsuPWVDpp0Nzn7y2DC+R/YE3JlM/1lEgH+085f1Hn0LDpXfOiVhr8KJpV70QqU
-	 JiHMPhVqoV6vrtgYdoE2SS2605MdXMoAhbvtq45KS2HJP1t8GydmY4w/RzOW3/6/oY2LJ
-	 TAngzw3pcVhSqc8BsfcKIz+c/F26jtxAC2xjD4+E0rHxBR65/gLsnKVDhkO4pTBWMKt21
-	 doS1XigC29TX3g+34h9SuEdEgqB56/g6Sp3TmGJ4PqNg/kzwmAM4+urspEmIbxmWBtqLR
-	 Wabz0nxF7hsbxf2f0EBxttetUm3Q92lSFe/azyeX0XtAEOgdWULtFy8j4UrXvt5BvZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540783;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-	b=rqPDdCz0sDU+vQIID+lU0zm17AJsNzdHkpqMKID/JgWROvmbHnjfGdrPsP6A5m2zRP1T
-	 uLCvLGNhBmkwyPdRQOkfN+kAhakSP8EGn/5OzIphnYa1DBwZ50xV95gPI+AkHBYNrfBzj
-	 cPv1HZWMamGSBF0cp6jRInRQMaj8dUgldkv31lFtCtAAStuY1oLZoGMkrak1e1qsHi2Pd
-	 jENtwhFtidAdTu8n4WlEgLiH7fjU9MukGdrp4eroR9k6vMIbJA3H7yfbLt2peP8agqrcZ
-	 uvem1tcqRgDvqbyoVilW1bVj4yIdLknCauNQy0zOBaATOJHnwFzMSNWfrNM4rUOl0wA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797550757;
+	b=1U5lsliaR2ITEh0+OTZvb3jFBoAOHlphMFHcH45eunaueU9dKLEZIDFSP733812JU0ZC
+	 MPMbJrmNPlUOxJglKZTg5jfRx4tTSZpswu2ww++nzU6KnBhOtghdNC9W9/afArYCD7h64
+	 7f0MUEhdvmryxnXC7qBARvaG6Lzz1cMtYwxOTlvXu8/yBd4w0zH5oxnuXE05kUk7/gILz
+	 3q7Kith4OI9ecd02An3/urDWi3dlXGOCau+prgIqZR4a7vqyqR75JZVBigaXO0JjBSFGc
+	 5fpdOQvzAJlwTnD8B11pjOXoZrYc9KEEDaso+8Clm6pmznJgkfzdyVnzVjvB9Zlf5xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550757;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Po1X16nbxBbb4Kh1ClzO82uZzoTq9402AFu98zaXw60=;
+	b=MgCZrNPBlYjrVCBB0DFi0fZOsrhrPdMTTj0XEe8btZGIo95vlcJ7pT9pf/fABSak8KQI
+	 BoSV0QYqJjohKmYY8ZFMVaeopttOTgjIg2BN8dS3xDs4JqVijikanx+bEJ8OKWFqFd4TA
+	 dLdDwSTrbnoFTR3AL6TbwlJELLJX5aKT0/u2D8I9YZRnDytrHmtFe6+CTrFBuT63FqPbh
+	 MXWC5ctyruMd3Z7m7N9ZrwXD4aLFgguu2dwuM/jDPPfn8TlOXcvXgbjM9m5wZGAHhoO+S
+	 /7q7nsaATY3dReDSA/YtOfFZ8mnVwTTj+2k0TutuxRu6IPLNjp02dhAmWfMPzyLIUEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BufsyqF+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E20606A323
-	for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 20:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12E20606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C966606A31D;
+	Thu, 17 Dec 2026 23:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so1354322a12.0
-        for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 12:53:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540780; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aqVcgOEkVOGhU512sRxPzuoBI+McSY6IdkGfg5oLTmn1TlYcAiiRZIxkaMIWa+x2S0
-         PaCJKMJgN+c351sUNGLgfcHQY49TgBvA6D7oIifLfsI7K/ESQPLnYuQND8OVUV5kiFkR
-         ef5UyZidqLD4ce2zVeY+bCSD3tsdSsX2YxSJRPuvPFdQaEzb1q+PCWsI2MY+aRJKJIHk
-         D4qGsIn4/wKVUwycJ6R01vhhFJhmKC80Djvjt7OFdwWpGrmEGdN01QlNCeJzIgnsARkP
-         73spvEETTkdNU2VnGfZa+QxwQQXSlgm3fE5FDOIiX+CmhFK7Tkuy1OJV9o5hPM14KNSd
-         M4wQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        fh=7LYfGMpahPq2bQpLY6NER75adj7TaRptBqBgBF9FClc=;
-        b=VoI6HeFFTcb5dITxB/gLzk8qhjdyEGC87dsDUenhzGUoNh+HqHy1Rym0i3SzVoNmtN
-         gmpterEkNr/lAJN6vNwo++2DM9hPluXkVLXc8F5eCj6dV85/WhCUMJq6oOjDeRr4rwlF
-         fTMIrgYgIOD+gxees28SqVyJqsIgOFr5+OT/x+f/0rfeNDqfLTrnEWODF2nsMMSz3tFb
-         Ix1Gbee0ATtbz7G9sGZwkC/eIPmStAm5+YhSYSRRtfn5WtOgsm3b+jIc/pDw4wvgpUbD
-         yPkaIaVhzyPZ3n4cLfejshoJ6jFh1CvGUPxO35bCzX5GF4hlNQ7gxC7X7vWqeNmArlXF
-         iXIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540780; x=1798145580; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        b=xl3KgAY2p+5oFHXV8IK0yu0qEspkWdAslX5qJxzeN9Pp9LAncwETdUxDLHAMlOm6uk
-         2WhjNpra0WWWOVEG7GzRD8VXAs6HPj6RSfs3NTEBcR6fYPTtaGEpuDVRLWyPGzSevaeH
-         Y2zqRUvQHtN3kc6tmdoQMg0dUhypNpvKCvohJVfOYnxSXIQ3bbNY6ioJiJ9eC/FmTuTx
-         SDybbGLWEN4H/1VqhVkVrec/WuMO/5EFQO2n1gwDJu6H11fbdcTFlJGjYt+3BwcVRRkf
-         SxZKni2xSf9/EoA88U8P8OuqUAn+HL5RzgO6kBLp54XbnpOB7iZq9ugLaL+DNh6szSrq
-         TSnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540780; x=1798145580;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        b=1WUILIB7odCrgUt9coZKXk2Wesu+3KCmmhRi0BzDDpWO9aWqjqvM97AzsRfgULNQkc
-         aK+pfdFFT/A4LZzlJeh1bhtqt7+Qiy2pJQPZatDmVPxa7L1puLtboYhz3QUW/DIRGb36
-         6d27rjNKuuM2IUasxBe48ZfQZghkwEkg8jJmQe4yKl9zr/rCsv5Np00la6GKwFGxsdja
-         E3LZe7Azi3wCE/CGvEQGTqL242phNsPyR6l9V9z9U/YJcUYMy5yPxUkleOYfs+D3VdZX
-         JfyKeDo0vKBL+Rp9UKR/Lf+HdO3Tdng0OXYgY4PcVTdqpfNAZQcp8g5UJ4KwFdwnonlt
-         nTKw==
-X-Forwarded-Encrypted: i=1; AL+hErGGmM5riKhS8XwGwpQDPcZlXQlhbtrPMvzY1eMMgDSE/sX6v9Ae7cA35czID/xTp5ikFiCcFXda@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgcVs0HbbnaQl7ZvWA3QhBpBnP6e6Brl4g6PIldtIz/+WOmcep
-	zEc6UMwhXEGrdq+ioGNdv4ZDeXvdvlrvRN1Jrxa4BCb1XykgLohOsnZda96OENevN3oJDoD0gab
-	Cm+4Can48EjIrGJtGcoS0s8HfzEKm1bw=
-X-Gm-Gg: AZFdTZdW3PsViB706nytDKhJVHLaiVVvKlwsdTdSger5vxQlbu5jgd2lI16agBm9/oY
-	KU8JwgOvAXcEPzFG1WHk3dtWnl9KbqYjh4K1IuW38puFVYQ/PxIs/QeltfH5taUiSPQq7eKbsKB
-	Vd4wW/SMG9FeXr0Wop/uzKpYoP+cwYnYOQBH2xPvxLPjqZAFsoZTHMWcJFmZuNMJpTUbZ7xhyFJ
-	N5VvHkg1g7oRuvygNu0/GaR9CSLHPmb9VUwwxUuWGgkHnekcDuEADKy4QQevFbXG74E9OtRj3mw
-	nusvCtYA74mh/HgeJVPluFvyaj5gIrqd4aQ0Y6SiqxnxPXIuaLnkKrSrgt5uX4pskKTe2jgoAss
-	XTZl5KQpGBMBL+E9B3oPgj0z7FNbbSgVa/UNTBLgt+MQKbNW/ylNC/7c+BtcyY6bTn6w9s8lAcw
-	/KZEz2MawoJa2PnzDE
-X-Received: by 2002:a05:6402:13cd:b0:6b6:efc4:9eb2 with SMTP id
- 4fb4d7f45d1cf-6cb2eb5c49dmr1933964a12.0.1797540779973; Thu, 17 Dec 2026
- 12:52:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BufsyqF+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E8E1F000D9;
+	Thu, 17 Dec 2026 23:39:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797550757;
+	bh=Po1X16nbxBbb4Kh1ClzO82uZzoTq9402AFu98zaXw60=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=BufsyqF+HxYs3aHVg38WGjiDDVHXcndpsJwxMJRMpHiCRCGST5HBHUSRje75zs6d2
+	 7Y9kk10UMmhuisPtY8OmsMcftRl0PINFBmPPIKMAaRFkQUhSYxi4aGUtMldDGlhA2v
+	 ln/pUshglm/XZIEHCS7WscWgxWmocSh840RuEWTcobXVGSMEYmipVwfwGrOLA/uLkz
+	 +8/juMvYSPfZ5gAAwhg5qHiG67lxBaPxveSUmJ5njX7BXGT+X20xEebIPd67O7TYLG
+	 k10fBz/YJDFtmDJ8Y0JV6zDA7DdH8ewIBsUgydJdfVQ7GECuoDxIUuzBEHc8VTYKPP
+	 4ryzSi2UbiwRA==
+Date: Thu, 17 Dec 2026 23:39:15 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: fstests@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH xfstests] generic/572: remove check for EBUSY
+Message-ID: <20261217233915.GD1493153@google.com>
+References: <20261212221701.266611-1-ebiggers@kernel.org>
+ <20261216230920.GB17828@quark>
+ <ayPS3v_ENPdOvAVL@zlang-mailbox>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -105,105 +56,39 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
-In-Reply-To: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 21:52:47 +0100
-X-Gm-Features: Aa3M54p63ktcUDh8S7NtxL3CnZetz-aYDpLbq133JjFn-P-Kbns_jbVusGiOMDQ
-Message-ID: <CAOQ4uxha5xCseMBzWMq5x5Cjt4cja5iV=J7-qaF1FezSycMQKA@mail.gmail.com>
-Subject: Re: [PATCH] common/rc: catch inodes that overlayfs fails to track
-To: Josef Bacik <josef@bacik.io>
-Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org, 
-	linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayPS3v_ENPdOvAVL@zlang-mailbox>
 
-On Thu, Dec 17, 2026 at 7:11=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> A test can pass although overlayfs has missed a modification, so that a
-> crash after syncfs(2) or unmount would lose it.  With fsync=3Drelaxed,
-> overlayfs only syncs the upper inodes that it has tracked as modified,
-> and few tests shut the filesystem down to check what is on disk.
->
-> overlayfs prints a warning when it evicts an untracked inode whose upper
-> inode is dirty:
->
->     overlayfs: upper inode is dirty and not tracked (ovl-upper/file)
->
-> That is a pr_warn_once() instead of a WARN_ON(), because a direct write t=
-o
-> the upper filesystem can cause it as well, so _check_dmesg() does not
-> match it.  Since check writes to clear_warn_once before each test, every
-> test can print it again.
->
-> No test of the overlay group or generic's quick group prints it.
->
-> Fix by adding the warning to the patterns in _check_dmesg().
->
-> Suggested-by: Amir Goldstein <amir73il@gmail.com>
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
-> The warning is new in v8 of "ovl: only sync what was written through the
-> overlay".
->
->  common/rc | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/common/rc b/common/rc
-> index 750a8d836ccd7..036520105d0c5 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -4992,6 +4992,7 @@ _check_dmesg()
->              -e "BUG .* remaining" \
->              -e "oom-kill" \
->              -e "UBSAN:" \
-> +            -e "overlayfs: .*is dirty and not tracked" \
+On Thu, Dec 17, 2026 at 09:32:21PM +0800, Zorro Lang wrote:
+> On Wed, Dec 16, 2026 at 03:09:20PM -0800, Eric Biggers wrote:
+> > On Sat, Dec 12, 2026 at 02:17:01PM -0800, Eric Biggers wrote:
+> > > Remove the sub-test in generic/572 that tests that FS_IOC_ENABLE_VERITY
+> > > fails with EBUSY when another task is already running
+> > > FS_IOC_ENABLE_VERITY on the same file.
+> > > 
+> > > To fix various race conditions, the kernel needs to start holding the
+> > > inode lock during FS_IOC_ENABLE_VERITY
+> > > (https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org/).
+> > > As a side effect, a concurrent call will now wait until the first
+> > > completes, which makes this sub-test take a long time (as it builds a
+> > > Merkle tree over a 16 GiB sparse file) and then fail due to the error
+> > > code being EEXIST rather than EBUSY.
+> > 
+> > The kernel patch is now in mainline as commit dd909128b1cd.  Let me know
+> > if I should resend this with an updated commit message.
+> 
+> Hi Eric,
+> 
+> This patch looks good to me, no need to resend. If you need, I can help to
+> update the commit message to reference commit dd909128b1cd when applying. E.g.
+> 
+>   ... the kernel needs to start holding the inode lock during
+>   FS_IOC_ENABLE_VERITY, refer to dd909128b1cd ("fsverity: Hold
+>   inode lock while building the Merkle tree")
+> 
+> Reviewed-by: Zorro Lang <zlang@kernel.org>
 
-Hmm, this feels way too specific.
+That sounds good, thanks.
 
-At first I thought we should just do something like:
-
-/*
-   * A condition that tests must catch, but that is not a kernel bug, e.g. =
-it
-   * can be caused by changes to underlying layers.  fstests and bots match
-   * "WARNING:", but this has no stack trace and does not trip panic_on_war=
-n.
-   */
-  #define ovl_warn_test(fmt, ...) \
-          pr_warn_once("WARNING: " fmt, ##__VA_ARGS__)
-
-and be done with it, but Claude warned me that we may be getting spammed
-from syzbot if we do that, because this evil bot is doing nothing but chang=
-ing
-underlying layer on mounted overlayfs.
-
-My second idea is
-
-#define ovl_warn_tampered(fmt, ...) \
-          pr_warn_once("possible changes to underlying layers: " fmt,
-##__VA_ARGS__)
-
-So that the _check_dmesg() trigger would be as generic as
-"possible recursive locking detected"
-
-[ Hmm.. strange - the lockdep print already contains WARNING: anyway:
-  pr_warn("WARNING: possible recursive locking detected\n"); ]
-
-Anyway, then we can document an example of this special warning in the
-Changes to underlying filesystems section in overlayfs.rst.
-
-There might be other places in overlayfs code that we currently issue a
-WARN_ON or no warning at all that could use this pattern.
-For example, the existing case in ovl_drop_nlink():
-"Changes to underlying layers may cause i_nlink to lose sync with reality."
-which is also touched by your patch set.
-
-Thanks,
-Amir.
-
-
-
-
-
-Changes to underlying filesystems
+- Eric
