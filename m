@@ -1,100 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797519881;
-	b=CvLpy/3aQL30pj6fmadKwEj/I7MC25P9ufpGFT4FBzZdKrpX/6/fN3OM76HnRN+LlwS3
-	 QsBk1lSUwOxcm0hTawl3J9ruFleZWkkiK8kTeXEadNldjKSUZDOM5LY+2KOpTx2I9fM3c
-	 +b+W5pu+UXuVjuvrvWB1mI805pjJD9yUqeJqY8qdMeD+uCsZ/FcIGoGVpxBq3ZQ5NKdL5
-	 Me6i8nkin47VPjpIpvMlK6TmT6ZT1V4YosXwo7f7tzlK7QK/ynGMf22nRaiJICS1Uy3hE
-	 HT+F1lewNlhozyvGdPjfiTtOjqTD15/LTPqy5FIFT6KH/RV6kzOlvlcA7n79uUI2ehw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-	b=MN8KWTorvmCaDqc14PboFJwVHD7EP+YQeKIn3xNNBN5Qwxz4jDGvw13/OfYljEHqqAHu
-	 PFAZUbBp4U69tYuMEwGvgd7OSEpJmuX71r9yi3nLHTmJqehG7Z2ExZTCv6cHkJ9dXQHbk
-	 I65uGj9vyYNu9n3M1gxnTPc7pbPg0Zv94Wpr1XvNZuEOHJeKsrIPMoKTe2dmsTghAiadJ
-	 N4PiBfMbf1KC2nyWDJXKsTes3DqjEpdVD4OYpN9552u2nEYBMO0bjqfW6xWsY0UZF4EZE
-	 AWupdHI4NTstePcBbDTjnHB29bb24LWJBAT+hOuYlO+0K0z169wnxIMGpS428Owb4xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB;
-	arc=fail smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797526680;
+	b=umdHkuZFqzaAMAPsgUUVyvi0V94y0C6dUnd7jfHgzA3IyfxiKce8UiyEkG9ihH7FvQie
+	 zaIYCuYTyYWQThsOmqacO+C4yl/v/IznRhgjquOXcKoOYGn4lqea0nbDFFPUsqMr/8uDK
+	 U3ZlFjaBbCyiD2TgbTlCimI4ccCrhMEECzSjM/L3FrL6oOPsiS81fFuW3SMdni+PfZWom
+	 sbBEEiZ1CcTNVFMn+8nh6fmCEl9pH1JVACYpEXW77hD2+6BuDUA7tZc/jXDhd5tSJAC17
+	 pGVPX7JUkyjUehph44fLu4hzS1caoAuFWV2kEfnoHA9tGQcUiQwY7WiTuKkW80hupyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526680;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A/KRcPfKxlDGHkBln2PluSpcy4tlVQU+rT0KproMP1c=;
+	b=tIpQi5rsspOdeoJnQ48uL9S7EXkM7PKUxwNXuHCSNtTYSVDPnq+rpa4M9CVXEmGESS6f
+	 3BnciAF9pWGKvH1RXapKfblv4sqVOe8Oe2w7TDkEw5lYY2+3Mov++IkOs2bFW0jEKOvnK
+	 LrxutU7wHDlVJxTZTPwvh4tinLKgB5gf0mHrc5GFQxDhGsvDnIzoPdr1oP2w1ADIBGfDB
+	 2tDdyvvs2jtZZOxydQ7r7DcAldX2y4dD7PCI4N6dOQDDliBW72v847riYaxPDGllvELyv
+	 UUGWzO2BeGvVIv4fKZ1HfgpFK6TtbTrwZXztP0EEvmpof4ZnwLWz8vUbFeychdnajew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PAqi8Vbs;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="At+64o/A";
+	arc=none smtp.remote-ip=202.12.124.138
+Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677CC606A329
-	for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 15:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 677CC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3117E606A33F
+	for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 16:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3117E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4a7d3b51156so16466fac.0
-        for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 07:04:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797519880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rjrds1d+jZQ+zDMCTiQXTillxFxncy7xN5svo0Uw/Mqms2ZDCDeXTprshvsaaqExK1
-         pVvIZKq1zo9heNLePg3aqOPWIlBThf1FIGnMJTmOghE8rm8dxYzw8afZ2V86/gvMzekU
-         wDcBQC0vkao0ep0F76dKBtb2lAuCwAwXK62qg6y6Erqno6GHOssiRN8HCPFVKPrpOH/X
-         6EaEPR0RoVGVssDoUh0sUSxEkS0gNPnAs+QDZSXt0fToqQnpaAPYHzc9hK49l6GoDmII
-         FMMTNrti5j/o5e6gxqAVZrgXvlvSp5ib+2iYjXde0lPx/ebdbk+eKPnfIKPpXY3iRXfN
-         8cUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        fh=6qAc5X2H8nsXhbx6dlMLEuNbr1tkKaLy/O4d1fUGlYM=;
-        b=h0S/JwDC/EKfr75VZ/8vDG0GFaG5Hr/5RuKObsxSC82zJ50PuMxaO0n7fhsEU+jqVm
-         85yFFdTsB8eUkiYp88UcccKXI5+VxDpT1S3TK+Xpab88N8hq3i7E77Cdu2ekmz+Po/P+
-         PESMZHwdGYMufDsHROdAhSipIBKmL5eJIIIPEzwtkTnB1EIWkVeh2oAxBMhOvHCru/cx
-         5Pv0tIpwrIfHbTy7oAnrn/WakiwrK9sGgzcURpYJlsydm/RTr8FiWFyszaDW55I66GNv
-         cp8NyZ/GsuhlYNeViWAh11og64wU9nCb2jWtKVqlQG4RbwdNyOLCL/Qicsh06p0D6OMP
-         dpdA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797519880; x=1798124680; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        b=jl9T+8UBEc+TNPD3KA2qeEOCcUEdA/0xWVZWCzShP9VToWMl8/Xh9mV/k/McuszfhQ
-         5/Spb5jI7IKWmd/8Mc0hhZghiMAhGrHWNVd8kABJ+DFQVdfiKIR73SAjZ87R6wVuRTTG
-         X5OYMx5cpYNR0QQOoAvax1ScWYYgNuk+CSJ12t8ryyztwfgEhq4nhEzzREG93f68KBz/
-         WLl6ch/ViHs2S54yt2ROgyAPIJkPI2ouPBBe5EIIeYCRoXRrt+SjmtUSpjZrLyutHVRo
-         mANhv5q0Vo61eJbVUsQqZs+kfIA9lYsQ4vPmsICsA69ojHK+nwpn96Boqhs+kyZDCeFz
-         AvFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519880; x=1798124680;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        b=agkE1++l4buuueHydEQ413Y7ME2qYnWYW5xQLqSFHc9cQ0PrxZzSMa+SoKVuCoDKdy
-         eXIiC699nB2hCHZ9nDWoV/+kLk7vF/EBTB4PfgLRCigUBK6FIMlCyn2uqnuJ8bss7v0+
-         8kSoYDCs8n9R7FPCCs9TWlLxjb6SRfDFSFdNa/E+BP6bzo6RMBuhV2nWjPMl13t7dEEF
-         7z5TrOalUR9wpXHZmiflW4vVNEf04yHQHrVzfpv2Ad98xJ+RGh5OeXiwmWpV8ZGJ51AD
-         9157lZ1aXpTeuuxoY9tR+ZN/BJGyCayKPIoziA0BAMieZoNV4rNjX3mc0OSv132yHAX3
-         WMhg==
-X-Forwarded-Encrypted: i=1; AL+hErFMbEIA1nplk8s1xgUeOVJ61Dp7DhWYVgcNkdAOCqewXbGodkwxInktdsJOc1PAvLLzlHo37L3a@vger.kernel.org
-X-Gm-Message-State: AB4q+uHILCIA8xHJQ2REk7LDxckd3k2/PFRejVuGv+ehYgbWOVorb1EZ
-	MIKXCR62/2guEOCZEFs2z3xOxMZ2a/wf8RvzxbckBfVyYLMYO86mpoxeehVp0ZPg0Mw2d3qj0Tm
-	eDnWwUoFjIgnyjPYnXF74ShI0W/BF+w/jQV48F5tx28s=
-X-Gm-Gg: AZFdTZdfR+FuGDQRjhe9BNkLbC3/aT1ovWUAGYuHKVekd88kEAGIAqJe1cGotO5uZqk
-	Nk1cebL1mZFiurGbEVjX8PjY7Y5A9IPWTmZB+NsDRqSW2S1BlKO1a+v0KIJeIiYKiFMAxYyPpY0
-	woUkoY2/8Ei/X0iD4Cr3/gRbJKDbOwTF4Fc5Lj9DiS4SrOFVQXysj8BX7QOthGPuk5VPn5ozhUE
-	DV3mpsSQDdPi0sBDqX4oI7NPXoDZq3uGL1QAUCA2swkWHKECV2pt37bDdTQbTpv8THtkmlX0yRC
-	/EwTA6V3meoBjlT7NUaNxeikcCCsecZ0GMgpgdvkyK0Qwt3rolSEmfSpYqT13KxQcccswaeO6kJ
-	0s9XRn//tBBq71KVKwgqC2Lyrm1H7g5ET0vFZEuFNImyYKQMbqcr1yeboTMsTVnzyg8LKEGmRDj
-	LmMdc=
-X-Received: by 2002:a05:6870:b295:b0:46f:5b3c:90f1 with SMTP id
- 586e51a60fabf-50c8d857b27mr2222250fac.3.1797519880145; Thu, 17 Dec 2026
- 07:04:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PAqi8Vbs;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=At+64o/A
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 5B8D71300295
+	for <fstests@vger.kernel.org>; Thu, 17 Dec 2026 11:57:56 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:57:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797526675; x=1797530275; bh=A/
+	KRcPfKxlDGHkBln2PluSpcy4tlVQU+rT0KproMP1c=; b=PAqi8Vbsf7Wx7OT+nY
+	AldSVNZgQsW4CavWWdOSmJXGPwSJNLLRbArOTGmzoer5LiwuFY/kZgm+7xCE9/ck
+	bqbpxUlkyd1HDt40K6LgGp9cL5lA4iKPW08BXdDOwdX957r1dTVMqgw1f8poymAn
+	Qc0HN5SaGwurfVXBJrHqbaCEpFL749gUOMFuJ8z4Rp+k7ta54CLHZv/GBQck863T
+	X8jhHNccpx1OYK7b3/MyeP6EW8RmjMV62bUG/wKWF4uKH3bOIVPtkJsZ7ue4x+a4
+	l1De+U82kYGiOziFMaDx9Yr30/9WsY/ntGOvNwiCM+xRRKFY4cnC1cVUYzGpTPZc
+	lTtA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797526675; x=1797530275; bh=A/KRcPfKxlDGHkBln2PluSpcy4tl
+	VQU+rT0KproMP1c=; b=At+64o/AW9oH6NW8EhjTlVWKpGOBV2FHpD9WSoYAiAaF
+	wV8UxicPVmJovZm4PheutrOFqvJnfdLWo/cCm3EDlFGATKxt5Jt7jF9ziOGm4y6z
+	sBJi4VGZUnwfaKjfLUfWi5iwG27LhHjMK6KDHE3QNiWtwrZPJayLeB7GmfJkWfxt
+	8DtV//mMpJ2jQTZwBbR7s9rxoIW0IbYBIDl1Ko0Mt9qGCNiUnJbN+QrJR+j14jJO
+	LqHU64iNI2NQWuJ4VtIoeCS34vHkDutgKTwt35f0jgieSHEuUIAakY60XR72PAyR
+	mDxffpDzA2/+4x7HmV5Etcxz8n0DRhDB/a55nnN/LQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797526675; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:fkDfRcdjKrAd/AsmkQ5mB7nqd8aLEbTY7riINjFdOry4kXi
+	S30MtLHjemkqsPb9OTbcRzgBq/VfarFtTcSMzXCsPvPbSWO4Fcc0wujMZWWCTMCY
+	7WoMtZdklCSAUX32E/X7A0fSq51HCbXPxzLdTxSAVLwrMv2VOrKbxE7DrfPDjNh9
+	+Lt9gC+mrBM8dqn5UvnrnYNDSXeYUh7hyNpiZ7OjQ2+X35sgF5FNCog0ujmrhJQI
+	dAHVaKkqiaLSBRSmd8xF2BUDaBeoHvTH5xJQ5WSbHlxeRRUupG3sJEL9dALcb4dT
+	3CFBE9B28eyTZXcCb+2jkn0PpSgva8Yu1F/a+3A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:xGwT/9FyANsPzpRsSykIeAcBdroqt2kldnWrd/EWCoM=:vLzl/5TXywTAxZz2BAzsMH6XnsqdsRJ6GSM6o2En9no=;
+X-ME-Sender: <xms:kxQka_9859ezLyqULuL4egPHif3_eW48DGmLRU3_4Yx-V8lFtKkuMA>
+    <xme:kxQka2gmgCBCU3XGH8aPjHcOW_X3ymUVAhz6Xx9LuVhc29Nxu5-WN6LIbPYzmbJg0
+    -n76LR9nVEpq2J78lCMYDCxckwH_BISpp1nBdXVqQVyHinY5CaMJ3nt>
+X-ME-Proxy-Cause: dmFkZTGvmrVOOp1oJRhUmArbKTNgyHaw2C5iffGEtZzydG2M1hlQo/rnAyPK5IlrdPcj+T
+    djj/nHekYHva8Dz8j7b+FG0LQqul+aSasDou0EUXRkj7osLLbRElf/VAfSiXjRPXpAFFbE
+    0bZsJZMhwq87cFVJwlAK7/yugKIcW3JJVsqjl2fZoLsq9FSjxoga7ZoxheokL3XbYhU6Dk
+    K9wgCKB+rUxDebVGGbZswa/apPMDziqQYalzbamrj9COh/rGsw0MSLbwgLiZoyRar/H4mz
+    s0BQi26FcmdQK8dEvFbwWIp4tdwnzOluVjAKntCarOJa5JjCbGrh2ajiCbridxlEV1SbH8
+    ZBmFM3H2dAXwjIcwhAXKMwS24ua27+oQxRpqOTkiOKSoidw42fV3A1oBCe/sDRo0Yk232d
+    rqcFXtooDJPRPcZJHXEATT4ZA+bDw2H6fzD7FE5I9uNCSYlBTqzD+jEcgTOiQ94CStrbHf
+    cK2keYUSe1PbvcpMjUgF3HAUXqxyOXLymjfPo2vIJ8e8A1qp2uw3vGKqd0+gOvdHkVB1IA
+    U+UZeEmEF6ZqgBWv2KQatuw/La/jQl3AiTaK8dm8iywU5l+hSQ4m/Q3WdZLM6/P1C8o80p
+    gokhrm2WmBMsd5WdVQXy2WITCKhYI+UqWljtM1blmI3CqHVCSqiB5WuLUgKw
+X-ME-Proxy: <xmx:kxQka0FhnBuJVtwwz7EyLQQqWmwxIb4OfQbL-Pa4KQHzmzW_L6tjOg>
+    <xmx:kxQka4wceJWvu5mlCZ4JRP9xXQ8fU-A78TEeQ2yYcjmkxVBEqQF7bA>
+    <xmx:kxQkaxoDxc5igM3VgxFGEErleSZjc6RX48T80iR6Yf14TAneSzbN7Q>
+    <xmx:kxQka6iU0I0-oi4wCp9Uskza4-40WlRiATk_0GHWBp4BpiEpS4ZIPw>
+    <xmx:kxQka-1B9mgujXG16M_WnuP_4Gxa8hPXHhDLOgLEHLQ2ZKfG_CsFqrOF>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 9A674B6006E; Thu, 17 Dec 2026 11:57:55 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -104,34 +114,54 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev> <sashiko-outbox-275443@kernel.org>
-In-Reply-To: <sashiko-outbox-275443@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Thu, 17 Dec 2026 10:04:29 -0500
-X-Gm-Features: Aa3M54pi5J5X5IGYmE0pEGir7DCiCYl5L_DvDeaTp5yvFi03BCaBjTjNfQDURNg
-Message-ID: <CALgo1C9C-xbC_WpyS-MJpiftJ3R5CYXa5HBrKd6j-mMO-S3fDA@mail.gmail.com>
-Subject: Re: [PATCH v2] generic: kill a truncate just before it zeroes the EOF block
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
-	zlang@kernel.org, fstests@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: ADD7lmHi0Yww
+Date: Thu, 17 Dec 2026 11:57:35 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Zorro Lang" <zlang@kernel.org>
+Cc: "Amir Goldstein" <amir73il@gmail.com>, fstests@vger.kernel.org,
+ linux-unionfs@vger.kernel.org
+Message-Id: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
+Subject: [PATCH] common/rc: catch inodes that overlayfs fails to track
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 2:07 PM <sashiko-bot@kernel.org> wrote:
-> - [Medium] fstests: foreground sync_range -w can deadlock on suspended
->   dm-delay
-> - [Low] generic/816: missing sync mount option exclusion causes spurious
->   failure
-> - [Low] fstests: stale PID kill in _cleanup() and polling timeout in
->   generic/816
-> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
->   generic/816
-> - [Low] fstests: generic D-state poll and unchecked wait allow false
->   pass
+A test can pass although overlayfs has missed a modification, so that a
+crash after syncfs(2) or unmount would lose it.  With fsync=relaxed,
+overlayfs only syncs the upper inodes that it has tracked as modified,
+and few tests shut the filesystem down to check what is on disk.
 
-Ack. I'll run sync_range in the background with a timeout, exclude
-the sync mount option, kill before resuming in _cleanup(), and check
-that the truncate was blocked for two polls and died from SIGKILL. v3
-early next week.
+overlayfs prints a warning when it evicts an untracked inode whose upper
+inode is dirty:
 
-Thanks,
-Christopher
+    overlayfs: upper inode is dirty and not tracked (ovl-upper/file)
+
+That is a pr_warn_once() instead of a WARN_ON(), because a direct write to
+the upper filesystem can cause it as well, so _check_dmesg() does not
+match it.  Since check writes to clear_warn_once before each test, every
+test can print it again.
+
+No test of the overlay group or generic's quick group prints it.
+
+Fix by adding the warning to the patterns in _check_dmesg().
+
+Suggested-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+The warning is new in v8 of "ovl: only sync what was written through the
+overlay".
+
+ common/rc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/common/rc b/common/rc
+index 750a8d836ccd7..036520105d0c5 100644
+--- a/common/rc
++++ b/common/rc
+@@ -4992,6 +4992,7 @@ _check_dmesg()
+ 	     -e "BUG .* remaining" \
+ 	     -e "oom-kill" \
+ 	     -e "UBSAN:" \
++	     -e "overlayfs: .*is dirty and not tracked" \
+ 	     $seqres.dmesg
+ 	if [ $? -eq 0 ]; then
+ 		_dump_err "_check_dmesg: something found in dmesg (see $seqres.dmesg)"
