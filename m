@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778150;
-	b=tV4FA4o+dyXi4nlml6FUFAHkJrBLqaG8EzemvMwe4xiTOKc941L6fJ9sSo3YT0/WHwRx
-	 P5tWs2mrE+rlh8bJhtv7G1Ap7Td8qxFmIpRpth/54r6PULSYt+8Hw26iNtYGlcEv2WAAU
-	 LAx089PW0Yo+9E0aCcAP7jqfO47dQD520Gkusxc6yBpo3Ttkvl/HOsgQvlKX3/QXHmE17
-	 VFM/x0VQqkmwVQgknVUOEkrMCY3GLspVakc1zdWttBUVHtoMbVbFhIWi3iL0Lt0rTAvbA
-	 tCYFa0A/Mx3yBoA8HHFewJVUv/XcCK0cJ6Wy6IX4wFxmM8wfEN9yh4J2sBrBaLpzrzQ==
+	t=1797779729;
+	b=DZt6NgKT6+9EcUEYcwzuSTBZn55zkCFpwuemHvt+ExQysSEtY8+XqI63yBA7PqnQmWqz
+	 fARDgkk587ejQb/QmmLTyUPlRv+0l8N97B9UM0J342q2EOqqaeDxv+O++jIxvfJBqVuT0
+	 I9nWAr7H5dAlXH4bw6SKbyi/cfnmbh4SPOSQEbyix+z2ZEGdq8MzPWWhTdUb0o5nv50df
+	 tkQ62Mo0XMggoWKxj27iJwnDFzckYOB11Aavx5kCMXBQfJhJaVmDDFDrLi77t50cgEXKt
+	 MLkqiqXq4VbPkzyErJ5zs81dBcoOQPThbYBRChcru/BB5P3eUm0orNtzeH8inSf9qvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778150;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=DKocfuX9wZXxA+SDeMEGw6CBP5OYuRLmnxHIs/is6IU=;
-	b=hMZd+wrHCk2CgPRRhe1tNMT8sSXA3HJF9Um1CbtC4Y2FPLE0FqdR2wPFldXezJxa6yD8
-	 ANc2ATCltDe0vxk1QAdR2znzcR+l06OtQFGLnwrEUHgUV5FThqsZOa0gIlRA6xc2OIIGp
-	 VE90IDv9Ci0my/JS0Xpq0zBssfazM4YyggBRRy/64ovp6GJpsJ2dA511JcADDaUjDFfBG
-	 acRkiYw4FSjOtNRz5ySF5wWgkulFaxXjxpGAd/dtOOWdEb+L3myjv6DiIhgwUqLrwRpoB
-	 /1weNdqnTbLBehhVkdohfSgIlO95HMOiNQa8tb6LwwQzhyT2Bt8aL51JhD9/EohvXDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DAkxv+/VwVFZ6rcD1CoK+19jxQZSswhJn5823D9J8ik=;
+	b=aXZ3NmSCXvPTKLZZL7whLvgayVqsErM2OriJ3PoJWaEJNjbsAit4nms2FaLp7wdyfRp8
+	 zMRt9AAmQ7f8/M7LPPAm+risKaA6VsPIlcpCV36g4Spf59rokQaqoEJLRzcjjsTNtI27a
+	 rmJex8Cp1Kgquw6wl2e6YiSpuRT8z0FthOZLA71MQK91WwPyJRCLAL7jIz2oFl/u56b4e
+	 irn2JZFfMZwp3W8/I2lEW12aPoaCV+IHjMuCJG8LpdeHCI9TRaMXLNfGYhkgPRgDzgIIc
+	 p4VNo3c4LrfbFokC3WAoSjubCxfKW6OKxdw9fbpufPyWknXlzyF4ZazCetT0q4VwgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QNknuANN;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WA/mAeei";
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84A1606A31A;
-	Sun, 20 Dec 2026 14:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A84A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A4D606A325
+	for <fstests@vger.kernel.org>; Sun, 20 Dec 2026 15:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A4D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QNknuANN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WA/mAeei
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5235be7be9so487034066b.2
+        for <fstests@vger.kernel.org>; Sun, 20 Dec 2026 07:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797778149; x=1829314149;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=DKocfuX9wZXxA+SDeMEGw6CBP5OYuRLmnxHIs/is6IU=;
-  b=QNknuANNsTRnZikafZgmwF82UtGbu3dyDhi9xugsuBY4siG7sn8i9S1l
-   dLlz4WW5ABFYLeRuf4vCCjA4x0QOCon7z0ATYL7YqRmf0CkeU5bPiwap2
-   xYJCTbqpViAdNhJPX3xOVg4Knw0wv+2WBeiUZCBW1IgMLrp2ewX2XpqgH
-   v49muk1SxBUlHFLuLkJSqVLVTsm29DCQv4bMl9fdJPmB9xTxmGXyoTdUK
-   bLnwRhbL2V9tJaXCg/tAVijK5aQbiANSiGO8PyMVyNGuPJvVq9FI00lB2
-   Myqo3G0MxNFkQvBwuBFX0iIprZ0RugIXydvB0fru2EsFLJEVqq99PWqrA
-   Q==;
-X-CSE-ConnectionGUID: wryXiyqDT9eXVrwQjfdcJQ==
-X-CSE-MsgGUID: bKr6zXbxRtSQZGONA9Hn8g==
-X-IronPort-AV: E=Sophos;i="6.29,117,1794873600"; 
-   d="scan'208";a="37536752"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 14:49:07 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:5836]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id 85d32ba5-6e14-4ac9-a12e-8756eadbf0bc; Sun, 20 Dec 2026 14:49:07 +0000 (UTC)
-X-Farcaster-Flow-ID: 85d32ba5-6e14-4ac9-a12e-8756eadbf0bc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 20 Dec 2026 14:49:06 +0000
-Received: from dev-dsk-tnealt-1e-a142019b.us-east-1.amazon.com (10.96.136.176)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 20 Dec 2026 14:49:06 +0000
-From: Todd Neal <tnealt@amazon.com>
-To: Zorro Lang <zlang@kernel.org>, <fstests@vger.kernel.org>
-CC: Amir Goldstein <amir73il@gmail.com>, <linux-unionfs@vger.kernel.org>
-Subject: [PATCH fstests v2] overlay: test ACL changes on files from a ramfs lower
-Date: Sun, 20 Dec 2026 14:49:00 +0000
-Message-ID: <20261220144900.4052319-1-tnealt@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAOQ4uxjdLphPPsm2zC24d-OACctuH5AiULkDiQWAM=6WuvDSxQ@mail.gmail.com>
-References: <CAOQ4uxjdLphPPsm2zC24d-OACctuH5AiULkDiQWAM=6WuvDSxQ@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797779727; x=1798384527; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DAkxv+/VwVFZ6rcD1CoK+19jxQZSswhJn5823D9J8ik=;
+        b=WA/mAeeicUySLwXIiXDmfkhpnGUYARHIW6A8Bb0CVEJ/YsYG5JVMLqH16gPSIR+8jJ
+         PyGJ8bTlQMNK0d+Ppz3LqNJs4xbmHahLM4r6p1n0yYwuRLyIuChh2w8bjs8GD0l4G8xF
+         IBrznfinpmCuhFv0a59ODOqoQmDYETB88PYDfOJ9Cjxl52PMPOHA431nYRCCDsM2lt+R
+         OCYLuBcUE8cUtfWFE89TjHoZ3DncF7orwiQZMKdtUgj1oZqPGbVjXb+w27Xa4w/Po05v
+         ARexNN364bW7g8ogFjE4+Tdm+FRiLy3EJqQMtLhklbmzhc2BtHqrmS5kgZNeUrayedFB
+         PHAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797779727; x=1798384527;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DAkxv+/VwVFZ6rcD1CoK+19jxQZSswhJn5823D9J8ik=;
+        b=DfYYhZZYRiuWQvCOBep32gfajKAIMIPLkytu/RfVN1uLTwPb+q7nmAfugGfkUNbKmA
+         NmRh8TyUaeZH0eq/hogVfE2tJQkYs6JVAyzwcWvxb4kXoe68Ds1mlcUqwWCBO2aZUT4N
+         fjKk/Kyi2bTh6kWFr8OxC0uFc+0jQaQH7x9RqmGOxgxtCNlww0j6Rasp0new9kMKjypD
+         aBEgD8aHq7pYJhs/faQ6Kec1/WXwf9/Yg54pQyvt+F07y7ZvqD/FqPZQqR/xWWbRa15W
+         m4dgubpyXpytOFCoIpa/4T6aoptmFb8/gL9aviP5S6SO1JkandNwaxTIZkktTsT7Ygyb
+         fJuQ==
+X-Gm-Message-State: AB4q+uGb8mGkMouiPl6F8EdJOv5PtySkD+GeT7krkwJAl99bwQA+Idyy
+	Mx4ThjhosTVmCyuPWrd2Q0+SaonSCfldAwPFZxUvrgr4FRBEfdVNZCW9719H+Zg/OBY=
+X-Gm-Gg: AZFdTZcA6GEmzxlRivMIRJwtsZNR+YaqKypoTC0gN96SaPTYCoJEfVudUic6zrS96t5
+	HP+abF8i9Raf6PdlHoAxTJglzGKLDYqs4/2P6wRwriJcXfBlDVGGooeRYmfroOfksNQIwJWJjMR
+	MIyej9zTW0ENCz+0Y4VI6hYWWAPYV6/73zAG+g2nUNIooQ0D8Y+YYtsmUcJgxo393cbyd8H9H9Q
+	Ye6TqbzN/jFD7lpD/xlpEZeHCDGBoOnCSRZwq+hn7CuPaMMP0ZdsBFnvPDuJASYhZ+uks7rhOyZ
+	7wmSkbfHDKKXd1Ll+mMk2tQYsrk1NR9wxSU6w987cG1ylk+iCxddzdYfs55hzYpj4qpmIabobjm
+	OdOJptuNARGB8CeYEdj0jX45/QZ9o3dH72Qw6w+w1zi//rMMqsCeDbMji/swo3b7mEzDqMuPi8E
+	QdndAU5TRjhDD31wiMnclMsw5gjKuYYKzzY2Zbofc3WrSzreehKnqivaGE0F1CGYvJ2m7y+xzjN
+	0N3Yw19nFgQv7H7qqxyFj+LLyy6F5/9Ab6zQIo5xmnDitVO6UwhHTQ7edhFnHMxaD4K3hksix69
+	xOdESSkdBbmRUyEIsVvSr9bs+3PERnjvQ/BveCLWIOvIsCexssHCVM+uM88VSWPvpdHl94V0w7L
+	RBvSmO8021vKo90PSGUCjJoVAMzbso959
+X-Received: by 2002:a17:907:9628:b0:c40:80eb:c543 with SMTP id a640c23a62f3a-c599c20d798mr256820366b.4.1797779726945;
+        Sun, 20 Dec 2026 07:15:26 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e45sm113786166b.4.2026.12.20.07.15.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 07:15:26 -0800 (PST)
+From: Amir Goldstein <amir73il@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	linux-unionfs@vger.kernel.org
+Cc: fstests@vger.kernel.org,
+	Zorro Lang <zlang@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	Gao Xiang <xiang@kernel.org>
+Subject: unionmount-testsuite: update required running fstests --fs overlay on v7.5 for-next
+Date: Sun, 20 Dec 2026 16:15:25 +0100
+Message-ID: <20261220151525.158578-1-amir73il@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -84,273 +98,52 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Set and remove POSIX ACLs on files that have not been copied up from a
-ramfs lower layer, which has no ACL support, and from a tmpfs lower for
-comparison.
+Hi All,
 
-Without the fix, setting an ACL on such a file fails with EOPNOTSUPP,
-because overlayfs checks the lower inode for ->set_acl().  Removing an
-ACL that is not set fails with ENODATA, or EOPNOTSUPP on a lower without
-ACL support, although it succeeds after copy-up and without overlayfs.
+If you run the fstests union group (-g union) on linux-next or vfs.all,
+overlay/100..102 and overlay/110..113 now fail with:
 
-On both lowers, cover setfacl -m, -d with inheritance, and removexattr
-of access and default ACLs that are not set, before and after copy-up.
-On tmpfs, also cover setfacl -b, -k and -x and removexattr of ACLs that
-are set in the lower layer.
+  /vdf/union/m/a/dir101: Unexpected error (expecting Is a directory): Invalid argument
 
-The fix is "ovl: fix ACL changes on files from lower fs that can't write
-ACLs".
+This is an expected result of kernel commit 4593e2ce0ca6 ("vfs: return
+EINVAL for O_DIRECTORY opens with write access"), queued for v7.5,
+which changes the errno of O_DIRECTORY opens with write access from
+EISDIR to EINVAL.  It is not an overlayfs regression.
 
-Signed-off-by: Todd Neal <tnealt@amazon.com>
----
-Sure thing, thanks for the review Amir.
+Please update unionmount-testsuite to the latest master (419fc7c) [1].
+It moves these tests to the skipped weird open dir tests, so the suite
+passes on old and new kernels alike.
 
-v2: use tmpfs and ramfs lowers instead of erofs, so the test needs no
-mkfs.erofs (Amir).  ramfs cannot store ACLs, so changing ACLs that are
-set in the lower layer is now tested on tmpfs only.  Drop
-MKFS_EROFS_PROG from common/config.
-v1: https://lore.kernel.org/fstests/20261219203443.625742-1-tnealt@amazon.com/
+Since the last announcement in 2020, the master branch also gained:
+- Support for user defined mount options (UNIONMOUNT_MNTOPTIONS),
+  where "userxattr" implies --xdev
+- Support for an erofs lower layer (thanks Gao Xiang)
+- Skipping of non-reliable tests and tests whose results depend on the
+  kernel version, which are not overlayfs specific
 
-Kernel fix: "[PATCH v2] ovl: fix ACL changes on files from lower fs
-that can't write ACLs", applied by Amir:
-https://lore.kernel.org/linux-unionfs/20261219144355.3107633-1-tnealt@amazon.com/
+Thanks,
+Amir.
 
-Tested on v7.4-rc7+ with fstests for-next: fails on unpatched mainline
-and on earlier versions of the fix, passes with it.
+[1] https://github.com/amir73il/unionmount-testsuite
 
-The test and the changelog were written with an AI coding assistant
-(kiro-cli, claude-opus-5.5) and reviewed by me.
+Amir Goldstein (11):
+      Relax layers check for older kernels
+      Add support for user defined mount options
+      Let "userxattr" mount option in UNIONMOUNT_MNTOPTIONS imply --xdev
+      Allow user provided options with or without -o
+      Auto enable xino also on kernel < v5.7
+      Skip non-reliable tests until they are fixed
+      Merge pull request #6 from hsiangkao/erofs
+      Skip weird open dir tests
+      dir-weird-open-dir.py: adjust to upstream kernel
+      dir-open-dir.py: adjust to upstream kernel
+      Move write access open dir tests to weird open dir tests
 
- tests/overlay/092     | 155 ++++++++++++++++++++++++++++++++++++++++++
- tests/overlay/092.out |  53 +++++++++++++++
- 2 files changed, 208 insertions(+)
- create mode 100755 tests/overlay/092
- create mode 100644 tests/overlay/092.out
+Gao Xiang (1):
+      Add support for lower erofs
 
-diff --git a/tests/overlay/092 b/tests/overlay/092
-new file mode 100755
-index 00000000..81362ad0
---- /dev/null
-+++ b/tests/overlay/092
-@@ -0,0 +1,155 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
-+#
-+# FS QA Test 092
-+#
-+# Set and remove POSIX ACLs on files that have not been copied up from a
-+# lower layer that cannot write ACLs.  The lower layer is a ramfs, which
-+# has no ACL support, and, for comparison, a tmpfs, which also has ACLs to
-+# change in the lower layer.  Setting an ACL must copy up the file, and
-+# removing an ACL that is not set must succeed whether or not the file was
-+# copied up.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick acl attr copyup
-+
-+# Set before any _notrun, so that _cleanup never works on an empty path.
-+tmpfsdir=$TEST_DIR/$seq
-+
-+# Override the default cleanup function.
-+_cleanup()
-+{
-+	cd /
-+	local m
-+
-+	for m in $tmpfsdir/mnt $tmpfsdir/lower $tmpfsdir; do
-+		mountpoint -q $m && _unmount $m
-+	done
-+	rm -rf $tmpfsdir
-+	rm -f $tmp.*
-+}
-+
-+# Import common functions.
-+. ./common/attr
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"ovl: fix ACL changes on files from lower fs that can't write ACLs"
-+
-+_require_test
-+_require_acls
-+_require_attrs
-+_require_extra_fs tmpfs
-+_require_extra_fs ramfs
-+
-+# Upper and work dirs live on a tmpfs.
-+mkdir -p $tmpfsdir
-+_mount -t tmpfs tmpfs $tmpfsdir || _fail "tmpfs mount failed"
-+touch $tmpfsdir/probe
-+setfacl -m u:1001:rw $tmpfsdir/probe >> $seqres.full 2>&1 || \
-+	_notrun "tmpfs does not support ACLs"
-+rm -f $tmpfsdir/probe
-+
-+# Print the named entries of the ACL of $1, or "no ACL".
-+show_acl()
-+{
-+	local out
-+
-+	out=$(getfacl -cpn "$1" 2>> $seqres.full) || { echo "getfacl failed"; return; }
-+	out=$(echo "$out" | grep -E '^(default:)?(user|group):[0-9]+:')
-+	echo "${out:-no ACL}"
-+}
-+
-+# Print whether $1 has been copied up.
-+show_upper()
-+{
-+	[ -e "$tmpfsdir/upper/$1" ] && echo "copied up" || echo "not copied up"
-+}
-+
-+# Run a command and print its result without paths.
-+run()
-+{
-+	"$@" 2>&1 | sed -e "s|$tmpfsdir/mnt/||g" -e 's|^[a-z]*: ||'
-+	echo "exit ${PIPESTATUS[0]}"
-+}
-+
-+test_lower()
-+{
-+	local fs=$1 f
-+
-+	echo "== $fs lower"
-+	mkdir -p $tmpfsdir/{lower,upper,work,mnt}
-+	_mount -t $fs $fs $tmpfsdir/lower || _fail "$fs mount failed"
-+	mkdir -p $tmpfsdir/lower/{dir,dir2}
-+	for f in file noacl noacl2; do
-+		echo $f > $tmpfsdir/lower/$f
-+	done
-+	# ramfs has no ACL support, so only the tmpfs lower has ACLs.
-+	if [ $fs = tmpfs ]; then
-+		mkdir $tmpfsdir/lower/dir3
-+		for f in acl acl2 acl3; do
-+			echo $f > $tmpfsdir/lower/$f
-+		done
-+		setfacl -m u:1001:rw $tmpfsdir/lower/{acl,acl3}
-+		setfacl -m u:1001:rw,u:1002:r $tmpfsdir/lower/acl2
-+		setfacl -d -m u:1001:rx $tmpfsdir/lower/dir3
-+	fi
-+	_overlay_mount_dirs $tmpfsdir/{lower,upper,work} overlay $tmpfsdir/mnt || \
-+		_fail "overlay mount failed"
-+
-+	echo "-- setfacl -m on a file"
-+	run setfacl -m u:1000:r $tmpfsdir/mnt/file
-+	show_upper file
-+	show_acl $tmpfsdir/mnt/file
-+
-+	echo "-- setfacl -d -m on a directory, then create a file in it"
-+	run setfacl -d -m u:1000:r $tmpfsdir/mnt/dir
-+	show_upper dir
-+	touch $tmpfsdir/mnt/dir/new
-+	show_acl $tmpfsdir/mnt/dir/new
-+
-+	# Only the tmpfs lower has ACLs to change.
-+	if [ $fs = tmpfs ]; then
-+		echo "-- setfacl -b on a file with an ACL in the lower layer"
-+		show_acl $tmpfsdir/mnt/acl
-+		run setfacl -b $tmpfsdir/mnt/acl
-+		show_acl $tmpfsdir/mnt/acl
-+
-+		echo "-- setfacl -x of one entry of an ACL in the lower layer"
-+		show_acl $tmpfsdir/mnt/acl2
-+		run setfacl -x u:1001 $tmpfsdir/mnt/acl2
-+		show_acl $tmpfsdir/mnt/acl2
-+
-+		echo "-- removexattr of an access ACL in the lower layer"
-+		run $SETFATTR_PROG -x system.posix_acl_access $tmpfsdir/mnt/acl3
-+		show_acl $tmpfsdir/mnt/acl3
-+
-+		echo "-- setfacl -k on a directory with a default ACL in the lower layer"
-+		show_acl $tmpfsdir/mnt/dir3
-+		run setfacl -k $tmpfsdir/mnt/dir3
-+		show_acl $tmpfsdir/mnt/dir3
-+	fi
-+
-+	echo "-- removexattr of an access ACL that is not set"
-+	run $SETFATTR_PROG -x system.posix_acl_access $tmpfsdir/mnt/noacl
-+	show_upper noacl
-+
-+	echo "-- removexattr of a default ACL that is not set"
-+	run $SETFATTR_PROG -x system.posix_acl_default $tmpfsdir/mnt/dir2
-+	show_upper dir2
-+
-+	echo "-- removexattr of an access ACL that is not set, after copy-up"
-+	touch $tmpfsdir/mnt/noacl2
-+	show_upper noacl2
-+	run $SETFATTR_PROG -x system.posix_acl_access $tmpfsdir/mnt/noacl2
-+
-+	_unmount $tmpfsdir/mnt
-+	_unmount $tmpfsdir/lower
-+	rm -rf $tmpfsdir/{lower,upper,work,mnt}
-+}
-+
-+test_lower tmpfs
-+test_lower ramfs
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/overlay/092.out b/tests/overlay/092.out
-new file mode 100644
-index 00000000..b3b51fa1
---- /dev/null
-+++ b/tests/overlay/092.out
-@@ -0,0 +1,53 @@
-+QA output created by 092
-+== tmpfs lower
-+-- setfacl -m on a file
-+exit 0
-+copied up
-+user:1000:r--
-+-- setfacl -d -m on a directory, then create a file in it
-+exit 0
-+copied up
-+user:1000:r--
-+-- setfacl -b on a file with an ACL in the lower layer
-+user:1001:rw-
-+exit 0
-+no ACL
-+-- setfacl -x of one entry of an ACL in the lower layer
-+user:1001:rw-
-+user:1002:r--
-+exit 0
-+user:1002:r--
-+-- removexattr of an access ACL in the lower layer
-+exit 0
-+no ACL
-+-- setfacl -k on a directory with a default ACL in the lower layer
-+default:user:1001:r-x
-+exit 0
-+no ACL
-+-- removexattr of an access ACL that is not set
-+exit 0
-+not copied up
-+-- removexattr of a default ACL that is not set
-+exit 0
-+not copied up
-+-- removexattr of an access ACL that is not set, after copy-up
-+copied up
-+exit 0
-+== ramfs lower
-+-- setfacl -m on a file
-+exit 0
-+copied up
-+user:1000:r--
-+-- setfacl -d -m on a directory, then create a file in it
-+exit 0
-+copied up
-+user:1000:r--
-+-- removexattr of an access ACL that is not set
-+exit 0
-+not copied up
-+-- removexattr of a default ACL that is not set
-+exit 0
-+not copied up
-+-- removexattr of an access ACL that is not set, after copy-up
-+copied up
-+exit 0
--- 
+ 9 files changed, 182 insertions(+), 108 deletions(-)
+
+--
 2.50.1
-
