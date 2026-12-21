@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842844;
-	b=zLfrpwWibE+HYxCVMuOE1/rBCt+wL6Mu6eoaRW1jgb23Qf2ltcNMWshF45OHj0dhpn4z
-	 W7s5Dj8756CKl4q+F1C3RKsope8CKdeRSFXJqAIpqCJTcVV5zhANSJuUNMTjIrmEsOGxY
-	 F1Jw05I5cySuI+uPtuLo8Afm4dGCiEgkwuXUykt8btF6PbDhD0OkTR0bZxbNEs/NjpRpD
-	 6Hv7eroPU2F29X0MSPW80xb0gghVznHhA4Q5C2sCOsyDpIzSAHMBNCoxtZ/13rz6nNuqd
-	 8yBtRyCTIPbKXXGEAlEulypGUft+IIFoQd0zGrHQrah10tixDilPsJLrNHAcsPfHq+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842844;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KDZUlP1kR0TYHBYOb94TEv8FSt0gAu4Fc8BjqApa9JU=;
-	b=zHBq9kzayNVlZZD1xOdWxsJqVDm+FwXMGBCV6lOs1WI1RACPBGlHBoGeuVqbw+hWOauM
-	 GRH7guahcdGTKTJPsaOapFG2ZqcAif6QGZJUQvEe0l3kK39QoCBb26PYk/nD7dLTFvWOJ
-	 2fs9uGs+OGEOlcqjFa5q/BJg7NPWDnAJahRF7GI6GuNWbaZhX1ivwBRtErrQCuJ7M/Nv4
-	 eHG+Gtaav7EGzM/Ac4ZS/nWkH3SODH4TTtS5fiOa46TDHCcCiyRo4bFwIG043z3QOGS1A
-	 wak/qsq52r0jEy6o9WqErJQw9QNVMOzv9JB4vqPb1HhERg0mG5A01G4gkNPqhsEhc8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMJdjzkP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA44606A68C;
-	Mon, 21 Dec 2026 08:47:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMJdjzkP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797842844;
-	b=NZjuZOqItjNxVciac8Q4Uenh0mU8pTI4H8b6uu/OnzWxyRbLNIrX76ej/M02DphHd5e/
-	 nIFHeUy1lCbbUb7WZfjflCM8IPBwSzIvniGGz69u1awlq6FFi0N7kMqSxo0fag2/JgyX/
-	 5q+N9+680Aeoz0dOYDsY2LINlPxgb4xBtlLDKIRRP9GOCEJ1NMyry16WIzAm9f9sbJBPI
-	 lNSNgTeCB9yHXxUkZwrokLq45/ikrwD2e8YyZdGG22r3gmjrl8nfoEWFnVQXVsZi3DkMA
-	 S/oBuopwuuZF4xxQOSsRpyL0sEL7Q1J0hjKmR3lYCFWM/g7Y68o4zFeqRDHyz1Le1/Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797842844;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KDZUlP1kR0TYHBYOb94TEv8FSt0gAu4Fc8BjqApa9JU=;
-	b=unBsJs57rtTtQnSwWt9kA0hLPoxRAD1t4bEqmO1BHh2bQAWTw7GJG4A2stymlwRlu7M9
-	 LOD2R/OR/5FXNq38uQv7AAZFWphRFfrjly4Y/K2O6RAxm/Un0KkfvMZEiE8AICiP8SxkB
-	 w0JzdEoC83PaHCWrm+L0jSAJw5NFUjtOUvauRj5TIHU3hvWEclKivwoy/8woeLk5kC2dC
-	 p97aYhUtgAEJmsA5MMzvbHptnPRt485Z1i6LVYm8BgwhE/2R500/7JIsnmEIx9lUQ+3eM
-	 htsl1SUo+gD5B+BNUx33Y62XDECCfMhBNzN3VS7vFfMnvXXArO+Z9gcp84sWhhtKxMQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797855050;
+	b=rm3plQV0uhbYrRReRig9t2h1S0hm4zutzvxh51vmtP10g5SZuIuueFamOLdq70k/OB05
+	 IDirxnLYPbjyW6Rn33RCBj487X5gWpH01bW82b+PBOTCR1uhWcNQ9BI49SU/XYoPqc6w5
+	 3Vk1XaBEppbsVT8rMb8cVK8iNDlokTdYL8CWFziPci+RQNPDvsjMP1seq5zrUuExH9a0d
+	 dqVsv/ODEnHBAJt+ispmkTFJ5JIwfj5sMclkZIuovkrHx2Eg8C4J1X9TqIROwJXTRxSok
+	 Hdib5wJCbMx+CKKc04J8OGX5xV9vuZ3S+QTYFFNPhoyK9pSb9WgwUaf/tQPO3fhPsIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855050;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nQmLrO72HuTq6GAzQT4I/9BZJp5/3H6yfptEx4/bKPA=;
+	b=wcRJaOdXybeiuRkKlK7wuSlEwv+rHxXKoZaUyI3KNNd/GRKlJ3yULR5/6ymlttJSFS+L
+	 b/4Vnxaf4++IWGlDCeHKj54la/l26+C4/Kg9weTnMDNTTtJsuBXafEO/Q8QYD3pPssxYY
+	 8tnqiwweq6RHYYnalTD0UuPXbz4eSQfcA9+SNNT0fdlqb+ehk9cDLZ59tV4Q9dxPBa+76
+	 TLVlJL5AjVxUlGdZ8ERPCrGzndUOehBqUFZONUd26SAdqj83h8QEFeKDD8DKBLEhUneBP
+	 10cY8JXeK8jECwqy4tDS0PT0xiT0xQaZStNoSrTqxu23hupXJnLi4p14/GcDsRleXEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1PMqlh2;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE9071F000D9;
-	Mon, 21 Dec 2026 08:47:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842844;
-	bh=KDZUlP1kR0TYHBYOb94TEv8FSt0gAu4Fc8BjqApa9JU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gMJdjzkPKiPR6yCYT2OTLPl4kK/SGaVL+LEfbOx72YMKiLfLPZAAYM75lqecFjMwK
-	 BL7U0fL42fT2KvgI2QyDIQBJMglC61L/V29VlP7CKolrnaFB/Km/XicaXFmqH5x+Q9
-	 PnqCJv00/mw8hRQci0G3B47nrZh3cjE2fo3moKYrebS6x2ITyDnTkNOPY2JA9uAVIh
-	 aIUp+0qKJ4iBiRTzYbUVo3DFKJW41MP5bG7yp9XjNYglsGAShDBtG9GZN+yxu+lKpm
-	 d7CqCWU/+M0BSR9W3UZZmMGCcv36wnjDMKHqbUg0r+kaxjXv5YuY1wlbM25pk5xPch
-	 FkDwe719ho42g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D73A56128;
-	Mon, 21 Dec 2026 08:47:23 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:47:24 +0100
-Subject: [PATCH v6 4/4] btrfs: test a failed truncate of a compressed
- inline extent
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EAE606A31A
+	for <fstests@vger.kernel.org>; Mon, 21 Dec 2026 12:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1PMqlh2
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed5ab3b0bfso2479888f8f.2
+        for <fstests@vger.kernel.org>; Mon, 21 Dec 2026 04:10:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797855048; x=1798459848; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nQmLrO72HuTq6GAzQT4I/9BZJp5/3H6yfptEx4/bKPA=;
+        b=P1PMqlh2RuTj7riJywub+GG4n8rg6xt1OAZpgfSWxcrY43bXlBd5usFNSfvTnMJr69
+         dYIdUoA3U38SfZ6MfhcqYoz/XWcoasqI3+NcdV59yeM60LLcgrkXDnAer3vNtotIjQmZ
+         JVW3J3n0ooz2TnoUTe/y+g8+crq0KLAi0cYPqLjtOjyKej3TsU0Q+uEJ7cAQcrk89/5m
+         OJn/uhINHV7qwhT0oLZBIy6oFuKcgYVnigSyqoXwhZfcJlBHQ4R/1lGxmvMT30SQM2iz
+         zTVOVMEXtw57JnUhhHIZZ5k7QxTbsDDEoWhEowY4onTW2D/Mp4m0VUk7hZEXfLHKb0wA
+         cLhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797855048; x=1798459848;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nQmLrO72HuTq6GAzQT4I/9BZJp5/3H6yfptEx4/bKPA=;
+        b=ff1j4XL3rQuBIQM32nSIeJnVDFPKAq91GqEx4XjRI7xipUe3E8ctWcu4rRxbiiClzq
+         bo1SxhPV5AnrMCUxuMK8EYiZ4QZWOanpNAHGv2sJ/u4b07tEMasf15il7GpFJ0mcaEq6
+         LqrDZ7dUC/V9WWxsYAxeEktSG0nIWh/z3J2TKGRv3pJ5C/dW3VTXp4/bAmmkUsNzQzWu
+         6vuzNtRqVeFB7fAIcr8NLJsxcGzCC0p/Vq2lhnlxsMYl0QImmt+TomlIYKdJGt8ePuKf
+         kxYjrDwPZWvpENyKTonT1ZdkDuySF2mIPet3+JdRNPXe7H/CLCAcvyPJAViVqT94/fYo
+         L7IQ==
+X-Gm-Message-State: AB4q+uEc1oihee8qqkZa3Rsfq17GKDTWkqevOWPs9DNAx3foih4vOgjE
+	lpG4d8rH/HOGNnSGMysKEtiNa4Xu1e8Jz9+3Yo68+uOEzHMvROovemmWj53eCw==
+X-Gm-Gg: AZFdTZc5pDg/kx451mSf/mnMd0radOPf6mvhfeE3qlE3wymefhVdbDt0NzcSuD1uQVE
+	Wnma9V3dS1eDpG7r326zO+//6LEo5h9hliMSAy1KVn+rqWksQCGBr+HyRQCZ1DzrL2jC8XPteTx
+	3RQH/8CmEnAfrhAh/2TmiTM00NAu3OhhqDuonND/Z18A3Ucz8fmXsCcli7cw40M3bdCNBxZi0Dm
+	NzAp1ArT/WI+KqL7/GgyMrXnsivkP3vQfiIOJ7A2w0oG0Q53ggYgWN49ZoyCnCQbrInF5tlSnFZ
+	GJUGwQ4qAumeOIrwFRWdjMVKfCQsoPNx6CZFU/rutvR+DIaTt2V1GK9ezHpe7oDGFfTtLkTsFLc
+	NyLJbTc7NCu2oFIUgZIGY+whUbjlijl6D10XDktJAYj33jmnd1rZSFvGvXbMBvRCgJq1MdCW3UC
+	Rxxt5SCpzuwsx29Fwg84cGwAqxKchxRJHPa7BBdr9KOeQITcwa1PPMUuQBBDgYeiA3FI2gLJfX0
+	oma807dyVKTIQ9iYAh4WySMTvLbJX29MR+KkRICwGV8V94bWIzrOWex8ITkKQ+YpMKazFBe4tEU
+	HEMgy13adJjunJ/1QrQ3nFFnnwknND/Bxt6Y5h12N0H6vWoTkYuFmzkrdW71lh3JdBHvuImtPr8
+	m9Kn++njvDh8Hq6LDb4wIgI61rQgdpC85+w==
+X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr52410165e9.10.1797855048066;
+        Mon, 21 Dec 2026 04:10:48 -0800 (PST)
+Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm172449535e9.1.2026.12.21.04.10.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:10:47 -0800 (PST)
+From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+To: fstests@vger.kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Christoph Hellwig <hch@infradead.org>
+Subject: [PATCH] xfs/633: check that rdump restores xattr values
+Date: Mon, 21 Dec 2026 13:10:43 +0100
+Message-ID: <20261221121043.219794-1-moha.bekh.pro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -83,182 +94,89 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-btrfs-dio-cow-rewrite-v6-4-00f4ae09f255@proton.me>
-References: <20261221-btrfs-dio-cow-rewrite-v6-0-00f4ae09f255@proton.me>
-In-Reply-To: <20261221-btrfs-dio-cow-rewrite-v6-0-00f4ae09f255@proton.me>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6259;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=w+CZcSJakZXxnuLKezJqydU3iYbYCQtU3jAxuW+S4ck=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN5zOvfGBn79b8kOOTMSX6Fdv5JyzNe55cOK6cPvnH2
- Tu12olzOkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjARk3BGhsXZixkTetysf3mE
- 2FtfOMN7xswsQ3pFgbZLQwF7xYmkfoa/kpJTPz4ID3svZzF5U/P7H5/9NVaF7NEvU9/rcGtSV40
- SBwA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+xfs/633 rdumps ATTR.FMT_EXTENTS_REMOTE3K and ATTR.FMT_EXTENTS_REMOTE4K,
+whose xattr values live in remote value blocks, but it only compares
+stat output and file data.  It therefore did not notice that xfs_db
+rdump restored every remote xattr value as zeroes.
 
-A compressed inline extent cannot be shrunk in place, so a shrinking
-truncate reserves space for its last block and zeroes the rest
-of the block outside the transaction, after it has set the inode's
-disk_i_size to the new size. When that reservation failed with EDQUOT,
-the file kept the new size although the inline extent still held the old
-data, and after the next inode update a read through mmap of the last
-page returned the old bytes past EOF. The test truncates a 3000-byte
-file to 1000 bytes at qgroup headrooms from 0 to 192 KiB in steps
-of 4 KiB, each on its own file, touches it and remounts. A truncate that
-failed must have left the size at 3000, and the last page must hold
-zeroes past EOF. Reads right after the truncate must return the data
-of the file, not zeroes left in the page cache.
+Record the user, trusted and security xattrs of the populated
+filesystem and compare them with what rdump restored.  ACLs and
+security.selinux are left out because they depend on the destination
+filesystem, and special files are skipped because rdump does not copy
+their xattrs.
 
-This exercises a bug fixed by the following kernel patch:
+Without the xfsprogs fix below, the two remote values come back as
+NUL bytes and the test fails; with it, the test passes.
 
-  btrfs: keep the size when truncating a compressed inline extent fails
-
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Link: https://lore.kernel.org/linux-xfs/20261218140217.1182904-1-moha.bekh.pro@gmail.com/
+Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 ---
- tests/btrfs/369     | 111 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/369.out |   2 +
- 2 files changed, 113 insertions(+)
+ tests/xfs/633 | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/tests/btrfs/369 b/tests/btrfs/369
-new file mode 100755
-index 00000000..f2daa05c
---- /dev/null
-+++ b/tests/btrfs/369
-@@ -0,0 +1,111 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+#
-+# FS QA Test 369
-+#
-+# Test that a shrinking truncate of a file whose only extent is a compressed
-+# inline extent keeps the file's size when it fails at the qgroup limit.
-+# Such an extent cannot be shrunk in place, so the truncate zeroes the rest
-+# of its block outside the transaction, after it had already set the
-+# inode's on-disk size to the new size. When the zeroing failed with
-+# EDQUOT, the file kept that new size although the inline extent still
-+# held the old data. The next inode update wrote the size to the inode
-+# item, and a read through mmap of the last page returned the old bytes
-+# past EOF.
-+#
-+# A failed truncate must also not leave the file with its old size but zeroes
-+# in the page cache in place of the data past the new size.
-+#
-+# The first problem only shows on a kernel that has "btrfs: do not enforce
-+# qgroup limits on truncate transactions". Without it the truncate already
-+# fails when it starts its transaction, and the test fails because of the
-+# zeroes in the page cache.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick qgroup limit compress
+diff --git a/tests/xfs/633 b/tests/xfs/633
+index a389b51..ece80a7 100755
+--- a/tests/xfs/633
++++ b/tests/xfs/633
+@@ -23,12 +23,14 @@ _register_cleanup "_cleanup" BUS
+ . ./common/filter
+ . ./common/populate
+ . ./common/fuzzy
++. ./common/attr
+ 
+ _require_xfs_db_command "rdump"
+ _require_test
+ _require_scratch
+ _require_scrub
+ _require_populate_commands
++_require_attrs user trusted security
+ 
+ make_md5()
+ {
+@@ -91,6 +93,24 @@ cmp_stat_dir()
+ 	diff -u $tmp.stat.dir.$1 $tmp.stat.dir.$2
+ }
+ 
++make_xattrs()
++{
++	# Dump every user, trusted and security xattr value in hex.  ACLs are
++	# left out because rdump may not be able to restore them on the target
++	# filesystem, and security.selinux labels depend on the destination.
++	# rdump does not copy xattrs of special files, so only look at regular
++	# files and directories.
++	(cd $1 ; find . \( -type f -o -type d \) -print0 | sort -z |
++		xargs -0 $GETFATTR_PROG -h -d -e hex \
++			-m '^(user|trusted|security)\.' 2>/dev/null |
++		grep -v '^security\.selinux=') > $tmp.xattr.$2
++}
 +
-+_require_scratch
-+_require_qgroup_rescan
-+_require_xfs_io_command "fiemap"
-+_require_xfs_io_command "mmap"
++cmp_xattrs()
++{
++	diff -u $tmp.xattr.$1 $tmp.xattr.$2
++}
 +
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: keep the size when truncating a compressed inline extent fails"
-+
-+_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
-+# max_inline=2048 is the default; name it so a MOUNT_OPTIONS value does not
-+# turn off inline extents.
-+_scratch_mount "-o compress=zlib,max_inline=2048"
-+blksz=$(_get_block_size "$SCRATCH_MNT")
-+$BTRFS_UTIL_PROG quota enable "$SCRATCH_MNT" >> "$seqres.full"
-+_qgroup_rescan "$SCRATCH_MNT" >> "$seqres.full"
-+
-+old_size=3000
-+new_size=1000
-+max_headroom=196608
-+[ "$blksz" -gt "$old_size" ] || _notrun "needs blocks larger than $old_size bytes"
-+
-+# The zeroing fails only when the qgroup headroom is too small for the
-+# reservation of the block, which depends on the node size: try every
-+# headroom up to 192 KiB in steps of 4 KiB, each on its own file.
-+for ((headroom = 0; headroom <= max_headroom; headroom += 4096)); do
-+	f=$SCRATCH_MNT/file.$headroom
-+	# One compressed inline extent.
-+	$XFS_IO_PROG -f -c "pwrite -S 0xab 0 $old_size" "$f" >> "$seqres.full"
-+	# Qgroup numbers are only updated when the transaction commits.
-+	_scratch_sync
-+	if [ "$headroom" = 0 ]; then
-+		# FIEMAP_EXTENT_INLINE (0x200) and FIEMAP_EXTENT_ENCODED (0x8)
-+		# shellcheck disable=SC2016 # $NF is an awk field
-+		flags=$($XFS_IO_PROG -c "fiemap -v" "$f" |
-+			$AWK_PROG '$1 == "0:" { print $NF }')
-+		(( (flags & 0x208) == 0x208 )) ||
-+			_notrun "no compressed inline extent (fiemap flags $flags)"
-+	fi
-+	# shellcheck disable=SC2016 # $1 and $2 are awk fields
-+	rfer=$($BTRFS_UTIL_PROG qgroup show --raw "$SCRATCH_MNT" |
-+		$AWK_PROG '$1 == "0/5" { print $2 }')
-+	$BTRFS_UTIL_PROG qgroup limit $((rfer + headroom)) 0/5 "$SCRATCH_MNT"
-+	if $XFS_IO_PROG -c "truncate $new_size" "$f" >> "$seqres.full" 2>&1; then
-+		echo ok > "$tmp.result.$headroom"
-+	else
-+		echo failed > "$tmp.result.$headroom"
-+	fi
-+	echo "headroom $headroom: truncate $(cat "$tmp.result.$headroom")," \
-+		"size $(stat -c %s "$f")" >> "$seqres.full"
-+	$BTRFS_UTIL_PROG qgroup limit none 0/5 "$SCRATCH_MNT"
-+	# Whatever size the file has now, all of it is 0xab (octal 253).
-+	wrong=$(tr -d '\253' < "$f" | wc -c)
-+	[ "$wrong" = 0 ] ||
-+		echo "headroom $headroom: $wrong wrong bytes in the page cache"
-+	# Any inode update writes the in-memory size to the inode item.
-+	touch "$f"
-+done
-+
-+# shellcheck disable=SC2119 # it takes no arguments here
-+_scratch_cycle_mount
-+
-+for ((headroom = 0; headroom <= max_headroom; headroom += 4096)); do
-+	f=$SCRATCH_MNT/file.$headroom
-+	size=$(stat -c %s "$f")
-+	if [ "$(cat "$tmp.result.$headroom")" = failed ]; then
-+		[ "$size" = $old_size ] ||
-+			echo "headroom $headroom: failed truncate left size $size"
-+	else
-+		[ "$size" = $new_size ] ||
-+			echo "headroom $headroom: truncate left size $size"
-+	fi
-+	# The kernel maps the whole last page: past EOF it must hold zeroes.
-+	# shellcheck disable=SC2016 # awk fields and variables
-+	stale=$($XFS_IO_PROG -r -c "mmap -r 0 4096" \
-+		-c "mread -v $size $((4096 - size))" "$f" |
-+		$AWK_PROG '{ for (i = 2; i <= 17 && i <= NF; i++)
-+			if ($i ~ /^[0-9a-f][0-9a-f]$/ && $i != "00") n++ }
-+			END { print n + 0 }')
-+	[ "$stale" = 0 ] ||
-+		echo "headroom $headroom: $stale old bytes past EOF at size $size"
-+done
-+
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/btrfs/369.out b/tests/btrfs/369.out
-new file mode 100644
-index 00000000..65fd0b64
---- /dev/null
-+++ b/tests/btrfs/369.out
-@@ -0,0 +1,2 @@
-+QA output created by 369
-+Silence is golden
-
+ FILES=(
+ 	"/S_IFDIR.FMT_INLINE"
+ 	"/S_IFBLK"
+@@ -119,6 +139,7 @@ make_stat $SCRATCH_MNT before
+ make_md5 $SCRATCH_MNT before
+ make_stat_files $SCRATCH_MNT before
+ make_stat_dir $SCRATCH_MNT/$DIR before
++make_xattrs $SCRATCH_MNT before
+ _scratch_unmount
+ 
+ echo "Recover filesystem"
+@@ -136,6 +157,8 @@ echo "Check file contents"
+ make_stat $dumpdir1 after
+ cmp_stat before after
+ cmp_md5 $dumpdir1 before
++make_xattrs $dumpdir1 after
++cmp_xattrs before after
+ 
+ echo "Check selected files contents"
+ make_stat_files $dumpdir2 after
 -- 
 2.56.1
-
 
