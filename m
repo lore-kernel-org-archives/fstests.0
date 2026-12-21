@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835480;
-	b=E45OMxd60/T/ltGYAZ2mn79ygU2r2GDwe3Lkcmvk02lc+TUVtGjnTwDFiYVHZSZQBvij
-	 /gxmccLNyrmZDGZD3np8C5ntKUPwh7rnUijlPrq893W+jpzaKvQXZlcEaVr6MkHEsbghD
-	 fFn6PM0CLccf46lW8PUXDhjrMNT+rYZFwDRbuoZyvIFeSE3RqucaIQgFezYuUmEcttzXC
-	 Zpf8hWlUtmn7/PANnZYQAg3IcHxGIz7KmTbhrZqSy+xxiPGuzqsA+gb5M03Rv1Sj51MVK
-	 fQ5mikarh1zLZaL5bKCr6GRLuTMRWsR74vXsJVYJ7AbWo7mbzgILlXYLQwDIzF224ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835480;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xekCHdH7xkxua+cbGk5uA2tA6RtGje16JEpNTkBo6xs=;
-	b=i19uAD0yWtqjj3qbgKybDmv0s3AMoeHQTeNqeUK7vVuMS37fJ11k0X4+Bp6+tCYBLhrq
-	 LL2FdzvgZkEOV2xSHjpSvccCnq/nAIIuxWxKALBf2tePA2zkX00yP5LdlmWl9FvMdorTu
-	 SzhQCgO+qSRrWcXgNDv8dOdsJoHc+5dXtCrn1JPBbwq5UHNkyKFhjVC2LoCqcKvIHUj0C
-	 o6o/C5RBEV5fHxnZk+SMsEEZlsPGu2ebs624EUUiPVaJlfz+Mm7nllTzKgtV2EcABPgpS
-	 qAn8pLfLGrUcyhyoU+frGtRpbCOL/X3wxOmoBiJScuuVVK4Dc0MbiUQpYsDd0WkdNiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H9jrLq+Z;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797836802;
+	b=22R1L9tQBZmN8w1wkstN2XqUp3w8KL5GTvkanlfR5B4ke5Kmx/KlUUsXM5bYMpCcpoNA
+	 Wai66FiJa26x4rtiUxPvLD/8cX76ROAn4N3PRJcl+J/uI1wTRflDcnCnJiI3D72MwHEcj
+	 l9DeId0LxVIQcZqWTwaAeRcmleYWf6Ual74NlRIKbsCr3BdwXx7wK4gy65LMEiB3FeYmT
+	 sAzKq+Hok8osVOiQWu28m6v9wLRgT0nOCinvysqmxryn2xIDjtGvIG8+0wVFGV4Yj4Nip
+	 oZU5B/NcgMvxovyc0/8Gk/eQhcdNm1DrSZL251ejKEzec/6T7CUYXG6Fw0giJGOOp1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836802;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A1ykoVOAKzW8ahXhP6DD850z8ym6e1wNusphCP63ZHU=;
+	b=J9DuVQ96DUuzcHllqNzz5O/gKgQj44m3kfqo9wZfxSLZ4MPhmhsNQt4EUb93RxE1Lg7T
+	 FVpg6eIBLAhAhtLMpoKt21yba6+8hWjJ3xgyzGIXvwg4Myjc6MXrNWf2Qs00bbdL4Cr41
+	 Ub+wdeMeYXLH3/RymoM0ZwfgrDNPWBSIQ+sNielUemjdcIzEd8rH7ZZWAPlw0DPyqyNod
+	 b5/S+mVb+2tfyBknOdZW3+a9/bL86xTGMaXx8sMGE6L7NL1L0WBeTp5+rZnViJ/AsKDWX
+	 Kg1Q6XfLsgipt3MRrotNz9AqtrurI2tZBPoS7j6u3LflH6BA5Xa5v19yAKhI1KYo6WQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eg9u/hML";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84012606A31A;
+	Mon, 21 Dec 2026 07:06:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg9u/hML
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797836802;
+	b=dv/s6HrIsNH8xONfl7/yGmcMs88KCnNR7kjs9QrYn+03vnfRll9UNAg1IZu612PjMNhR
+	 mQgg9Rjm8HGv8+35QGK2E3urHt7OVIJw8xXMdBku8MdZi99J5//NdiDmEUgk1HEImsfyx
+	 /XycD8skerTaMyqs/u7tCxlf6XO0ZJYmF/JvO4enoGBBsIbrXa8cbKG5Wp+wF9Sz5KLqS
+	 wjeB2jGQeQlcH4LcSy97DsGDQpxACGU8Vjuv9gN9XSPHDmsvzEXxkembNBXGKMpJ5pPV8
+	 cy9QHyqL+l4OSOdggI7yifroCPgGJeVLYUB1a23T0VNpQMlQJnhpRYTQJKjKnMi0rGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797836802;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A1ykoVOAKzW8ahXhP6DD850z8ym6e1wNusphCP63ZHU=;
+	b=bSCiZOw7f0MqGxgoQo4LFB5vE7JYYV+4fnwxFt+e0D6d55ki1JgX+/QoOarIGmHXFb2U
+	 axLNZP1VO62h9G9Ho2DwOB/AJbftKYlA9c4KXX5Wa0Xz/IFTvIHnIB83cEbHZt903r0pa
+	 Td/yFl7BoS/cwHjmGCb0jOYXhkSra04KsGt1SxIGNa0iRyZYvIdcd+puaw2NwDPpvQDvN
+	 NLYhLNei1HHp6ZVtiyTVec5C6IUP1iBFByvyBivJLtqYQpkcvFky0hlUskCtFu+PggmAl
+	 ylW7FBMxe7osmZfBpIfCUN/uoXZBRO4tSeyhU2zZS/h9HbpqV+7P21hFu0lNO9r3JwQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02D2606A31A;
-	Mon, 21 Dec 2026 06:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H9jrLq+Z
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50KUs3461206;
-	Mon, 21 Dec 2026 06:44:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=xekCHd
-	H7xkxua+cbGk5uA2tA6RtGje16JEpNTkBo6xs=; b=H9jrLq+Zq1MVI7c4enU7kD
-	33nhNc2dkCz11MHFdWjY8cGiG+RMOeuiAJvbM2buKvnHhYs7+s/1pUPHG2Eu4xTN
-	NEOIc21cLVrVjofjs0VcMUMLqPO1FnIyL8EiThd0fzHVYTojC93el5h1H+JH7c8k
-	XhAmonmTWH/A5LrC6ShsgFdXEnLfLpa28TmqizTu+6RG0Lhxh3CQ8P8AWKVn+GgW
-	eL5fEyQjuOs8Wpz3LltOsEMRE4210iVh1IyWGAmup+ZhL6eYZ7ojgyUYVFAjlLBV
-	8xEnsRHlZg0fiv418CEP8A6zekCQdXAcd2BgBi8nPE3OxnzibXPj0ZV+Xe1q1PrQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfmmck-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:36 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4abOK2159697;
-	Mon, 21 Dec 2026 06:44:36 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvbt64-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:36 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL6iZqs30212660
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 06:44:35 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 783F95804B;
-	Mon, 21 Dec 2026 06:44:35 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 298EA58063;
-	Mon, 21 Dec 2026 06:44:33 +0000 (GMT)
-Received: from [9.39.19.187] (unknown [9.39.19.187])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 06:44:32 +0000 (GMT)
-Message-ID: <5fae9f8c-0982-4c64-95af-443b6f1159a4@linux.ibm.com>
-Date: Mon, 21 Dec 2026 12:14:31 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 7175B1F000E4;
+	Mon, 21 Dec 2026 07:06:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797836802;
+	bh=A1ykoVOAKzW8ahXhP6DD850z8ym6e1wNusphCP63ZHU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eg9u/hMLTsM3EM8PU9bqto2YukZobfiBvHSDBWP8UNyEAXcSP7TFb4BuJl23Im+O1
+	 MB2Om0EyZZh6XY+C20//709zZfBIb48K3bhn2PO58VadUG9Q+T6+ipP/BF23sGotu1
+	 Lv3kkh+CpL/6mCIOQjcsio0FYvf1uhiPANIgVoUNexpDsnzRW8KHEnyfcWrdvQVG3b
+	 XWAiP/JmVi0GcdVix2BvPrqMcIFsGxX5asnRC5DZCaGggq6UaXxjbWeuepUUZFn4nm
+	 AkQItlhxb9YBAvVRQRxI9FdAELqrH6hauEvSpwVf/ti4LcWdlkqnDbbqrpMYY8PyAr
+	 TTVE26Hml53ZA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 020E055FE7;
+	Mon, 21 Dec 2026 07:06:41 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Mon, 21 Dec 2026 08:06:40 +0100
+Subject: [PATCH v5 1/4] btrfs: test that a direct IO rewrite does not keep
+ old extent boundaries
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -85,90 +83,195 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] xfs/601: skip test if TEST_DEV has insufficient space
-To: Barnali Guha Thakurata <barnali@linux.ibm.com>, fstests@vger.kernel.org
-Cc: zlang@kernel.org, linux-xfs@vger.kernel.org
-References: <7c72292aca3a279987feb6722aba2cedfb720159.1794470252.git.barnali@linux.ibm.com>
- <485259ed3afdf26dd68ecd5b567258e3d1f1d35f.1794470252.git.barnali@linux.ibm.com>
-Content-Language: en-US
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-In-Reply-To: <485259ed3afdf26dd68ecd5b567258e3d1f1d35f.1794470252.git.barnali@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-btrfs-dio-cow-rewrite-v5-1-241007f7ff21@proton.me>
+References: <20261221-btrfs-dio-cow-rewrite-v5-0-241007f7ff21@proton.me>
+In-Reply-To: <20261221-btrfs-dio-cow-rewrite-v5-0-241007f7ff21@proton.me>
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
+ Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6714;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=JaaXsvxXF2/t4H0gK1CsIetyO8GYZLTiTuuQ1DZNTcY=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN8/9T7SU/Gaoq60t98ro69dEeqbtpPtx5h6v3/f6wh
+ GHh4l+bOkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjCRq2mMDD9CKp2Cg25V3RVs
+ YYyrWhyYf2Kjz7TtzYp3gide3SzfYsrI0Hv9hfycq6YxF5T+9rXNOsjarsFsZrLmsG5jz5EFZzf
+ /5QIA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: dR3nFQeLWyifXai1D4ZKpSpTIRvhVoiq
-X-Proofpoint-GUID: dR3nFQeLWyifXai1D4ZKpSpTIRvhVoiq
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b28cad5 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=TT_yqmMsmsTfPZvkJ4cA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX0Ewj71UHP9Ze
- 9QReOG83KueKfwKiGGl9aHUqQMeEL/oeDnZBPJ/TbzSPyFHplhd80S4DUvvMYxuMMpNqWpx/t3m
- dPGI6xpdtiMX9OIYAtcYHfiUJLSE3zU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX0+BwomEQ81+3
- QMO/IqBYy5lP+d8LwqcP+iVKB2px9t9992IxGrUddTxe2FooUUDq00gft/Uj8ovS+rlElWkwW65
- x0VUzPTkplf/N9sSMTQeQkDX4Vg73wPidAQuZgPw8Gq0Y2tTHvNm9zQy8hAE/a7yIJJf2xs++hL
- QI2gNjFC3KHgOL+K7ocdR3Dz4paZYs7iYfN5Myi+TmgTF1hcBvSPnD2gOpYO/Dm43xwmjtEJjLD
- FTdxhNJTpxIRm7drq5raAH3sjYC1w5kfmMpDrkrp+iORrUQutynhzPPZNmdun/poJrlawI0/ZJB
- q1+tAk0e3eNcaE1WiFhHlUYaSkOz2pLYK+xejMhNR0Sa8aDa0fzNDAzvga0kDu1PdhaZ1ZrKb3A
- Z/YYVvijKKx8POUqZMxtK+sisnt9mGn64hwnlfMc62YjfEL19Dzw93n1OFJwEGLcIaDy7QXMTTE
- R0rBe6CQTCs8bQKjifA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210017
 
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
+Test that a sequential direct IO rewrite of a file fragmented by small
+random direct IO writes allocates one extent per write instead of one
+per old extent. Since 7.3, checksummed direct writes no longer fall
+back to buffered IO, so on an unpatched kernel the fragmented file of
+2048 file extent items still has 2048 after the rewrite, against 8 with
+the fix.
 
-On 11/12/26 2:23 PM, Barnali Guha Thakurata wrote:
-> Currently, the test fails with no clear message when TEST_DEV does
-> not have enough free space to hold the copy img of the scratch device.
-> 
-> Check that TEST_DEV has enough free space before proceeding and skip
-> the test with a descriptive message if it does not.
-> 
-> Signed-off-by: Barnali Guha Thakurata <barnali@linux.ibm.com>
+Also test that a direct write starting in a regular extent still fills
+a following preallocated extent in place. Extent items are counted
+with dump-tree because fiemap merges extents that are adjacent on disk.
 
-Look good Barnali,
+This exercises a regression fixed by the following kernel patch:
 
-Feel free to add:
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+  btrfs: do not split COW direct writes at old extent boundaries
 
-Regards,
-ojaswin
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ tests/btrfs/366     | 119 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/366.out |   9 ++++
+ 2 files changed, 128 insertions(+)
 
-> ---
->   tests/xfs/601 | 12 ++++++++++++
->   1 file changed, 12 insertions(+)
-> 
-> diff --git a/tests/xfs/601 b/tests/xfs/601
-> index 44911ea3..a30f6732 100755
-> --- a/tests/xfs/601
-> +++ b/tests/xfs/601
-> @@ -34,6 +34,18 @@ _xfs_skip_offline_rebuild
->   echo "Format and populate"
->   _scratch_populate_cached nofill > $seqres.full 2>&1
->   
-> +# Check if TEST_DEV has enough free space for SCRATCH_DEV copy img
-> +test_avail=$(_get_available_space $TEST_DIR)
-> +_scratch_mount
-> +scratch_total=$(_get_total_space $SCRATCH_MNT)
-> +scratch_avail=$(_get_available_space $SCRATCH_MNT)
-> +scratch_occupied=$((scratch_total-scratch_avail))
-> +_scratch_unmount
-> +
-> +if [ "$((test_avail * 100))" -le "$((scratch_occupied * 110))" ]; then
-> +        _notrun "$TEST_DEV too small"
-> +fi
-> +
->   mkdir -p $testdir
->   copy_file=$testdir/copy.img
->   
+diff --git a/tests/btrfs/366 b/tests/btrfs/366
+new file mode 100755
+index 00000000..54c78252
+--- /dev/null
++++ b/tests/btrfs/366
+@@ -0,0 +1,119 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
++#
++# FS QA Test 366
++#
++# Test that a sequential direct IO rewrite of a file that small random direct
++# IO writes have fragmented gets large extents again. Direct IO COW writes
++# used to end each mapping at the end of the existing extent, so the rewrite
++# allocated one new extent per old one and the file stayed fragmented. Also
++# test that a direct IO write that starts in a regular extent still fills the
++# preallocated extent that follows it in place.
++#
++. ./common/preamble
++_begin_fstest auto quick rw prealloc
++
++_require_scratch
++# shellcheck disable=SC2119 # the block size argument is optional
++_require_odirect
++# Zoned btrfs has no preallocation and limits extents to the zone append
++# size, which can be smaller than the 1M writes.
++_require_non_zoned_device "$SCRATCH_DEV"
++_require_btrfs_command inspect-internal dump-tree
++_require_xfs_io_command "falloc"
++# Compression would make extents of at most 128K, and with nodatacow the
++# random writes would not fragment the file at all.
++_require_btrfs_no_compress
++_require_btrfs_no_nodatacow
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: do not split COW direct writes at old extent boundaries"
++
++# Count the file extent items of a file on the unmounted scratch device.
++# Fiemap is no use here: it merges extents that are next to each other on
++# disk, and the allocator places the small extents of a split rewrite next
++# to each other. The pattern matches leaf items only, not the keys that
++# internal nodes print for their children.
++count_file_extent_items()
++{
++	$BTRFS_UTIL_PROG inspect-internal dump-tree -t 5 "$SCRATCH_DEV" | \
++		grep -c "item [0-9]* key ($1 EXTENT_DATA "
++}
++
++_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
++_scratch_mount
++# foo is 8M and written twice, bar is 2M: 64M leaves room for metadata.
++_require_fs_space "$SCRATCH_MNT" $((64 * 1024))
++
++blksz=$(_get_block_size "$SCRATCH_MNT")
++size=$((8 * 1024 * 1024))
++nr_blocks=$((size / blksz))
++
++# An 8M file written with 1M direct writes.
++$XFS_IO_PROG -f -d -c "pwrite -S 0xab -b 1M 0 $size" "$SCRATCH_MNT/foo" \
++	>> "$seqres.full"
++ino=$(stat -c "%i" "$SCRATCH_MNT/foo")
++
++# Overwrite every other block with direct IO. Each write gets a new extent,
++# so the file has one file extent item per block after this.
++cmds=()
++for ((i = 0; i < nr_blocks; i += 2)); do
++	cmds+=(-c "pwrite -S 0xcd -b $blksz $((i * blksz)) $blksz")
++done
++$XFS_IO_PROG -d "${cmds[@]}" "$SCRATCH_MNT/foo" >> "$seqres.full"
++# dump-tree reads the tree from the device. Unmount first, so that it sees
++# all of it and no blocks that an earlier dump-tree left in the page cache
++# of the block device.
++_scratch_unmount
++nr_extents=$(count_file_extent_items "$ino")
++echo "Extent items after the random writes: $nr_extents" >> "$seqres.full"
++max_extents=$((size / (1024 * 1024)))
++[ "$nr_extents" -gt "$max_extents" ] || \
++	echo "file has only $nr_extents extent items after the random writes"
++_scratch_mount
++
++# Rewrite the whole file sequentially with 1M direct writes. Each write must
++# get one extent, not one per extent it replaces.
++$XFS_IO_PROG -d -c "pwrite -S 0xef -b 1M 0 $size" "$SCRATCH_MNT/foo" \
++	>> "$seqres.full"
++_scratch_unmount
++nr_extents=$(count_file_extent_items "$ino")
++_scratch_mount
++echo "Extent items after the rewrite: $nr_extents" >> "$seqres.full"
++if [ "$nr_extents" -lt 1 ] || [ "$nr_extents" -gt "$max_extents" ]; then
++	echo "file has $nr_extents extent items after the rewrite, expected 1 to $max_extents"
++fi
++
++# A file with a 1M regular extent followed by a 1M preallocated extent.
++$XFS_IO_PROG -f -d -c "pwrite -S 0xab -b 1M 0 1M" -c "falloc 1M 1M" \
++	"$SCRATCH_MNT/bar" >> "$seqres.full"
++# The helper runs dump-tree on the mounted device; the mount cycle drops
++# what an earlier dump-tree left in the page cache of the block device.
++# shellcheck disable=SC2119 # the mount options argument is optional
++_scratch_cycle_mount
++prealloc_bytenr=$(_btrfs_get_file_extent_item_bytenr "$SCRATCH_MNT/bar" 1048576)
++echo "Preallocated extent at disk bytenr $prealloc_bytenr" >> "$seqres.full"
++[ -n "$prealloc_bytenr" ] || _fail "no file extent item at 1M"
++
++# One direct write over both extents. It must COW the regular extent and
++# write into the preallocated one, not allocate new space for it.
++$XFS_IO_PROG -d -c "pwrite -S 0xcd -b 2M 0 2M" "$SCRATCH_MNT/bar" \
++	>> "$seqres.full"
++# shellcheck disable=SC2119 # the mount options argument is optional
++_scratch_cycle_mount
++bytenr=$(_btrfs_get_file_extent_item_bytenr "$SCRATCH_MNT/bar" 1048576)
++if [ "$bytenr" != "$prealloc_bytenr" ]; then
++	echo "extent at 1M has disk bytenr ${bytenr:-none}, expected the preallocated $prealloc_bytenr"
++fi
++
++# Check the data and the sizes after reading them back from disk.
++# shellcheck disable=SC2119 # the mount options argument is optional
++_scratch_cycle_mount
++echo "File foo:"
++_hexdump "$SCRATCH_MNT/foo"
++echo "File bar:"
++_hexdump "$SCRATCH_MNT/bar"
++
++# success, all done
++_exit 0
+diff --git a/tests/btrfs/366.out b/tests/btrfs/366.out
+new file mode 100644
+index 00000000..39173ee4
+--- /dev/null
++++ b/tests/btrfs/366.out
+@@ -0,0 +1,9 @@
++QA output created by 366
++File foo:
++000000 ef ef ef ef ef ef ef ef ef ef ef ef ef ef ef ef  >................<
++*
++800000
++File bar:
++000000 cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd  >................<
++*
++200000
+
+-- 
+2.56.1
+
 
