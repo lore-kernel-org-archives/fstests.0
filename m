@@ -1,59 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951850;
-	b=LuHC9AXVBK1fYKM4TavyeLSBCle2L+Q3cf5rb2mXJN12fxs+piVjT9dQ1Tjf/aTjo5CB
-	 ezrZiWhcoL2bd0MUHXNHd6NZMPV46H5kiu40VQWhjRFlxO43p++jKmocOOW9gjSWF7ew+
-	 ER6ekaNwt1AIAcE996qVnWSgD1Rtn2YMUfNW7WDKWUh3k+nGynPIF/YxhKmI2XwN65AzZ
-	 qeOQdWpyfSVEOAokTB3e2/2deB9l9yWDdx8RYfoKC0no7VU3O8HtPd0Uz3n4Zbsxzz79m
-	 k3OX8ZZu/3yR1CYLMGCp1W05r/2ssWtPSgAnhBJCE61MQ2qgSTJ6RBinG6THk8RyhYQ==
+	t=1797951949;
+	b=Nxr4jcoAUO+g8kPjmWiHFu+1vZcQCwY95qG0It6Tp9tce3QusSeXvEqxHmpux+vQSpOG
+	 bAAZalwM/k6KCJW/i2lXVMIOu0lbzOEYxPXMNmj4Lae/HLEKDQVCyjM0diQcQ1LBix3HX
+	 rSKml9264/sWtfOF4zty/L99aJPR2ypTGCaDG0G2QC9EoPCLRW4UQitfxYnsAMz0291So
+	 gLGkwCQ2Zci63nipr3GAUaeIxXW4cgWO5+kyd0LCtEVWNU8/7SI+MKbZsL69z0n0TSTb+
+	 WrY3SP+56pWMp8XATwmiZjWRz6gnkbZXckrCK966xbojf6eKwSw7sqD/mzrBfp+Fw9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951850;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=5RGtoiUmgNdqRo1eN2VLpFfsyEbKsLmRCgCRiK9uif8=;
-	b=USEu/xGLI3BpvKfM4+MD5zpyWwLe5mthBB+aD9N4uK659VVprpP2pADRZVc8fSGr1tTr
-	 UZQSNRTEUD2onEs7YaL9Qz5zcduwlBvhmJ2OdTlIaIpFwFNsqbSD+DaaA2zA4VnpObpHA
-	 mNzxKOmEx/mqQNA0/kAMDPrhBimoTZHM+wgjY3bDfIY1rfdC2gCDNmt3HfM90stlB/BqM
-	 8y2ppsJA2AtsnSb0xksmaRriD3ejxzda1HN6XjvMwvbsTEHF/sIHb9UAaKnOysI89wOM4
-	 6g3tFb/3a3cF/P8P5HvkuIo406tKjSe3iTI4QYvEf+dVS4bnzJhM4PxcNGdaEf2OKqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951949;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=NG7/ZdCBNNZJT7DbOFRfWZxDH/wyrsH+tspSz6/WCSj4ZsJmzthv44aifLmdMni0T1nN
+	 3iA43wvMvaoQSKaKApJVzS6qp74XkGhW+EWR0HF8T0+sjcqpqFx+ySDp+OPS0fjL7EykY
+	 gmbw3D+czZgFS7RqL2OJW3aIepyDneuRFSxxMAgDtZlGAoFrMmYFvoTd0pkjQGw2nc4or
+	 6qSdhxW/GweqIBIjC/WGDpltJCtgwzzYwBWzTc5pxTVTKAyJQxHcFS6C726RYH8RXoofZ
+	 IPrWTgs21gciJTM5Sy0VEKecipqadQ4FBZwdp+nPOoo3LVNTYWLgR8kjtEBpnEOhEPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="C0b/uv+A";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED85D606A333;
-	Tue, 22 Dec 2026 15:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED85D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C0b/uv+A
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=5RGtoiUmgNdqRo1eN2VLpFfsyEbKsLmRCgCRiK9uif8=; b=C0b/uv+AvClZzeWPMWEH0j9O3a
-	FMwUjaVGDKdJAQ1E52U2BmBQIBeoTevvEWB+vGmYuL2xJpTi3ozkjjVNd+k9CnDAclTyqAa246iv8
-	2GRr08LWx6WRUygCb65wuCTQHbAzscm4d3EHdoH3O14GG3UQOmDYNWb6JP+wBT+GDxBGspOABWHr7
-	IXUv9wVUe0hBhjbWXUDfgu5pK1B6uycFYKTM0W67AyZdKVNECb0dBhX7hKaEOQVZApzDEencXldca
-	YAdlqvh38IGtSRMPTAjKEAyrkEFjQ1lJOJz/99mKpbNqW8mvhgmTNEVUoJkwWSvjNqBgA/j1XVJje
-	keg8X7aA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1PN-0000000Au5u-1xHr;
-	Tue, 22 Dec 2026 15:04:09 +0000
-Date: Tue, 22 Dec 2026 07:04:09 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: shaos <shawnq1@163.com>
-Cc: fstests@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
-	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
-Subject: Re: [PATCH] generic/574: test mixed sparse-hole fs-verity reads
-Message-ID: <ayqRaeYO5XWm5URT@infradead.org>
-References: <20261222111536.216666-1-shawnq1@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5B7606A68B
+	for <fstests@vger.kernel.org>; Tue, 22 Dec 2026 15:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE5B7606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 73C7268D7E; Tue, 22 Dec 2026 16:05:43 +0100 (CET)
+Date: Tue, 22 Dec 2026 16:05:43 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Avinesh Kumar <avinesh.kumar@suse.com>
+Cc: hch@lst.de, djwong@kernel.org, fstests@vger.kernel.org,
+	zlang@kernel.org
+Subject: Re: [PATCH v2] generic/804: look up the last sector instead of
+ calculating it
+Message-ID: <20261222150543.GA7696@lst.de>
+References: <20261222081005.GA11708@lst.de> <20261222102449.259737-1-avinesh.kumar@suse.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -65,16 +50,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222111536.216666-1-shawnq1@163.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261222102449.259737-1-avinesh.kumar@suse.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Tue, Dec 22, 2026 at 11:15:36AM +0000, shaos wrote:
-> +# Exercise ext4's multi-block folio read paths on 4K-page systems.
-> +if [[ $FSTYP == ext4 ]] && (( $(_get_page_size) > 1024 )); then
-> +	MKFS_OPTIONS="$MKFS_OPTIONS -b 1024"
-> +fi
+Looks good:
 
-No, these kinds of hacks to not belong into common tests.  We want
-to test the same thing also for other file systems, and passing
-MKFS_OPTIONS that force 1k blocks should already test this.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
