@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797907915;
-	b=Ls1j5h1GjAJdW6g5I/xTUq8paT7J6cmXgoVkZFG3NQF9q8X7Sv8i1WiUXWt7BT1jh9Pc
-	 8PY5nFiHUPvZUhzLpXw2/bbmth3ML1USBQ/tdCrRUltWZq9PPG9c4dzUAhsWKKhcsX7gV
-	 x8ZtenX9aYaOHx4hsidn+X0yaOGvR0YaWLr4RY/yDkWmhbPIUYoxbf4pSZQe2eVd+Q9Iq
-	 YcP1MjVnFv/xQ7KW3bhyq4vQgjpa/N7BKQ30XNipgWleE/h3Ti8mJFaPKOvjA6dEsFf9m
-	 vfHnoXvBhzgNqLXpLRXTCYLjUfngTU+nQdbYsXhee8B5QQ5jEfyZqaY3zyevhEpm4vQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-	b=0hTW1fhiQpv4aFAJ5saYnyelODLBcY5UTUFkUN/+wzm82CQcIJl2XFlgjYzO7SOBLxSO
-	 0HIEFjggQLy5oUJvDdjLkZheeBLW/Xvhg9jV36/EMtC5np7IjR/Om6BIWaLoVFA0cIkAq
-	 DmyrY/6F8lQQL7ukqBp65UKM9ut6kfPHqOI6+rGsZ5fxHyWTv+EpiZtS+Va+ip2ljxOLe
-	 MPSFVmgDLGLC2n/QX9a9ZRwGpB7Uye/7vJLn6tC5SPLBwq6TpeUgZ7QNVLBNATMGNBS+8
-	 cE/UyVundML0m1/MQizWrHPrNd9sotvAmxDsNUyjxIJQVwycCvvEaGSAJBFXWw+9jUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tMUD2MTW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797924725;
+	b=ikjZeE7Qu3FOj2OM8E07PRl43uLxiNEb3IiynFUbo7j/yKHSq6BHvfiRH4xro1hphN3S
+	 j9FIGbb//po99JzKCamRo/DS/8enpEnL1ajvnxG7oNnyvQ3jf25BlKj1tc9QurhyQ8pdp
+	 dPHRX5V7eIsCcCrr6PzgdctUmoZx4B/+5qDkb+ICN2ri12A9lF4B+NYyML66v72GcsLU+
+	 DIxgRyfjcrh2a36pxQEKudNTvgDJbsqkL2W0ZxjyoSDqfm5i3eWEYYfTu7EEQUVIAJ7Vd
+	 WccKVSsVzI710Mx9IQNA6Rs4aDDO1gLPNK6gb5agNa9PrIetSCS1Fwdd1wuzGSmy4ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924725;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-SRS-Rewrite;
+	bh=FL9YhWAdK0BAh8mjjhrFeeXT921xj6ZklJfIRJT6djE=;
+	b=hN8aQ4ou6KMmka/xO0dUQ2x8l8yQ/3eLRxNTnUZscgak6rlm7vN4sUY6XNuq1Gj/R72W
+	 U2k+vorDcHoFyuvdBGuZr4GFUEjp7YJNmyMYWecw+4EIuXZzHNFUV0WIzTKd6Ijo+vsPt
+	 d1o68D2LhwiMO1Yx4buh7/zl1xYW+0Bh5Zs5xXuW8YdQLdXh2jGufHqmyeZ70UNHvkvGz
+	 tcCSlOv8kcH9T1cyDo+uP/yKUy5rLpFLX5sGlEFBobmlJPCLlzEaC76nZnIUIp1XkmBw0
+	 v0I5fkIGkwt6do0ELQNyVjm2NmcWiAueqs+nclrcUs9+0PYs+lrZMIxI2CyAd1CAqLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nflrYeqh;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BCD606A685
-	for <fstests@vger.kernel.org>; Tue, 22 Dec 2026 02:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BCD606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BB9606A31A;
+	Tue, 22 Dec 2026 07:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BB9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tMUD2MTW
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-86646029333so58594a34.3
-        for <fstests@vger.kernel.org>; Mon, 21 Dec 2026 18:51:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797907914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cOIp8llO18PWn8Hfx+ep2vrtx0tsk5P5jEdBfLV1OwUF5wlrDZHynVoAniSBwYYK3P
-         8l77JAsYsuK/vO2P/27DRzAkK9KWwu8MdBOzjSKQh3YhW3Ed8tPkhAPWls4/Kr6AHwVK
-         Pgf31wSCyay5hTf2GJz7LP/nyRqb4DdpW8gsrzObqPGKyezwPZy7yawPgfYa2e+kK8vK
-         DnHM4ERORwyyjz3hu1O1MYZqfMoy7JiN4UwQmziskwiKsFsz4J1Gh40+jWukX0TMDlM9
-         PRYFy/N7yQZhv7jZEBCksoaMN8nfTA9YCu29HjYLYgsiATWqR3dbJ+IxkiVQ0GeFgOx/
-         VGWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        fh=4tRE0Trk1VOwnBCEqmgXCFtP+y+z4wUr1fFYvt7R6YM=;
-        b=WvWNRMizkAw05pKvy66bPRNdp4MJGd9YossGlRcCsD/ynefd01cU+lN+hlofnplMPY
-         FwL3hXMrbtU93kcAzyt8p3r1lisPlgBo4UWCKDezhaIKeooPUuASHtuGQgwjxQd3wMtx
-         GMvz7vUfRWjdBla2xAyVZLv3D5u1qP052tTDf3yZTx7xp0RdFmulLavo0X3g9Ne0MIK+
-         T4dJn1YTnLYViPbEQD8YulG37V/FBt+4xIu9OuVEme8pSRMLHMfwNS3+91iHiBjBmK0X
-         cSNAEs0nar/cM4oNHxFpO4VYGD/KDnQI74mRK8FqwW/HlraRUCx/mgafWviwzpEvXFgo
-         kJzA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797907914; x=1798512714; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        b=tMUD2MTW7TlvA0dOEckgTA16MfB5jyeCrkdSLUFrwbMt0SDR5EZnkSOYetJnQZaAJ6
-         fla6YuhA8bxCbJuMphyWVo+DRoU+G3u1KV6qGxzOSBDlOLLjdjodmQQhNhjz3vnCZZC/
-         /bJPPlBl0z6R3U5kqAAPqelIR1kklJzPAQYu9kI0koPjMQQ4Rz31LTbIbiezIn3HeNtq
-         5mXS1OgajJP8AA91dl8NJQgikADcy/VSDHK6Hlx0sN1QMSB7KzTu48oyGaGspNkJlFmF
-         kQkwx4nkQwW08FrxZmBeoLe8CN4dQ0ERl8JsGOfluaOiJKBduASpaG9YfMHLrknhUS2Z
-         bTyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907914; x=1798512714;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        b=FHZW3Uf64zQKZGC/9zzzKCSa/7EEhiSffY9blGYivqDPz5D0/aNJcIZvSGIqLWgcLw
-         6oUfg9ZNX+P0Azht/JR8cWNcL2HJf3MuVhBYK3kNLBD6Rzc302v+xNwcYtYvxNpWHuDj
-         CQ6fba2YwZVGSy/fvQ0Jxu2Rl/1C2GjHJBYLo1YRNY4NO3428AnWK+eU6wVPoSqzADOl
-         Abp3EYIRBsAkgHGSUmrzHJqqRuoksPU34jD1qfIp74tg8nx2WuMiIqI151oY4y08Tmui
-         lE8irH0TTNSbkb00Jwmz/UGwLGIOxj2xBJbgLWcg323EIVUBVlgtsBxGae6vteUW+1tl
-         KZMw==
-X-Forwarded-Encrypted: i=1; AL+hErHi89KZxEIfmvhSgqaPi7Kiwa+Tje8gpWUV7b8sfOjplCWGJx+N7gcEv6ICDwX53WqAYa42B74L@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFRc4xeh4osvZ4UWCJmkOA7wAibpTLodP6yCoNyezliz8NQQlT
-	oJ9v/jcl0Uf8Fd/oJKaZ4o+sFF+XgBCdl1/zrtwyHZlUpD/UNE89/mbFfhjh98oBg3icMDieS8y
-	dokOoQIVjCueHTKZmOKabe0QfdJyb9+Pm+AH1WqxtuXM=
-X-Gm-Gg: AZFdTZd6RnL8jNptcxq/ep/4o05vn7t3Bt0k2mGxd+Ge34Gu6md9zz8BYphQYVLbMQB
-	O/C6KGDpyG1ykh9FuShxbYsCAcTdFKNOEXpkKKzTrQQw45RTTW0QzoI+EoM3tZIEkgooPO8XO+u
-	J/pILqgIF6RUphlh20RAARb3+QIJn8Agr+x85m/Fw9tXGyQVpjtuZ8E0IyhfAKE+72F836d/+re
-	TPtsvKWWG6wpvfs14AgHRPQOEB9mj7ChcVBvqJ3QimxNlMoH3YOkpZVWqPH5bCLOzCpBwrB+jx+
-	mRw65PaHRJ0ZrOfnR7GffmmKiPTksRovTzJefAQXFFIPqM64UFgG1hBYliS93kFI2icYeskEWdJ
-	tnhLE5bumiqiFh53ydM3uECmkOxFaq0oy6lHulVuCOp0hH2Lb9/Ez64wk
-X-Received: by 2002:a05:6808:1a02:b0:587:6567:e7 with SMTP id
- 5614622812f47-5899cdb87f7mr1153985b6e.4.1797907913811; Mon, 21 Dec 2026
- 18:51:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nflrYeqh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:To:From:Date:Sender:Reply-To:Cc:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=FL9YhWAdK0BAh8mjjhrFeeXT921xj6ZklJfIRJT6djE=; b=nflrYeqhxH3xGhbcAwCxqEdxD4
+	pVBXk8NnS67HGflECiejtg7SRf9ADjyNdXx/rwzDd659SzBBhb5i0PHYKBs71pYxpFsgC6V6nKEhS
+	FtIVMby4cFMw4LbsnksTeYRHSmTNLCoYUw/PFdlA3l4Qxr9Wnq0qXGoSa7XMNwptktkuSGzc1qBcD
+	bAsiI8OhpcpjOxMq/9IMXobGdHg5O2qpF4gmpBtKNWBm77d7XCmviMR/YH++rH7HOCrFIhuFGSbxq
+	cj0/uJQa8TgD2HthAUHYpOFSGtRMSg8RR0mBxFMnQzfhc/xb5ACHtZxQEgiDTQdmu5aCjxAzoiaNG
+	3tlxYERA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfuLl-00000009xQ9-32B0;
+	Tue, 22 Dec 2026 07:31:57 +0000
+Date: Mon, 21 Dec 2026 23:31:57 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Christoph Hellwig <hch@infradead.org>, clusk@northecho.dev,
+	fstests@vger.kernel.org, linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org, Zhang Yi <yi.zhang@huawei.com>
+Subject: Re: [PATCH] generic: kill a truncate just before it zeroes the EOF
+ block
+Message-ID: <ayonbVTT11bBHPxk@infradead.org>
+References: <20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev>
+ <ax-dfyQpJSoXOJGA@infradead.org>
+ <ayVjrX2GwUX0FuTb@zlang-mailbox>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -103,26 +66,17 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev> <sashiko-outbox-283617@kernel.org>
-In-Reply-To: <sashiko-outbox-283617@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Mon, 21 Dec 2026 21:51:42 -0500
-X-Gm-Features: Aa3M54oPxYFfKcBKkSjXfnNmQrS5qsIOCf-QLiwLRkf4KuHd6ANFJEOnu7iYMWE
-Message-ID: <CALgo1C-ggJJhpbSVo1xA41oN97fDfy2Qq+10oT5SeW4pF=+6=w@mail.gmail.com>
-Subject: Re: [PATCH v3] generic: kill a truncate just before it zeroes the EOF block
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
-	zlang@kernel.org, fstests@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayVjrX2GwUX0FuTb@zlang-mailbox>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 22, 2026 at 02:14:18AM +0000, sashiko-bot@kernel.org wrote:
-> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
->   generic/816
+On Sat, Dec 19, 2026 at 12:49:49AM +0800, Zorro Lang wrote:
+> On Sun, Dec 13, 2026 at 11:40:47PM -0800, Christoph Hellwig wrote:
+> > Looks good modulo the sashiko nitpicks.
+> 
+> Hi Christoph, do you mean you're giving this patch an RVB, or do you
+> want another revision?
 
-Right, this is the one from v2 that I left. The window is the time
-between the pwrite and the suspend, and the test fails rather than
-passes if it's hit. I can retry that step when the truncate doesn't
-block; I'll do that in the next version if there is one.
+I want another reivision, but the high-level test looks good.
 
-Thanks,
-Christopher
