@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009438;
-	b=qd3rM8yaf94tqMzOOrzXhGilrLbowEUKrvBXccdPhPqYv85VloPCVpAbo1uVpQdcuhKH
-	 mYoNniFLYlTQOkIWalZq8Mz9ci9FCSt5VBug+8tIrVQakwnD57FRqHKDqteQpFfLsxCkL
-	 8amxiLraVS9wJunrEAITFd85Jw8rnR4dre6GCcsCvmhdea6OI9McZWWIfWiUP16KLKttc
-	 LP+BnGdUuBjQN3Wvf1zLy49OG03sCF7DFvyn+xFR5EeGZl+ypbV/EWdzpmv/cjeZ+RABa
-	 6brxIdAzBajtyiW+xgOJQYFrbX6vC+9zsug+Cvvzxwu+VbqrMxrgGoR/PIMygJgMtLg==
+	t=1798013876;
+	b=qNerZYueWVmYsUBscjrul9uCOYUB16UbIxNQDXzgOJmyR7wkgySrpgct3rhCv6Jk9UyR
+	 kKES41eM/NOWqostzaAK/RoxTlkLMxe1ljYNnIjS8+XED6PwKOYZRMKp1XbAiKOl8VF1y
+	 hZC+G5zT6B/71hdKkFQyvk+f7vRwavINW3zMePOCK4ebpird4aLRHqK2fCPGkbDpc1tw+
+	 Uh0JPbrO8nlIYX9pGG38b/HzN/bnQolWI6yAjGK/zK315tAJmcS/Irg+MmwofF0VyyH1J
+	 T/2E1c+tDSRlEOuQ2kK5vxTlOdROxD44b5DZgUCEAurlWep0S3vvfilP1Qq4ovwm6SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009438;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LI4eIoKd9aWbKx3zgIs5FJaE9RHxy91QCUAw8sOcnVE=;
-	b=XQ3FzK4lvoxpjR58gESOJf1z0UaSaADoWux40nFhHBxBCbSaeXIEh+1JGyfQHxWc/WZo
-	 FcLAxXUo0T7LM44o9Kh2oUT3mAmYzFkcJ8GzsuPJYtxpZPnqIoICD11orVz1zEcMCkQod
-	 LTH4e7oicFO9kBCuQJNAiAo4VPe8DqLilJOGINCpIICAMIPN84E32WudQ4OgYVpdXTBtr
-	 I8bDET4KyzIOSSHxXta+d5pavfN/GeoEwM3ufm4d0RREOtRMESL9CAsNgrMOg8KuswIMJ
-	 jVtKV1fRsiz6yIkfEQMIZDU73Ab+bNcZEGylQnEdgAussRVYVePyWjNZ9QrKu1UcICw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013876;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=x6Gx4ws5VjfRaL1xQhMhAFwWNw+ZbUCOFBiQKIeb55w=;
+	b=uvdGgEhY3GB2LIgbIG0hg1v9158pGGAXIFNHW6N14rlnQlxZIKZ6+MS5TBs2K6of2eV9
+	 ax5H27QXlwvm+rk1hDM6Kl/3vjPh81Q0ovHbo4jxylVPYAGkVdb2FOwtO9iYcLfHMf5HT
+	 s3IOxD6CpGyb0UL+STeF2r6umdXQLMghVjp6N7up8rGGvLchTy/MksokM4XpAaiuH/Ivk
+	 9Smio4/jT4mkqDUtcIA53LIve6TFXUJJ10zC4djqItWMRflFLNYHM/nBGINp2pBIhK7h4
+	 XeFzw+Cz2XfwvFu/BwFwlX61IdulPeoY9ln8vI/lmJTs3aF15u94hQs7FGMqihuvfnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IsOxbXGh;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EglmxW6J;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FFA606A336;
-	Wed, 23 Dec 2026 07:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FFA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6079606A31A
+	for <fstests@vger.kernel.org>; Wed, 23 Dec 2026 08:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6079606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IsOxbXGh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=LI
-	4eIoKd9aWbKx3zgIs5FJaE9RHxy91QCUAw8sOcnVE=; b=IsOxbXGhsio8T5vuk7
-	3wZeW5apYnzWaJ20R9UdqtNOJTLvRxRNTefUgk/8S3d/rMf7Du9uEwVfrafQkLNa
-	5RdfWt9BraN/nHKYx/dgSBD3TRavRce7ruha4rvZ5jQNU1Ov6YQQc8l8T4B+IayS
-	aqE1OCGeBEyua6z3KPnB6CwaI=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fz5PcitrzYHnQw--.4125S2;
-	Wed, 23 Dec 2026 15:03:43 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EglmxW6J
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so1079315f8f.1
+        for <fstests@vger.kernel.org>; Wed, 23 Dec 2026 00:17:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798013874; x=1798618674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x6Gx4ws5VjfRaL1xQhMhAFwWNw+ZbUCOFBiQKIeb55w=;
+        b=EglmxW6JBm4lOX2IW3DRkpeonQHGAN6PdkSnTBdmn8e6SC7lo8WZNqjJ4hyqGQlwQp
+         We3ElL6b1d0WRxGTIUT4GcP45bnP7ca/mqFt0OtMw32frt31LhrcYKWAkmU4P23i/P5m
+         3axXL6Gx971rO1FmADaJrUE0CVLxz5wGXVUNCCgHUKQ+N3sJ/LgKndu77YoHb2hFur3w
+         lFfw/Bn8m2Qix0DPhSHWYCc6U0cqv0faamnACYyQtKymu+H2xnsbrIOZRSVgr1vkRMPh
+         pDjanyw92AKEF8myCCLW0YpUeiSvlaMKVegz60WjVzyC4mMcnM09q5cCZ0942kM6cTpC
+         HAlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013874; x=1798618674;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x6Gx4ws5VjfRaL1xQhMhAFwWNw+ZbUCOFBiQKIeb55w=;
+        b=t4pSyvQJF/a/pfVmHeQUCqVnvnAmaVAuh1k8145j2eQ2qhf5iwGsBnuVboWu+IorEH
+         GM2VWoyWIMm8CN3HnEpDHQFULaEKlEYSoMoVYxavyJrXZjuSbYjTFRrhtpv75aHPzVio
+         YDzkZF9bUlzK+7JW5LglMUDZU0HVIWku7dhhUUlRy+bV0793HYRNdXWJr25NtavxBaDj
+         m46ImiSP1iUmGNItKSPntrDbyaSPHQdwV5lDeVnG9UHk9KgZlv4D4yD2JuinDSQJLZmy
+         vG8/4/uZTtuTR3D2UeXgvipZQgEhz5FPpS2z/Q1NP8j1Yj9UtA4jSi/9ftbA2ZW2REG1
+         hvVQ==
+X-Gm-Message-State: AB4q+uF0dVDsO6dLGJPVEZD0EvC8BGrKhaMAfM6EOtgDXGiTmxvBTnBY
+	AeawqX80OEROo4lsACcHZE5EaKckSz4O82HWi74qhbTSSX9l3vxLZman+RqRGv3G
+X-Gm-Gg: AZFdTZcN9LMgGUGKAapIMoWVTPOFm/F76NYOrD7sS/vA8sCgAK7iH1dMJKL1ozaUBTd
+	poHwS9SdOz2iwlEfO8xSHagmZgWXeZ3wWo6DApa0vHqrOT+bowFyTu+O832V5Y5G0/rj0DOsMG/
+	JcSjxX3LPhoozPhi5gfxwZ8vzUXV4JDcdLSG/k2h8xM+n3KXD9vMbcg4N8vs2qLBbTqfq93Rdrs
+	9ot9c394Wrj2IjDwRY7HEciZCle0xgjKbEc++PKPhPlOdhDNFbr43u5gS/ICKL42N4PxOpvQkCo
+	nIhitRoWnBTgI6o0IkZGLSwmsXg/f/OFHCuogA6isbAC6UJ9QwhDuURJOlcnP7Zl1UznmvtGnM2
+	rHt8sTWhCPopdfKfC71j5CKHAO9AI07JZBLqQZ1Ba6Uvfz0TlF1AoJprgTHOuSTUbsQfTfInOWZ
+	fkaEiJ5tFv7zryzxRSdfQFEzJ0a7r+Aj4X49lklWThc1Y73qjeS0qCms/czfc6UNsbjvZbl3Fcj
+	S4p2357jauedArLq7qjZq3Uif/Ionx5fzOPa/9sTsIJdA/+BsZ8HzNoX06GdiC0O6JxGvz8J802
+	mvz0lH1biQnCy/KMuKclVnmNNJesii6h2YSHlsTX9P6P9PM+sEEZNnQfjgZf6rHHrT72fqNxmcg
+	lORe8Btuw61qZz2MUkCHMTGBdFKaULA+HD2NHKINM2JY=
+X-Received: by 2002:a05:6000:1ac5:b0:4ef:f627:8c5b with SMTP id ffacd0b85a97d-4f00dfeb135mr9860872f8f.22.1798013874009;
+        Wed, 23 Dec 2026 00:17:54 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm9710939f8f.41.2026.12.23.00.17.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:17:53 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
 To: fstests@vger.kernel.org
-Cc: ebiggers@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	fsverity@lists.linux.dev
-Subject: [PATCH v2] generic/574: test mixed sparse-hole fs-verity reads
-Date: Wed, 23 Dec 2026 07:03:43 +0000
-Message-Id: <20261223070343.728073-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Zorro Lang <zlang@kernel.org>,
+	Anand Jain <asj@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>
+Subject: [PATCH fstests] btrfs: test resuming an interrupted device replace
+Date: Wed, 23 Dec 2026 09:17:52 +0100
+Message-ID: <20261223080000.362001-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -62,94 +97,142 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fz5PcitrzYHnQw--.4125S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXFW3WF1UZw4xJF15XF4UXFb_yoW5Cr4Upa
-	s2kr1Fkrn7G3W2qay3Cr18Xrn8Gw4kWF1jvr97Z343ArykJrZ7Gw1kKry5WFWjgwsrZrsa
-	vF4kKFWxKr18ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjuWLUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q9VY2srck-kBgAA3X
 
-Extend generic/574 with mixed sparse-hole layouts. Read a hole between
-mapped filesystem blocks and a tail hole after a mapped prefix, and corrupt
-the corresponding Merkle leaf so both paths must report EIO.
+Interrupt a slow device replace with a remount to read-only while it copies
+a data chunk, and let the next mount resume it. Then read the data back from
+the new device only.
 
-Lay out the holes at filesystem block boundaries and use FSV_BLOCK_SIZE for
-the Merkle tree. This lets the common helper select a supported verity block
-size and allows an external MKFS_OPTIONS value to test 1 KiB ext4 blocks.
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+On an unfixed kernel the resumed replace skips the rest of that chunk. This
+is fixed by the following kernel patch:
 
+  btrfs: dev-replace: only advance the cursor after a complete chunk
+
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
-Changes in v2:
-- Remove the ext4/page-size gate and test-local 1 KiB mkfs override.
-- Use filesystem block boundaries for the sparse layout and FSV_BLOCK_SIZE
-  for the Merkle tree.
+ tests/btrfs/362     | 104 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/362.out |   2 +
+ 2 files changed, 106 insertions(+)
+ create mode 100755 tests/btrfs/362
+ create mode 100644 tests/btrfs/362.out
 
-Tested: bash -n tests/generic/574 passed. The corresponding 1 KiB ext4
-tail-hole and interior-hole cases returned EIO in the patched-kernel QEMU run.
-
- tests/generic/574 | 44 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
-
-diff --git a/tests/generic/574 b/tests/generic/574
-index ebe081e..44ef497 100755
---- a/tests/generic/574
-+++ b/tests/generic/574
-@@ -191,6 +191,47 @@ test_block_size()
- 	corruption_test $block_size 200000 100 10 true true
- }
- 
-+mixed_sparse_hole_test()
+diff --git a/tests/btrfs/362 b/tests/btrfs/362
+new file mode 100755
+index 00000000..26e3fa99
+--- /dev/null
++++ b/tests/btrfs/362
+@@ -0,0 +1,104 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
++#
++# FS QA Test 362
++#
++# Test that a device replace that got interrupted by a read-only remount in the
++# middle of a chunk copies all the data after it is resumed at the next mount.
++# Verify that by reading the data from the new device only.
++#
++. ./common/preamble
++_begin_fstest auto quick raid remount replace volume
++
++_cleanup()
 +{
-+	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
-+	local verity_block_size=$FSV_BLOCK_SIZE
-+	local file_len=$((fs_block_size * 4))
-+	local hole_block=1
-+	local hash_size
-+	local hash_offset
-+	local digest
-+	local layout
-+
-+	for layout in tail interior; do
-+		rm -rf "${SCRATCH_MNT:?}"/*
-+		echo "Testing $layout hole verification" >> "$seqres.full"
-+		truncate -s $file_len "$fsv_orig_file"
-+		dd if=/dev/zero of="$fsv_orig_file" bs=$fs_block_size count=1 \
-+			seek=0 conv=notrunc status=none
-+		if [[ $layout == interior ]]; then
-+			dd if=/dev/zero of="$fsv_orig_file" bs=$fs_block_size count=1 \
-+				seek=2 conv=notrunc status=none
-+		fi
-+		cp "$fsv_orig_file" "$fsv_file"
-+		_fsv_enable "$fsv_file" --block-size=$verity_block_size
-+		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
-+		hash_size=$((${#digest} / 2))
-+		hash_offset=$((hole_block * fs_block_size / verity_block_size *
-+			    hash_size))
-+
-+		# Corrupt only the Merkle leaf entry for the hole at block 1.
-+		printf X | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
-+			$hash_offset
-+		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
-+			status=none of=/dev/null 2>$tmp.err; then
-+			echo "Unexpectedly read corrupted $layout hole"
-+		elif ! grep -q 'Input/output error' "$tmp.err"; then
-+			echo "Wrong error reading corrupted $layout hole:"
-+			cat "$tmp.err"
-+		fi
-+	done
++	cd /
++	if [ -n "$replace_pid" ]; then
++		echo 0 > $speed_max
++		# Without a running replace the cancel does nothing.
++		kill $replace_pid &> /dev/null
++		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
++		wait $replace_pid &> /dev/null
++	fi
++	rm -r -f $tmp.*
 +}
 +
- # Always test FSV_BLOCK_SIZE.  Also test some other block sizes if they happen
- # to be supported.
- _fsv_scratch_begin_subtest "Testing block_size=FSV_BLOCK_SIZE"
-@@ -207,6 +248,9 @@ for block_size in 1024 4096 16384 65536; do
- 	test_block_size $block_size
- done
- 
-+_fsv_scratch_begin_subtest "Testing mixed sparse-hole reads"
-+mixed_sparse_hole_test
++. ./common/filter
 +
- # success, all done
- status=0
- exit
++_require_scratch_dev_pool 3
++_require_scratch_dev_pool_equal_size
++# No check of the scratch device, its superblock is wiped in the end.
++_require_scratch_size_nocheck $((4 * 1024 * 1024))
++_require_non_zoned_device "$SCRATCH_DEV"	# no falloc on zoned devices
++_require_xfs_io_command "falloc"
++_require_btrfs_command inspect-internal dump-tree
++_require_command "$WIPEFS_PROG" wipefs
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: dev-replace: only advance the cursor after a complete chunk"
++
++_scratch_dev_pool_get 2
++_spare_dev_get
++dev1=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $1 }')
++dev2=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $2 }')
++
++_scratch_pool_mkfs "-m raid1 -d raid1" >> $seqres.full 2>&1 || _fail "mkfs failed"
++# With async discard unused block groups are not deleted by the remount.
++_scratch_mount -o nodiscard
++
++speed_max=/sys/fs/btrfs/$(_btrfs_get_fsid $SCRATCH_MNT)/devinfo/2/scrub_speed_max
++[ -f $speed_max ] || _notrun "kernel can not limit the speed of a replace"
++
++$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 200M" $SCRATCH_MNT/data >> $seqres.full
++sync
++# More than two data chunks, so that at least one contains nothing else.
++$XFS_IO_PROG -f -c "falloc 0 2500M" $SCRATCH_MNT/prealloc
++sync
++md5sum $SCRATCH_MNT/data > $tmp.md5
++
++# The copy of the data needs 20 seconds, interrupt it after 3 seconds.
++echo 10M > $speed_max
++$BTRFS_UTIL_PROG replace start -B -f 2 $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 &
++replace_pid=$!
++# It may trim the new device first, wait until it really copies or gave up.
++while kill -0 $replace_pid 2> /dev/null; do
++	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "% done" && break
++	sleep 0.1
++done
++sleep 3
++kill -0 $replace_pid 2> /dev/null || _fail "replace did not start"
++
++# Leave unused block groups behind. The remount deletes them, stops the replace
++# and then commits the transaction, which also writes the replace item.
++rm $SCRATCH_MNT/prealloc
++_scratch_remount ro,nodiscard || _fail "remount failed"
++wait $replace_pid
++unset replace_pid
++# The limit survives the unmount and would slow down the resumed replace.
++echo 0 > $speed_max
++_scratch_unmount
++
++$BTRFS_UTIL_PROG inspect-internal dump-tree -t dev $dev1 | \
++	grep -A 5 "DEV_REPLACE" > $tmp.item
++cat $tmp.item >> $seqres.full
++grep -q "state SUSPENDED" $tmp.item || \
++	_notrun "the interrupted replace was not written to the replace item"
++
++# The mount resumes the replace, the status command waits until it is done.
++_scratch_mount
++$BTRFS_UTIL_PROG replace status $SCRATCH_MNT >> $seqres.full
++$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "finished" || \
++	_fail "resumed replace did not finish"
++_scratch_unmount
++
++# Read the data from the new device.
++$WIPEFS_PROG -a $dev1 $dev2 >> $seqres.full 2>&1
++_mount -o degraded $SPARE_DEV $SCRATCH_MNT
++md5sum -c --quiet $tmp.md5
++
++_spare_dev_put
++_scratch_dev_pool_put
++
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/btrfs/362.out b/tests/btrfs/362.out
+new file mode 100644
+index 00000000..0ff40905
+--- /dev/null
++++ b/tests/btrfs/362.out
+@@ -0,0 +1,2 @@
++QA output created by 362
++Silence is golden
+-- 
+2.98.0
 
