@@ -1,78 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798083695;
-	b=pvB8+FyFho3rxZ0xyPBAw6yqhVeomcP61+8FQRCYuwWX5ecY9ezI2qGseP6uEb0tRHOr
-	 TTPJ4aKuh/2VP9YDEsa9K5QNeWIWnRckTXZ2+d4G6veEdwn6H+lMZvWyIXhcypRavLQig
-	 yS5GLi9kXLEIPmRiI8EVcyibUkDbNYRFRlSrkZv0Pb9qmhXrN/fPRFl8xpGOzTXnCdKEM
-	 vd7XUc/4N7oreqTCyqnv009RLYL2kveE53xoDhgQRhvR73QPyFiqc3vpNU7xRKSC/49gf
-	 ffP9cQsqHE8GFFjM3KW07szqZ9knXEVSLjiNfYaVaEcqXWmqLJFscA5JO2jvkaaA6pQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083695;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SS1asWbMx5C+5GM5Qj9S0hoh1kXWCAtspMvq0YMNYY0=;
-	b=YhBAd0md3Z2zzMbIipO2uViV6MNhrK/yK0/DpW73AxjolgWKte711jJ0+4qJEat/HoQ0
-	 dMoO2EEvmI+3DNfM5A0dfPFxNcw3r2b02lp5+OFdsj1CU1HZP+kp1L5XJAf+TdqbuBm2N
-	 Ba10PGlidDYP6hzgwnSdTLw4RpRf76a4WzEhqjWFTlWMw0zlHsRKCmozk91o/WRJ6uxfS
-	 sDC0aeubjh0WiFvTtP6CTPPgMELFwr3H0ZnemI7KuncCyFUeJpAD1wQYLpucrzRaz4e6b
-	 alpaLxwSPiunlLVHmSzbFr9Pm0izOndopCAr00/Fcb+c14rOrZIl1vBAS+r0+M77scw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9dPCg1z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997D5606A333;
-	Thu, 24 Dec 2026 03:41:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9dPCg1z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798083694;
-	b=WJslYBI/zNbUNyDXPjarT5fBrLqrtlrCZ5GrLjgyTZbQp1c4ebb4fri+uUG2mOpWF6Lr
-	 qZ1hTqq1w/Z951s7i4Xa/STejz/ju3FWzkTQoEzBI6BfL6g2KgIyrwAwwABqLp+5PGA2G
-	 ns63y+YQdqmkxIxCzUthMH0PHnGwEvhDlWTq/Pi+rZLy5FjGM0yy4K+KJoLV5qDyffmm/
-	 6XUDK4ENv4j6zs2E0gvCPbCzdcPv+HOEStSi1IvnoKzIgrPCHYPIK1Kc3qhoV48qrxzod
-	 5rm8+Qyu4NYOUVx3cVm0pj3s35KXqYNKMwt1UU2k3IWXMcURKw2kSxesAsk+UGobBUA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798083694;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=SS1asWbMx5C+5GM5Qj9S0hoh1kXWCAtspMvq0YMNYY0=;
-	b=VHlVXb5rEQ2khazjMDJVK6YU3UGR32s8mig9dRUht6/uMy1g4wm4XMcC1ltuHe7rigH6
-	 Q4B+lbAErPDrnbQlIPiRB8Y3r9QwvKZidc4/OJJvpbBOV6SKoggCGOU2jfeH3HoOwf2RC
-	 wIXtGnoEZ5AGz4j2D8wvYfD5DXypDg9dCWxPj+lV19CwyZG0WGPmhZomw8JRmnwvaO4MG
-	 xZUTTDOCCKA+RsGYGM/ZLNWx5mHaCsZI2LnqL487hVvTxRstPQSRaGJqpJRCujulqEgsZ
-	 QYbEWIFIh5jhKRX3e0KMg4Zqq1X2CB6vpKTYX+WJX7lFgbB4VobP3RcwGG5cXW8eVUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798106873;
+	b=yCkijs7MEwOq3cJrK99yRwEsrrzoHzzyZBXDwR4nF0CMoC6ERF1I9wWdOdgwTW3qq7yK
+	 9/cv+cV8g3CfQa514HtV2AFC6mz/OiG6kf7lk9euKIu2eS80ZBTCps8o679ozzVEknoPr
+	 dHFco98kQowSniHhOR9QeEVDm91rluCnto4hIW0AH6YWgGdUjyf/b4SYyGy+nRvpLV1mP
+	 mnPFss3Q/d2Ph0AuWhJPhK8Kw64qYxtf0w4uYX12Kj5Xba8ALSDD2NOHTYStUoI1t4O+f
+	 qLUVJ41ZoaU/FRnaylFczWQ2wAFNk2bEYn4Td1FLA8vYoqxFd30Xyz/YKJ9ziWw4c+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4UOJVYPHrpIZYA6bfH10ZLc1TQ9YjFUnZ46MNI7ostA=;
+	b=Mem2QtSb1TsWHuDcqvIyUmKfgC1SAB04TuaOLNlQmMiLBt5yJilU3ShpCjWwJS++WZEz
+	 Esjsj0BcojuCGupHHGBP/i+vTuHFgl3l/+mffeQvEo62oMsrzvYklcErPBxzzkLJ/JV76
+	 +t0bY9cCGLbZ+8pR/ql6TdNtw1cFBNr2+adr3utUQRlmcXdup2j+sxljqjDdLtRouaHRk
+	 XEahyc1tu8dIRbfkUZMrbjv38q1fvYw8NvTwbBFGmH0hykVslUnr0SbmH0gOScsPyxIsT
+	 o2GIA2ULJ5y+QWzpql3ZZ8asvbcDE6G6FHcaGCgt8hOuNXiq9ACuArrD0A3ni20LPPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL2BsShb;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 579AA1F000DB;
-	Thu, 24 Dec 2026 03:41:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083694;
-	bh=SS1asWbMx5C+5GM5Qj9S0hoh1kXWCAtspMvq0YMNYY0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=E9dPCg1zwgtupir3Ph2uA8FxOrwN4T+F2/m+UEMVMKPqxxhGfr2AjAyoi3rYR23u/
-	 jIRln9iZB4lg2GGdDFWY7ynG5Ac5c+foteCecPMN1Ml5c7cCgkL06BJ6UTwshz5//G
-	 BnxpweygU4l+lZz79TC0eC2c6u7n9bLHp55EXohp60eGX48DoNfIb5mjebNRCJd3e/
-	 rEZ4/U/qWLH771qZgDwrEkLB0l8DVhkLA+a+XKXL4YrywZPRoJ5PCNotNaL67Ldpkp
-	 4jTwM1GrjdzkQ4Ps1B6uDX32BqQrdsE3ULFpLYIA0voyEjkT4GwSKWO3w7hTVsT/00
-	 za234VyzSXZXg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A961457329;
-	Thu, 24 Dec 2026 03:41:33 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 12:41:33 +0900
-Subject: [PATCH] generic: test fsync after a freeze and thaw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1D0606A31F
+	for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 10:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL2BsShb
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23732365e9.2
+        for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 02:07:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798106871; x=1798711671; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4UOJVYPHrpIZYA6bfH10ZLc1TQ9YjFUnZ46MNI7ostA=;
+        b=GL2BsShbXO6k6on82V/M20001BHi09hpdwJMr1Z4Rd56rATprNgXQqzGFzlcTyBoJ8
+         vqdzZ6g8neZ4xrGansiolblFDNc1Jccv8nLeyGHR5Bx5mELskd93PrgZ+05pQguW1B4g
+         p2HhPSiOD1BCzxTRLEdLWCwtiVUO+qtu6xe6K5vabDZDBWyBB0GHSxpSQthz4jABnilr
+         QYsmGSkswW/J+xGMdBIyutG27vWNIAXSu74OcWxLhKZ2wpU+aMtV2etYBP/9FAVGnfe2
+         Q37tEvXowI6YOrsgmbKcU+5aIhBxDyOzTabIQ0buD+lJv0fUUcHcwTtKaLqCVNBScdTB
+         hXiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798106871; x=1798711671;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4UOJVYPHrpIZYA6bfH10ZLc1TQ9YjFUnZ46MNI7ostA=;
+        b=f/gXTDL/DBWIw7RtjtbRQ80Pkmvpu5q8MigRhVyAtbFd+a7SxVptAYp8Q0P+zeVuNc
+         GjXWLmFhmOsUVkGv3nHKj3MjfAcojCLqf2Gx8zmAQdJBDNBwIurmbgL/rV7Niil6VLvk
+         V04V1vt6LHFWOaqTINETzQER4kefS5IdI21MILIYz7kKEWtDhMg7O3zkaK4w2fFooehc
+         3pkULuaKANXopkabXQ/cF4Tm5DP3WxOQaqqtIr8ZFgBEj9jlF4O3Hp/EjLy4XOd9QtpE
+         +fyY8XXJDdhiAgqAiTlbTQ4KBQtDXlgGSjaWtytxXaOr1ee3xw++dcrmKO5yEAueR2Vc
+         pp9Q==
+X-Gm-Message-State: AB4q+uGAXoclfOL+sogu8VFmCj995orNedRItuQ6GhQAjdPNNGKRXv5v
+	AalrsHOzCoJ+GRbV57bCaV2TLougYmGsfrB8oz9n/S1df56l+9E/S11D/022AXjH
+X-Gm-Gg: AZFdTZe9/BS5XXEFBCHXh+Jcp6U8tRipOkhudk1KPsEG/cioj9EyVQtAj8TSXsPMtW3
+	GW/HoFUuRcrpsulM2PXPyr2UPPppS03JTkQwmgw78by9mQ232uQIpIA706YE5aPZo3CZNyVKblO
+	g9ViXAAEB+CK2ox0H7RNqsHl+HpPYQcuzhQ8HU9pZWdbhs/l74PLxr0qC835ydx8aM5ql0SIqm/
+	Jrb30dguSlWR/ZJctchfpEtLyNWdinRHbhjQPe11ueh9Mcm5x5qiuzaSKY4C07g5zg1EUgaw5Yt
+	A0h1b6V/Q0uAvu4pRjXURCPVo+/mF40IjCnxeXQ9sjf+R97chDmHzWf1z532B/58S9+hEOv7fIf
+	r30as/e9ssVUoAi0x9HfVnOSpPf8/zZqyFRceJwMYfIg8zmYpN5qeZpRaDF5IJN6BEbvSEWVlrh
+	15DwLd6Y7pfnYP1/5UOqPzyPcDkLlbXVCdPkim9BRvMid71WMOT/HUKtsd/3or5LuIukJnPJbjd
+	Vc395/Wrwd+6seHGrbLoc3z0hP5N6nJFTOSTiS8wp2GlMT1XtpM3dgVuDSwTh3CduW7NO3HWdUK
+	TAR8Mi/mdjXEzzLf//o2RrOdib7HwzfbAGOCUh+zb1Ja6IqYILN3Ju6WNGsFNQstgK3weuP2pbS
+	AlKp+/HpKjP82H/Xl4uPxPs2H3+Xw1IB0FrLbA56Z9Q==
+X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr104454335e9.19.1798106871533;
+        Thu, 24 Dec 2026 02:07:51 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db19:9600:ee97:63eb:5889:7703])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm374226815e9.1.2026.12.24.02.07.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:07:51 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Zorro Lang <zlang@kernel.org>,
+	Anand Jain <asj@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>
+Subject: [PATCH fstests 0/2] btrfs: test RAID read repair and degraded RAID5 reads
+Date: Thu, 24 Dec 2026 11:07:48 +0100
+Message-ID: <20261224100750.564578-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -82,125 +96,28 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-fsync-after-thaw-v1-1-9453be44347b@samsung.com>
-X-B4-Tracking: v=1; b=H4sIAG2ULGsC/x3MTQqAIBBA4avIrBtIy4iuEi3ExpqNhUo/iHdPW
- n6L9zJECkwRJpEh0MWRD18hGwF2N34j5LUaVKsGqVSPLr7eonGJAqbd3Gi17Vs3at2NEmp2BnL
- 8/Mt5KeUDkOUJFWIAAAA=
-To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
-Cc: linux-ext4@vger.kernel.org, Jan Kara <jack@suse.cz>, 
- Zhang Yi <yi.zhang@huawei.com>, pdaejun@gmail.com, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798083693; l=3040;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=XRBxI440urbL92kQ2EB6U2805WjseaLT6lh9THtn8Lw=;
- b=imC6qLTZe5ToPCZn61H1/F2OriDeMgAMPsrLp5rVkOFGm+KsiJu1Y1VrufFni+7WBiCyTTnJr
- rBC0VAHt4e5Dg3kIoAOG/13vGWHBGuo1UNJGSUSKCHemc1uJ6cIKMro
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+Both tests fail on an unfixed kernel. The fixes are in this kernel series,
+patch 3 for btrfs/369 and patch 2 for btrfs/370:
 
-Freezing ext4 empties the journal. With -O fast_commit, data fsynced
-right after the thaw was then lost in a crash, because recovery ignored
-the fast commit. Commit 543341eba8f4 ("jbd2: don't start a fast commit
-while the journal is marked empty") fixed it.
+  [PATCH v3 0/4] btrfs: raid56: read less for rebuilds
+  https://lore.kernel.org/linux-btrfs/20261224100735.564359-1-caberliner@gmail.com/
 
-Check that data fsynced right after a thaw survives a shutdown.
+Christoph Berliner (2):
+  btrfs: test read repair with a different bad block on each mirror
+  btrfs: test degraded RAID5 read with a bad block on another device
 
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-The test fails on ext4 with -O fast_commit without the fix and passes
-with it. It also passes on ext4 without fast_commit, xfs, btrfs and
-f2fs.
----
- tests/generic/821     | 54 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/821.out |  4 ++++
- 2 files changed, 58 insertions(+)
+ tests/btrfs/369     | 103 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/369.out |   2 +
+ tests/btrfs/370     |  83 +++++++++++++++++++++++++++++++++++
+ tests/btrfs/370.out |   2 +
+ 4 files changed, 190 insertions(+)
+ create mode 100755 tests/btrfs/369
+ create mode 100644 tests/btrfs/369.out
+ create mode 100755 tests/btrfs/370
+ create mode 100644 tests/btrfs/370.out
 
-diff --git a/tests/generic/821 b/tests/generic/821
-new file mode 100755
-index 0000000..e110780
---- /dev/null
-+++ b/tests/generic/821
-@@ -0,0 +1,54 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Samsung Electronics Co., Ltd. All Rights Reserved.
-+#
-+# FS QA Test No. 821
-+#
-+# Freezing a file system writes everything back, and the journal may be
-+# emptied on the way. Check that data written and fsynced right after the
-+# thaw is still there after a shutdown. ext4 with fast commits lost it, as a
-+# fast commit right after a journal flush was not replayed. The ext4 bug needs
-+# -O fast_commit in MKFS_OPTIONS.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick freeze shutdown log
-+
-+# Override the default cleanup function.
-+_cleanup()
-+{
-+	cd /
-+	xfs_freeze -u $SCRATCH_MNT 2>/dev/null
-+	rm -r -f $tmp.*
-+}
-+
-+. ./common/filter
-+
-+_fixed_by_fs_commit ext4 543341eba8f4 \
-+	"jbd2: don't start a fast commit while the journal is marked empty"
-+
-+_require_scratch
-+_require_freeze
-+_require_xfs_io_shutdown
-+
-+_scratch_mkfs >> $seqres.full 2>&1
-+_require_metadata_journaling $SCRATCH_DEV
-+_scratch_mount
-+
-+# Create the file before the freeze. ext4 refuses fast commits until a full
-+# journal commit has been done since the mount, and this gives the freeze
-+# something to commit.
-+echo old > $SCRATCH_MNT/a
-+
-+xfs_freeze -f $SCRATCH_MNT || _fail "failed to freeze"
-+xfs_freeze -u $SCRATCH_MNT || _fail "failed to thaw"
-+
-+# Shut down in the same process, to leave little time for a full journal commit,
-+# which would hide the loss.
-+$XFS_IO_PROG -x -c "pwrite -S 0xab 0 64k" -c "fsync" -c "shutdown" \
-+	$SCRATCH_MNT/a | _filter_xfs_io
-+_scratch_cycle_mount
-+
-+md5sum $SCRATCH_MNT/a | _filter_scratch
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/generic/821.out b/tests/generic/821.out
-new file mode 100644
-index 0000000..49e9dbc
---- /dev/null
-+++ b/tests/generic/821.out
-@@ -0,0 +1,4 @@
-+QA output created by 821
-+wrote 65536/65536 bytes at offset 0
-+XXX Bytes, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
-+b6936734ef093dabc4e17f0c29fa4718  SCRATCH_MNT/a
-
----
-base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
-change-id: 20261224-fsync-after-thaw-c5c40f855381
-
-Best regards,
 -- 
-Daejun Park <daejun7.park@samsung.com>
-
+2.98.0
 
