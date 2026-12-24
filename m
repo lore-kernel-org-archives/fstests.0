@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119046;
-	b=uK1bYTEw7QpSt1iFU0otfD0P62/sY5EjbfZBmongeZTS5A7cXoPwxUorSmVbQpCI5IAp
-	 ZiomjFP+RUi8qoBrGWyAwc8cYWhWAI6AvbSGPN8b4ee98sPwPx8e3JsJN2XSnJ+Bf1XKL
-	 DqOISbdwMwz5vZpN5Bqdx8vn2ujDsZP3xmZnOk/HbkcIS3cOJhnVY8BBTIuShTst5Ahhc
-	 JU3P3VZyKcycn4X59uTSwL1noS6JRxgm7CikAv0mZ2R2TgFKY4JgMNSzeQMMkdZj0xEgj
-	 anKyIQc2XkSUM3MxKw8scpyO7uqYwp88yQX+nVOpCkEZQOT8B7yOaO/E5FN2GN8zeMg==
+	t=1798121089;
+	b=jFI0jsLTu2fHaYGYRqp/3BRixK9TEVS4rw7tskMCUH2xiX3+UQlHGsAh2FIPCPOITaYE
+	 03tEB16cCMOHkgSzJzODQLMW5QqvtYaxMKw87rDGFLb9KKwnTw4xQ/cO751IIAGMmOEeZ
+	 7f5a+NivKVd2NndVwgfr/74MDkbXZNfwvhz1Z/ziAQS1gXgqlqmzRo9PCvm5GAyFC3hGl
+	 Afs5Lp41pDGglI1qpoflyd3lPyfb3AJMselilZT/oJwB0d/oAU1H6xRyT2RWke6jeb9ef
+	 dVsT6fmUx59nwS5Hg2hY7GebTCIjAdaNa2grTQz8tftTevxjvh8V/Nx5D1VOo94OFCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=mX/lwk3+20HRmgm060jH5FbfyfvpOGuhuw6D52TAYB0=;
-	b=NWXxrJ2MxFIuv6l/ZqA9IHn5qWdEm4kNtVtLolDsy1cWh1TuhZQwp9QLTdesLSWVa2o2
-	 5McB43PvJ6GrYIU4B2RpZzuiPIJhjmiZSLKVA7VFGJBQ8qTssBZ008FzKS3n7yXUohhIK
-	 cNeYntZKKl3I1Pgyn5novqjckfX6PE/W4kn2kraXCDWBmD+dZbLQxAqwTaa5V7oM69kmh
-	 wHo+H022AliD0NdSWEUQSrLV+crQ/OqBmHvSJ4I0JHlJmy5tX96wPnOnnLMzpOnYpZ/49
-	 NQrnZzRZtrD3+4kMb3yFMMB7q9T+EIsooJe75QSmD/H97hX7QIRr3dkxjGsGsvgqmiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121089;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=21/wCmLHWxcGwyLaJG6jGnNKaJNjVYa/SrSOAWZrN7s=;
+	b=DrCxfAOCNmXLm7ce2t2rXlxXhoWM3whICKV8a/iv4MBdGZSFQC/cxvL1viEaLq80Ms1e
+	 jrc0fhcXFBaJOClmwLLauLyrNQoZlqfeXyNauLNpQgpN3dImJLFt0C+DCIZENF+uEFXnd
+	 GmWmioXwWAsZBES7bqAeq6d5mPg3brhi2jGEy46JkcVflM/r6+jSTzo0ukSqK2SwTl9Cl
+	 0uOYoHixWUs3c263T/MgRg/W+OBb181oR8F9ksoTGvlGXCQAw3Dwrjpolr2aqs8Y4uyPT
+	 ZalKymju5geOOBv8/dQb76AcHfiYfoif1/3ArsxmRNpSV/cuXfdVJ9CgHc4o3P3zYrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="crBqQW/d";
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=IcdwL1U1;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17B0606A321
-	for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 13:30:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17B0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1AF606A31A;
+	Thu, 24 Dec 2026 14:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE1AF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crBqQW/d
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so2982694a12.1
-        for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 05:30:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119044; x=1798723844; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mX/lwk3+20HRmgm060jH5FbfyfvpOGuhuw6D52TAYB0=;
-        b=crBqQW/dCGPD6gyJg4u4xgfQ4rWIE5I3t3w1v3VkAWcPmpPt+sxdKxoCzKWCz8uyXQ
-         ZHqbjkzVgV4UsgUVk4y72zo15L2ICcgXx+GhKvHJNnW2zwSAchJArrI3S9GzgenRrxNm
-         rMrnjgxtnVenJ6JKUFiz/eriyNRhHbnsKXiaaNpEiroLcUfhbA/jzx2D6mN7lg3R7Jbm
-         LDM0qZRv/NKGjpC+60aW1T/LDz4u6MnbXYgb9kNQ5WLOZCW6pxSelmteOLqEPKVAJVwR
-         hGj4vh2lMVS/by4i1aAZMfTieQFW2lpY7iUdlIMB4pVxJaD1ABvCCTSTjHAPOQrx8B8Y
-         TtpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119044; x=1798723844;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mX/lwk3+20HRmgm060jH5FbfyfvpOGuhuw6D52TAYB0=;
-        b=RErSvEmmYdEN/qeVv5/w84l5Nw5ge5t1Yg8USTbyIsoZSJjPrtjeqNqSNh+UflUaAv
-         WpMLEn9oyvK8VmiWJaq7manyK4fBi+khinLjT8CP1NaAXvBrT5MAylSsk0xqB3LVhUZA
-         JOJezqhLMK++ACFizv8UwWg4BmidLgdJwYZBNNCZZn3kvfzQfdmfboBA3OCmx87aZYMN
-         kCCd8Hc4Q46vh82oH6f1SHzBozg3g8HN6ncoldLl1IptMw0ubb3xs16ZG5fqWtroXMwp
-         1B0qeBjkiPuNMFHt1NfygCtC8sj4iz/6PCtiWVONb4hAZSA4etqaZbG59vKZey70aYX3
-         zKGQ==
-X-Gm-Message-State: AB4q+uEQRC2gCny1AIWWz4sg26SIxoPJIIAxQOQ0dQOG27+BWXltGeMf
-	vm6RHzf5XMZvanoCdsyK/pY0M1xFrGOksRhG4BFRvXzJ8zjClSZk3mlByo0VcW+0/8Y=
-X-Gm-Gg: AZFdTZdui2+y09+mxum3V1p7FUiUJGf5jDPnouN4L13jZfyh80oUQFMdDVpfXVp1pRb
-	UixXXZmlAqIDbEYOewBR2ViYKGMx1ydHwUgXgs9OCANKHi2VOWh4YinJyiiwDNBy1hhkHAqhakZ
-	eYfKyeO1Moa08ShVYdRlcEI8zbJ6xY5QnYAgxRqPT4e1Aut5e7rxoE5tF6H4cUdCB+fVqUjeqG4
-	nX7Rrp1N8rtHggMqf/1f6OYThDCPctCQ33ky3c/yDZkpza4ssrZf89WsUpjhJm2uXDL/ETTKtoP
-	cqXfsjlHpvCM1F/LJGpp4BuNB0DFXdkKq2O1cE70qzHfC+LwMtVhmxl/MzZxZvZ+SGjMPiMIpvh
-	HfU93UoBycpI/5ppG1Qn7dgWimw79Yv2H2XV3hzU7YmHa7DYKzSKmlES1DVMr9B0KhnC9tq7+sq
-	OWemmEyW6yaoaobNgP11UhKQQh/DVhxE05R9KclzNtvxnnoEhk5VU1Q4ljB/z1bpsXsjeK6mOL3
-	WgCPHGduSxsaVGp0PZRRXVJ9dJJN/RpluSfKb5OTmBrrg13zyw5OvgBAlkD1aQ0yVuIPNVOUCi/
-	+DGuqD+ojD7ofE8122KiEs/zHZFguM1BN8YXQcLXoWgs48P+s1LVy3amdxQ=
-X-Received: by 2002:a05:6402:4591:b0:6ca:5eae:fa6 with SMTP id 4fb4d7f45d1cf-6d2ff301400mr5001077a12.24.1798119044101;
-        Thu, 24 Dec 2026 05:30:44 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:799:3a1:9700:2307:de8e:a814:88ab])
-        by smtp.googlemail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm3497069a12.32.2026.12.24.05.30.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:30:42 -0800 (PST)
-Sender: Torstein Eide <torsteine@gmail.com>
-From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Thu, 24 Dec 2026 14:30:24 +0100
-Subject: [PATCH 6/6] btrfs: test writes during replace -r with a corrupt
- source
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=IcdwL1U1
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw9bY3gxWz8Xrr9;
+	Thu, 24 Dec 2026 22:04:41 +0800 (CST)
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jw9bQ3sTCz4xNt9;
+	Thu, 24 Dec 2026 22:04:34 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798121074;
+	bh=5LoT56hAdiisBbtpm3e+QH+rkpY3d60/wLoVUSdS6aA=;
+	h=Date:From:To:Cc:Subject;
+	b=IcdwL1U1Y81ee6bCT/N0CTJz2q/NcrM2xzIpvkh7Tc4vlJ4Z64ObUBIzK03z1mvHa
+	 Xt9RkIdd0k9NshBXJI6cO8qtkYcUL0ZA8+N2KBGOgHfcjmFgN3wgB1ZCGx8129hX3j
+	 1Lm8SFuAejWNtk63VA5izEgt3c3UOKX6SnuL6fyglqvEeqdOGvCNRuxVNFq6NZYeXx
+	 YmD/JcpNnUqk8M6lOcEZU5ShC//pEngw7tNEahgB6THbgiHF5dlJJXyyoYxpjjGziR
+	 tcFRZ6RVLR1RXSI1XnHahJhNkoUu5HhpaGP7vzezbTZMofjW9VzA32r+ACgzSMIm+S
+	 gJaW0EDhFC75A==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BOE4Xv9015769;
+	Thu, 24 Dec 2026 22:04:33 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 24 Dec 2026 22:04:36 +0800 (CST)
+X-Zmail-TransId: 2afa6b2d26748c6-8aebd
+X-Mailer: Zmail v1.0
+Message-ID: <20261224220436747C_h2XuUG52yHlZtXRwQEz@zte.com.cn>
+Date: Thu, 24 Dec 2026 22:04:36 +0800 (CST)
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -92,192 +75,159 @@ List-Subscribe: <mailto:fstests+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-btrfs-raid56-replace-tests-v1-6-297c2ded347d@gmail.com>
-References: <20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com>
-In-Reply-To: <20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
- Christoph Berliner <caberliner@gmail.com>, 
- Torstein Eide <torsteine+linux@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798119022; l=5331;
- i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=zg1Bvq0Qp4AWLD4ZJW2wOubr9itvFw96YOfLK8/+8DM=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
- +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QFTAiK2act8ZIKhaNsrK8+/No/yMpbDNY/pPgnbTMQy3OzyChJvWlkD5iypiHoC4caQApHYi5Tx
- uXIGPKYUYLQM=
-X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
- fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <fstests@vger.kernel.org>
+Cc: <linux-xfs@vger.kernel.org>, <hch@infradead.org>
+Subject: =?UTF-8?B?W1BBVENIIHYzXSB4ZnM6IHRlc3QgWEZTX0lPQ19GU0NPVU5UUyBmcmVlZGF0YSB1bmRlcmZsb3c=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BOE4Xv9015769
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Thu, 24 Dec 2026 22:04:41 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2D2679.000/4jw9bY3gxWz8Xrr9
 
-Test writes to a nocow file during "btrfs replace start -r" on RAID5 and
-RAID6, when the old device has silent corruption in that file. The replace
-rebuilds good data from P/Q, and a write to another data stripe must not
-copy the bad data from the old device over it.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-This currently passes, but fails with the following kernel patch, which
-fixes other cases of data loss. There is no fix for this case yet:
+xfs_ioc_fs_counts() computes freedata as the estimated free block count
+minus the number of blocks unavailable for allocation.  The subtraction
+is performed in unsigned arithmetic and wraps when the free block
+counter drops below the unavailable count, so the ioctl reports a value
+close to 2^64 instead of zero.
 
-  btrfs: raid56: write all data sectors to the dev-replace target
+Add a regression test that creates many small files on a 2 GiB
+filesystem, fills the remaining space, reserves all free space with
+XFS_IOC_SET_RESBLKS, deletes every other small file, and verifies that
+freedata returned by XFS_IOC_FSCOUNTS never exceeds the total number of
+filesystem blocks.
 
-Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- tests/btrfs/377     | 133 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/377.out |   2 +
- 2 files changed, 135 insertions(+)
+Changes in v3:
+- Require a non-realtime and non-zoned scratch configuration instead
+  of unsetting SCRATCH_RTDEV only in the test shell.
+- Leave the _scratch_mkfs_xfs failure check unchanged: the helper already
+  calls _notrun when mkfs fails.
 
-diff --git a/tests/btrfs/377 b/tests/btrfs/377
+v2: https://lore.kernel.org/all/20261223165852519--obfDowMzvaIg-tK_-7F@zte.com.cn/
+v1: https://lore.kernel.org/all/20261222200223643d0wSft9x0T5aOZbZIaRgd@zte.com.cn/
+
+I ran ./check xfs/843 with a 2 GiB scratch device on x86_64 QEMU/KVM
+with v2 of the test.  On an unfixed 7.4.0-rc5-next-20261204 kernel the
+test fails with:
+
+  freedata 18446744073709551578 exceeds filesystem blocks 521728
+
+With the XFS_IOC_FSCOUNTS clamp applied it passes.  v3 only adds the
+scratch configuration requirements above; the test body is unchanged.
+
+ tests/xfs/843     | 85 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/843.out |  2 ++
+ 2 files changed, 87 insertions(+)
+ create mode 100755 tests/xfs/843
+ create mode 100644 tests/xfs/843.out
+
+diff --git a/tests/xfs/843 b/tests/xfs/843
 new file mode 100755
-index 000000000000..7fd415009924
+index 0000000..491e366
 --- /dev/null
-+++ b/tests/btrfs/377
-@@ -0,0 +1,133 @@
++++ b/tests/xfs/843
+@@ -0,0 +1,85 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Torstein Eide.  All Rights Reserved.
++# Copyright (c) 2026 Shao Mingyin <shao.mingyin@zte.com.cn>
 +#
-+# FS QA Test 377
++# FS QA Test No. 843
 +#
-+# Test sub-stripe writes behind the copy position of "btrfs replace start -r" on
-+# RAID5/6, when the old device has silent corruption in a file without
-+# checksums. The replace rebuilds the file from P/Q, so the new device gets good
-+# data. A later write to another data stripe reads the bad data from the old
-+# device to calculate P/Q. It must not write it over the good data on the new
-+# device.
++# Test that XFS_IOC_FSCOUNTS does not report a wrapped freedata value.
++#
++# xfs_ioc_fs_counts() computes freedata as the estimated free block count
++# minus the number of blocks unavailable for allocation.  The subtraction is
++# performed in unsigned arithmetic and wraps when the free block counter drops
++# below the unavailable count.  A filesystem can enter that state by reserving
++# all free space with XFS_IOC_SET_RESBLKS and then freeing blocks: the freed
++# blocks refill the reserve pool while freespace btree growth increases the
++# unavailable count.
++#
++# The test fills a filesystem with many small files, reserves all free space,
++# deletes every other small file, and checks that freedata never exceeds the
++# total number of filesystem blocks.
 +#
 +. ./common/preamble
-+_begin_fstest auto replace raid volume
-+
-+_cleanup()
-+{
-+	cd /
-+	if [ -n "$replace_pid" ]; then
-+		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
-+		wait
-+	fi
-+	_scratch_unmount &> /dev/null
-+	_dmsetup_remove $delay_name
-+	rm -r -f $tmp.*
-+	_btrfs_rescan_devices
-+}
++_begin_fstest auto enospc
 +
 +. ./common/filter
 +
-+_require_xfs_io_command "falloc"
-+_require_command "$FILEFRAG_PROG" filefrag
-+_require_dm_target delay
-+_require_chattr C
-+_require_btrfs_command inspect-internal dump-tree
-+_require_scratch_dev_pool 5
-+_require_scratch_dev_pool_equal_size
-+# checked after each workload
-+_require_scratch_size_nocheck $((2 * 1024 * 1024))	# kB
-+_require_btrfs_raid_type raid5
-+_require_btrfs_raid_type raid6
-+_require_btrfs_fs_feature raid1c34
++_require_no_realtime
++_require_scratch_size $((2 * 1024 * 1024)) # 2 GiB in KiB
++_require_non_zoned_device $SCRATCH_DEV
++# resblks is an expert-mode command; _require_xfs_io_command probes "help"
++# without -x, so probe it directly.
++if $XFS_IO_PROG -x -c "help resblks" 2>&1 | grep -q "not found"; then
++	_notrun "xfs_io resblks support is missing"
++fi
++_require_xfs_io_command "statfs"
++_require_xfs_spaceman_command "prealloc"
 +
-+delay_name=delay-spare.$seq
-+delay_dev=/dev/mapper/$delay_name
-+dev_size=$((2 * 1024 * 1024 * 1024))
++# Use a 2 GiB filesystem with 4 AGs and 4 KiB blocks.  The requirements
++# above ensure that all allocations come from the data section.
++_scratch_mkfs_xfs -d size=2g,agcount=4 -b size=4096 >> $seqres.full 2>&1
++_scratch_mount
++_require_xfs_scratch_non_zoned
 +
-+# $1: data profile, $2: metadata profile, $3: number of devices
-+workload()
-+{
-+	local data=$1 meta=$2 ndevs=$3
-+	local file=$SCRATCH_MNT/nocow
-+	local i f src physical first len
++nr_files=3000
++for i in $(seq 0 $((nr_files - 1))); do
++	$XFS_IO_PROG -f -c "pwrite 0 64k" $SCRATCH_MNT/s$i >> $seqres.full 2>&1 || \
++		_fail "failed to create small file $i"
++done
 +
-+	_scratch_dev_pool_get $ndevs
-+	_spare_dev_get
-+	src=${SCRATCH_DEV_NAME[1]}
++# Fill the remaining space so that the reservation pins the free block
++# counter at the unavailable count.
++dd if=/dev/zero of=$SCRATCH_MNT/big bs=1M >> $seqres.full 2>&1
++[ -f $SCRATCH_MNT/big ] || _fail "failed to fill the filesystem"
++sync
 +
-+	_scratch_pool_mkfs -b $dev_size -d $data -m $meta \
-+		>> $seqres.full 2>&1 || _fail "mkfs failed"
-+	_scratch_mount
++# Reserve far more blocks than are free.
++_scratch_resvblks 100000000 >> $seqres.full 2>&1 || _fail "resblks failed"
 +
-+	touch $file
-+	$CHATTR_PROG +C $file
-+	$XFS_IO_PROG -c "pwrite -q -i /dev/urandom -b 1M 0 32M" $file || \
-+		_fail "write failed"
-+	_scratch_sync
-+	cp $file $tmp.good
-+	# The data to copy goes to the second data chunk.
-+	physical=$(_btrfs_fill_first_data_chunk)
-+	[ -n "$physical" ] || _fail "no second data chunk"
-+	$XFS_IO_PROG -f -c "pwrite -q -i /dev/urandom -b 1M 0 96M" \
-+		$SCRATCH_MNT/fill || _fail "write failed"
-+	rm $SCRATCH_MNT/pad*
-+	_scratch_sync
-+	read -r first len _ < <(_btrfs_get_raid56_data_chunks 2)
-+	_scratch_unmount
++# Free every other small file.  The freed blocks refill the reserve pool while
++# the freespace btrees grow, increasing the unavailable block count without
++# increasing the free block counter.
++for i in $(seq 0 2 $((nr_files - 1))); do
++	rm -f $SCRATCH_MNT/s$i
++done
++sync
 +
-+	# Corrupt all of the first data chunk on devid 2.
-+	$XFS_IO_PROG -d -c "pwrite -q -i /dev/urandom -b 1M $first $len" $src || \
-+		_fail "write to $src failed"
-+	_scratch_mount
-+	$FILEFRAG_PROG -v $file >> $seqres.full
++# Flush pending inodegc work so that all freed extents have updated the
++# freespace btrees before we read the block counters.
++$XFS_SPACEMAN_PROG -c "prealloc -s" $SCRATCH_MNT >> $seqres.full 2>&1 || \
++	_fail "failed to flush inodegc"
 +
-+	# scrub_speed_max does not slow down "replace -r".
-+	_dmsetup_create $delay_name --table \
-+		"0 $(blockdev --getsz $SPARE_DEV) delay $SPARE_DEV 0 0 $SPARE_DEV 0 40" || \
-+		_fail "dmsetup failed"
-+	$BTRFS_UTIL_PROG replace start -B -f -r 2 $delay_dev $SCRATCH_MNT \
-+		>> $seqres.full 2>&1 &
-+	replace_pid=$!
-+	if ! _btrfs_wait_replace_offset $replace_pid $physical $dev_size; then
-+		wait $replace_pid || _fail "replace failed"
-+		_notrun "replace finished before the writes"
-+	fi
++freedata=$(_xfs_statfs_field $SCRATCH_MNT counts.freedata)
++f_blocks=$(_xfs_statfs_field $SCRATCH_MNT statfs.f_blocks)
++[ -n "$freedata" ] || _fail "could not read counts.freedata"
++[ -n "$f_blocks" ] || _fail "could not read statfs.f_blocks"
++echo "freedata=$freedata f_blocks=$f_blocks" >> $seqres.full
 +
-+	# The first data chunk is copied. Write one block in every second data
-+	# stripe.
-+	for f in $file $tmp.good; do
-+		for ((i = 0; i < 256; i++)); do
-+			echo "pwrite -q $((i * 128 + 8))K 4K"
-+		done | $XFS_IO_PROG $f || _fail "write failed"
-+	done
-+	$XFS_IO_PROG -c fsync $file || _fail "fsync failed"
-+	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT > $tmp.status
-+	cat $tmp.status >> $seqres.full
-+	# A kernel can also avoid the problem with a write to a new place.
-+	$FILEFRAG_PROG -v $file >> $seqres.full
-+	if ! grep -q "% done" $tmp.status; then
-+		wait $replace_pid || _fail "replace failed"
-+		_notrun "replace finished before the writes"
-+	fi
-+	wait $replace_pid || _fail "replace failed"
-+	replace_pid=
-+
-+	_scratch_unmount
-+	_dmsetup_remove $delay_name
-+	_btrfs_rescan_devices
-+	_scratch_mount
-+	cmp $tmp.good $file >> $seqres.full 2>&1 || \
-+		_fail "$data: wrong data after the replace"
-+	_scratch_unmount
-+	_check_scratch_fs
-+	_spare_dev_put
-+	_scratch_dev_pool_put
-+}
-+
-+workload raid5 raid1 3
-+workload raid6 raid1c3 4
++# freedata can never exceed the total number of filesystem blocks.
++if [ "$($AWK_PROG -v f="$freedata" -v b="$f_blocks" \
++	'BEGIN { print (f > b) ? 1 : 0 }')" -eq 1 ]; then
++	echo "freedata $freedata exceeds filesystem blocks $f_blocks"
++fi
 +
 +echo "Silence is golden"
-+_exit 0
-diff --git a/tests/btrfs/377.out b/tests/btrfs/377.out
++status=0
++exit
+diff --git a/tests/xfs/843.out b/tests/xfs/843.out
 new file mode 100644
-index 000000000000..d14a51268998
+index 0000000..87c1350
 --- /dev/null
-+++ b/tests/btrfs/377.out
++++ b/tests/xfs/843.out
 @@ -0,0 +1,2 @@
-+QA output created by 377
++QA output created by 843
 +Silence is golden
-
 -- 
-2.53.0
-
+2.27.0
