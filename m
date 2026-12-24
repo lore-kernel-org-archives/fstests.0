@@ -1,51 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145120;
-	b=i9edLl+5yjEIwDlfHH4+MqDsTeonzlfQPd0gZCCcWKFcv2sdBZeCtjmjUzdnvWiWBlh8
-	 FhLdZNyQ7ruNSw6Y0e9Rhccj/v/JWosult7ySlsencvCFC2tOpCK4W/jjJI4hNiGeJPeC
-	 Gua8btYLnET2MfHZKUyI+fj0JKOq2eBqLI8mOQ8tjPoqsotZnkLJdui8kFN98qXuc7FId
-	 uH9YrMqTIINt8PxcAdHAPnn0rGSxcAFlroaPAphXji2hjAKR7Zl+97OPqBUbvXQMBuJFT
-	 qA1nawaLTqSIV2mSRqPsClnOpSkZyc8R67skDRDYHjgTBnfKdUYkFUCzGsLxECVdyXQ==
+	t=1798147698;
+	b=uXnnnl8E9y/aWD4mdcPaWWnVGbXpop0l4+VJWRr3wGYFTxvT5AV16xqd4E1EsrpU2EQ7
+	 BQl82Ek5YOdZJMtEE0alx4Du/E9bB37h7mwBRVUDTGOYmY+YLyqUsM8cZTyawkpRLFPcF
+	 w+QEzXIjVLyDhPC6Xpr+NJHj3l/5Tnhc5md4RlMkvdBS5t6BMSR0a9Qz2qLZHZdE46srP
+	 t7nB6To2VqJahQsfsu3DfsfHo9s7x4C+H/mVKHuKtwEkfQXezBD/mhPp0VKNwWine1NBM
+	 oWFZV4FmnAIPvHRlvbdxdETXUVoAd9CmcCDVCAdBJBmu5nH2vEievoWznawxvOYrN9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145120;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m1ez6PEgWWVpCkswe/m7RWe3uZ/v6YigD7a15yulrg4=;
-	b=SZLcbUygL/flCGYWYSZZlT6Y+fsywVwfV5LjDcYI3QWDxszo2Z6GDmJGcL0DUPpG0CBD
-	 A3MnVseFrCu/w0GVtx0xcejw6GtT6DdZ7bg08w1W0EaZ73/cl7SP89KiVC7peXrYjGWMk
-	 6G7VxCODYQ887sZdgzuaGZFMG0YgpjwggUHFUNU9RfXUG8FiNVVo5Vv7Vj28vRuswC9CD
-	 QCj5AvlGgK2GHp9vqZNpql0npGQZTrtAF+U5+byh5NQjrbXk23ijwvf9bEqQM2DaBRun1
-	 DIx19xDbD66BEfPaqqzKiDh54QNg69H75MYQwCEuEvcvntdvYaluKAPDJl0wtJsavRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798147698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UYauq4jkzaHvnRu6c7Rsrn7VCcRo8bAHg/XSk9G+DBY=;
+	b=1dnp9jQRIXG6WX5ZCTdBOI1q9EwMMeYwKGA+JVXBJ+L5I7nlddlzBTNv5sy99zLg8OiK
+	 Ra+wq5Nl3jkhx35V1uDFDcEAQYBxUu1qQ2yXt2V1JvozqYdJ1LydDnW6anxBV+K5yPiq9
+	 CMpBjB90GbHCxM+tTZ6fLug3OmuQAF17VKGpkHHdY0XpVlmvy/tbZBZI/7Tr4HkCKl7fu
+	 v93J4y0xKX0MX6BkoE6WY9ktr5KF9GACd35Y4v5LjMuQHDEMnGQ226B6GdFmDBMCrKAL6
+	 qOVf7mdgfZNTC0ihTbE0pj/s9e4nFU0vdW9dsukSHa1LN6qUPkuWTl7GZHfc+z6QCBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmmSwPRM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GMbxWhXx;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B8D606A321;
-	Thu, 24 Dec 2026 20:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78642606A31A
+	for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 21:28:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78642606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmmSwPRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247BA1F000DA;
-	Thu, 24 Dec 2026 20:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798145119;
-	bh=m1ez6PEgWWVpCkswe/m7RWe3uZ/v6YigD7a15yulrg4=;
-	h=From:To:Cc:Subject:Date;
-	b=OmmSwPRMrXSu6Mvr2osgmJBub9J2VSBo+jzTVYwfjQ61fZTdSOdsJu2X2mqiHDC6k
-	 3xhQb+6qno6t+AAzcjEoik/2A0DjZ02igFotK5mCOXQaAUVIpFd35+4a+KgNIfomNz
-	 g9fA3/Q0jEfebwpN8oWTuwy++qWHLzGTQrb/4W+9puqRQOkDq5Qko8qK9mmvMVmMDX
-	 sckT8VozSD8iWMrfwAOq1+pKlJ7uE2wNeQfz+nbnrkS1Y209czG0JKxmIaLU+JZJv3
-	 B2UELubpx4qdGJ/SZkcP7NxSXhOMXm2FKbVxVR5TJWK51G44BwvBgjv3reiiBNRPme
-	 BAocvkhUiH9lg==
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs/162: mount the seeding devices read-only
-Date: Fri, 25 Dec 2026 04:45:17 +0800
-Message-ID: <20261224204517.1379368-1-zlang@kernel.org>
-X-Mailer: git-send-email 2.52.1
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GMbxWhXx
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso22950875e9.1
+        for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 13:28:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798147696; x=1798752496; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UYauq4jkzaHvnRu6c7Rsrn7VCcRo8bAHg/XSk9G+DBY=;
+        b=GMbxWhXxThTNsoyvSAEM8n2k93VBE5Jbv+dx3VQk6StMXsiO53xuSeTwogcFpiX2hn
+         wbA7MIo3KgRk5/1BIcXMLbjCNwkdBzPKaP+819973k+YhrxCnn18MkrA9qjL0OmXy8Ku
+         WyqUxnziwqvZhg416CTqiKhBdOF/nIUVcyR8oQW7sHnj9KDqZTyKJpyfde7dm6h5qOfd
+         ZYXOooDgLuaT83ZyEZKUGcfglqKmYgXXyUPcU257hs6SO5mocvwVS2Ph19Vz8Ei/H1KZ
+         TdauX/452h2+BY9KCvVWezocklojNnLv/l0pAfRbe3xLlst0b8Bbd1BHQ/OrxALrTCYl
+         LnaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798147696; x=1798752496;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UYauq4jkzaHvnRu6c7Rsrn7VCcRo8bAHg/XSk9G+DBY=;
+        b=wQkN0UUiYqZryqGk+gSmEVKgIkofKd7RI3bsjhXO4uB3+2CvgF2BAO3kENIVT6/WUm
+         u9MzXElVwPFEeTnywBAYEmn0nXuL9ZLjpxYZDscJGTJivGDT9Of+89/F3iGNnTqcEJe6
+         xTWIgcg2jlhb+2DucoK9a+b4zKbBcNmAzAJGWqlZHLihEJY6UUzTszny92xo22JqanVU
+         qX+NTtYE4p3AKVa/zBGpUg87vwFT0hbLlXNvc8q7Brbb4WeLN1h5PmhGy/ylmv6VxccD
+         e0SQuIZeVrSqW4YiOmy1jSleQNoBt/N3mzAp29XeuGCyxV12uj78SNHg2AYK4JbGgP33
+         szBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFQl0h1DHpwtJClI1+wLUx7ckDPhgSK+Qarl2CsER+RVZWLO9NTqqT2B1EB0eAE+MXpI4y1qRj@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd8lQNPnItxz4gkPMifyxab0BEx2mWq0HW+5Ov8XDaQeNBLqcA
+	gop3cVURoiHOjM6R3iJTJs7kjDIzwl+EfgNF7NAGeMoqbt1r2funjXdmQlx8hO88P3Y=
+X-Gm-Gg: AZFdTZctvIi3j1oAP0WohDdLpgqS3tiowxlsQTRhvqJ2Wv4Elx0NrfbIgI7HH0WqBEL
+	tNH0+KWF8C+bWmhrXQKdmK+iMYCpoXjavAPkZhRsombRWbs7AlM0e0n56iSavlOvA6jFoZxCOUi
+	CvoQ0k8XBgGR9HeBRyOngFEeCVPTmksbzR/7Xvt3Rdq7n5+Vzpk7e0bHgxaVv1M/pVPdpQ00W+j
+	Zok/sbjN7HS+T0XuOuX32fliAVVOp2AiwEqTpJXZIjYAQluBdG8kZwjmBkSpuwwD3KfnUQtvcFF
+	/+JmidTE0OrHCTUUe1bF4uoOZ6YnoK55AzYi6kZgvV1lc9AoLMj54g8r4aqARqHDHIpa5YbpvMc
+	FNyEntrhlZhqhmBgOxjTbltLwBeYx7nxKeFQQlTKZLcjxrYbSKZ4UrCXLdVbfByGjifD7FXrwKh
+	aiD/uYmkjnsR49o/vJLg/DtEE5a+L1UBPraKug+gC2SNt4Gaomj5U/LDnPD1na6DWHB4ambLanK
+	fOSffcsSiei31gnkMYl+yQU393RwxhR66Kg5PjirTscpKTYjH4csI+wVLRXQNTHDrRFjaXyYPb8
+	Ax9aOhtxCgxCu41KkPaqnH4a2MhyA4qpglmI65vr+Hw=
+X-Received: by 2002:a05:600c:8718:b0:4bd:ccb8:fade with SMTP id 5b1f17b1804b1-4bdcf8bfb46mr172887815e9.14.1798147695811;
+        Thu, 24 Dec 2026 13:28:15 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm9780234a91.1.2026.12.24.13.28.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 13:28:13 -0800 (PST)
+Message-ID: <0159eb97-e4db-43f0-98e7-6f52032ebc62@suse.com>
+Date: Fri, 25 Dec 2026 07:58:06 +1030
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -55,68 +92,198 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] common/btrfs: add helpers for RAID5/6 device replace
+ tests
+To: Torstein Eide <torsteine+linux@gmail.com>, fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
+ Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>,
+ Christoph Berliner <caberliner@gmail.com>
+References: <20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com>
+ <20261224-btrfs-raid56-replace-tests-v1-1-297c2ded347d@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261224-btrfs-raid56-replace-tests-v1-1-297c2ded347d@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-The nested-seed test mounts the seeding devices (the seed and the
-sprout turned into a seed by btrfstune -S 1) with a plain read-write
-mount.  The kernel refuses to mount an all-seeding filesystem rw
-(-EACCES when rw_devices == 0), and the test has been relying on
-mount(8)'s implicit read-only fallback, which can race the udev
-device re-probe right after btrfstune rewrites the superblock.  In
-that window libmount retries the fallback with a stale guessed fstype,
-so the mount fails with "wrong fs type, bad option, bad superblock"
-and the test aborts.
 
-A seeding device is read-only by definition; the nested-seed workflow
-makes the filesystem writable with btrfs device add.  Mount the two
-seeding devices explicitly with -t btrfs -o ro so the test does not
-depend on mount(8)'s fallback chain or udev probing at all.
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
----
- tests/btrfs/162 | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+在 2026/12/25 00:00, Torstein Eide 写道:
+> Add helpers to find the RAID5/6 data chunks of a device, to fill the first
+> data chunk, to wait until a replace has passed an offset, and to read all
+> files again with some devices missing.
+> 
+> They are used by the next patches. The files are read with devices missing
+> because a scrub would repair wrong P/Q and hide the problem.
+> 
+> Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
+> ---
+>   common/btrfs | 97 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 97 insertions(+)
+> 
+> diff --git a/common/btrfs b/common/btrfs
+> index 0bbcb8307615..0f28e1ca60bc 100644
+> --- a/common/btrfs
+> +++ b/common/btrfs
+> @@ -578,6 +578,88 @@ _btrfs_rescan_devices()
+>   	$BTRFS_UTIL_PROG device scan &> /dev/null
+>   }
+>   
+> +# Unmount $SCRATCH_MNT, and read all files again with devices missing.
+> +# $1: a file from "md5sum $SCRATCH_MNT/...", $2: name for the messages,
+> +# $3...: each a set of devids, all missing at the same time.
+> +# There is no scrub, as it would repair wrong P/Q and hide the problem.
 
-Hi,
+I don't think this is the correct way to introduce a helper.
 
-I've verified 10/10 passes with `./check -i 10 btrfs/162` (vs 9/10
-failures without the change).
-Also, a fix for the underlying libmount bug has also been proposed to
-util-linux:
-  https://lore.kernel.org/util-linux/20261224201352.1370907-1-zlang@kernel.org/
-Either way, mounting explicitly in btrfs/162 makes sense on its own
-(the test targets nested seeding rather than mount(8)'s fallback,
-and it avoids failures on older util-linux versions).
+This is a too specific workload, and a lot of things shouldn't really 
+need be passed as parameters around.
 
-Thanks,
-Zorro
+> +_btrfs_check_files_degraded()
+> +{
+> +	local md5=$1
+> +	local what="$2"
+> +	local fsid=$(_btrfs_get_fsid $SCRATCH_MNT)
+> +	local missing id dev opts first bad
+> +	local -a devs	# the index is the devid
+> +
+> +	shift 2
+> +	while read -r id dev; do
+> +		devs[$id]=$dev
+> +	done < <($BTRFS_UTIL_PROG filesystem show $SCRATCH_MNT | \
+> +		$AWK_PROG '$1 == "devid" { print $2, $NF }')
+> +	_scratch_unmount
+> +
+> +	for missing in "$@"; do
+> +		opts="degraded,ro"
+> +		first=
+> +		for id in ${!devs[@]}; do
+> +			[[ " $missing " == *" $id "* ]] && continue
+> +			opts+=",device=${devs[$id]}"
+> +			first=${first:-${devs[$id]}}
+> +		done
+> +		# udev can register the devices again after the unmount.
+> +		$UDEV_SETTLE_PROG > /dev/null 2>&1
+> +		_btrfs_forget_or_module_reload
 
-diff --git a/tests/btrfs/162 b/tests/btrfs/162
-index bb70789b..63e54065 100755
---- a/tests/btrfs/162
-+++ b/tests/btrfs/162
-@@ -39,7 +39,11 @@ create_seed()
- 
- create_sprout_seed()
- {
--	run_check _mount $dev_seed $SCRATCH_MNT
-+	# A seeding device is read-only by definition; mount it explicitly
-+	# read-only rather than rely on mount(8)'s implicit read-only
-+	# fallback, which can race the udev device re-probe right after
-+	# btrfstune rewrites the superblock.
-+	run_check _mount -t btrfs -o ro $dev_seed $SCRATCH_MNT
- 	_btrfs device add -f $dev_sprout_seed $SCRATCH_MNT >>\
- 		$seqres.full
- 	_scratch_unmount
-@@ -48,7 +52,7 @@ create_sprout_seed()
- 
- create_next_sprout()
- {
--	run_check _mount $dev_sprout_seed $SCRATCH_MNT
-+	run_check _mount -t btrfs -o ro $dev_sprout_seed $SCRATCH_MNT
- 	_btrfs device add -f $dev_sprout $SCRATCH_MNT >>\
- 		$seqres.full
- 	_scratch_unmount
--- 
-2.52.1
+Why not just wipe the device, that makes a lot of things much simpler.
+E.g. we don't need to verify if the device is missing.
+
+> +		_mount -o $opts $first $SCRATCH_MNT || \
+> +			_fail "$what: mount without devid $missing failed"
+> +		for id in $missing; do
+> +			[ "$(cat /sys/fs/btrfs/$fsid/devinfo/$id/missing)" == 1 ] || \
+> +				_fail "devid $id is not missing"
+> +		done
+> +		echo "=== $what, without devid $missing ===" >> $seqres.full
+> +		if ! md5sum -c --quiet $md5 >> $seqres.full 2>&1; then
+> +			echo "$what: wrong data without devid $missing"
+> +			bad=1
+> +		fi
+> +		_scratch_unmount
+> +	done
+> +	_btrfs_rescan_devices
+> +	# Stop here, a _notrun later in the test would hide the wrong data.
+> +	[ -z "$bad" ] || _fail "$what: P/Q do not match the data"
+> +}
+> +
+> +# Preallocate files $SCRATCH_MNT/pad* until devid 2 has a second RAID5/6 data
+> +# chunk. Print its physical offset. New data goes to it until the pads are removed.
+> +_btrfs_fill_first_data_chunk()
+> +{
+> +	local i physical
+> +
+> +	for ((i = 0; i < 100; i++)); do
+> +		$XFS_IO_PROG -f -c "falloc 0 32M" $SCRATCH_MNT/pad$i || return 1
+
+This is also a little overkilled. If you want a second data chunk, a 
+simple fallocate 2GiB should be enough for 3 devices RAID5 or 4 devices 
+RAID6.
+
+As btrfs has limit that one stripe can not go beyond 1GiB.
+
+> +		_scratch_sync
+> +		read -r physical _ < <(_btrfs_get_raid56_data_chunks 2 | sed -n 2p)
+> +		[ -z "$physical" ] || break
+> +	done
+> +	echo $physical
+> +}
+> +
+> +# Wait until a replace of $SCRATCH_MNT has copied all below a physical offset.
+> +# $1: pid of "btrfs replace start -B",
+
+I don't like the idea of passing a random parameter as a pid. It looks 
+very fragile.
+
+And is there any reason why we can not just wait for the replace to finish?
+
+> $2: the offset, $3: size of the device in
+> +# the filesystem. Returns 1 if the replace ended first.
+> +_btrfs_wait_replace_offset()
+> +{
+> +	local pid=$1
+> +	# The status is in steps of 0.1% of the device.
+> +	local want=$(($2 / ($3 / 1000)))
+> +	local done
+> +
+> +	while kill -0 $pid 2> /dev/null; do
+> +		done=$($BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | \
+> +			sed -n 's/^\([0-9]*\)\.\([0-9]\)% done.*/\1\2/p')
+> +		[ -n "$done" ] && [ $((10#$done)) -ge $want ] && return 0
+> +		sleep 0.1
+> +	done
+> +	return 1
+> +}
+> +
+>   _scratch_btrfs_is_zoned()
+>   {
+>   	[ `_zone_type ${SCRATCH_DEV}` != "none" ] && return 0
+> @@ -729,6 +811,21 @@ _btrfs_get_physical()
+>   		$AWK_PROG "(\$1 ~ /mirror/ && \$2 ~ /$stripe/) { print \$6 }"
+>   }
+>   
+> +# Print the RAID5/6 data chunks of $SCRATCH_DEV on devid $1, in the order of the
+> +# device: physical offset, length on the device, logical offset.
+> +_btrfs_get_raid56_data_chunks()
+> +{
+> +	$BTRFS_UTIL_PROG inspect-internal dump-tree -t chunk $SCRATCH_DEV | \
+> +		$AWK_PROG -v devid=$1 '
+> +		$3 == "key" { logical = $6 + 0; parity = 0 }
+> +		$1 == "length" && /type DATA\|RAID5/ { len = $2; parity = 1 }
+> +		$1 == "length" && /type DATA\|RAID6/ { len = $2; parity = 2 }
+> +		$1 == "num_stripes" { ndata = $2 - parity }
+> +		parity && $1 == "stripe" && $4 == devid {
+> +			printf "%.0f %.0f %.0f\n", $6, len / ndata, logical
+> +		}' | sort -n
+> +}
+> +
+>   # Read from a specific stripe to test read recovery that corrupted a specific
+>   # stripe.  Btrfs uses the PID to select the mirror, so keep reading until the
+>   # xfs_io process that performed the read was executed with a PID that ends up
+> 
 
