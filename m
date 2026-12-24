@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056483;
-	b=hzI/Ac/3XPzdVA005z2Rg9JBh6C6igT0yZTkVun1PyJ+qaXjSRAOZ+FGE2qBdS/cma/W
-	 vKQWQXTvlJJHQD/kF2WFAaSC0305K+ifxVHNLH4n2072HS7BJrp8V7B6sRzVljL6OERG7
-	 Zw6iHzt5Z4ZdWZXFo3kZvpWLeGsjD1WzNDC8Bez9upXGGswAToNaxKgrd4KZ4XjJU1E2f
-	 1uh1NJ/9cW53+rkSwrYMIyoLJ0Gzb/rUCDowaZyqb7JBgrpI5P2EaQFlwtLCFh+pW3K//
-	 ujc9uQSipU0gV4fseIu1MDuVWXXNMc2zvqOCYuy5FbazH402LLYwYbJ0lctw2kCI00g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
-	b=ly/wNHis5lHtUwBkae6aiu4VWO5YxbZyfIAGFCOcY0gi/gBRN7cY0IoAdpwv/qcstgs8
-	 DgZcmoNFdQ6IaT7YD4swFKWbVoIB0w2K9mPFF9L1Av+fsiSVORHESnLXYFAsim56gvUCI
-	 mahLGAGHCRfXADpW7haNlx+HIWU0nB8pvM/DxsiFyiIPYORkq8de9Q0rHa9FFkTJZndcg
-	 EC/z17SCG8EWodkDUgJ3+5hm2HnbvPDXwskPg3C4CfnoYKGeYUikDPAs8LeRHIfBP2sZ3
-	 QPs7RvVGbhsTzJq1IWvyqNtI0/ZZxxKLKlOvbKmadbDNAG7zsYg89rMBLNKAiPeTNdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTf4aQh6;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798074344;
+	b=PJCSji99W/+yQp12TBo6eRmVqHJbmZTU4sG/4AKcAjTqGBA7Jn30nOq46H356JmT6UM4
+	 6EEOCRm+H+4meqADxBlsDkyNptaJUfLx9OVhdMBikWOZljIzowmO0EDlY780wUO69QTEj
+	 i+ir4u90XqxH4/+OzY+nj3V6ezTgK8YcU8H/VgMAFCtiloU7pYWdouIBnCJTkAGWJ0LvZ
+	 C2Rs4tpU4uexQ5YSD9xaoNM9prlvhQr/785CHiGN27WkeiCZcVhhhTTXToxR7S3z5XXaa
+	 ++98vDsORuudsZXwVvYY2eea1kEY1R1TlDRkyu5oVYzUmwGbnUR7ckTub5U0Ht+ShiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074344;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=86R4MG0DT0OIzenw5MZKnDZsOBwZDT1AaBV605DZ8Yg=;
+	b=gQMY9EtNcGNn8x0pdzR/lxbqxgytzSoH3wfccjOz5Vc4K3huc0QiBo9u2TqBhl0rO9bY
+	 kO3z4E118/4Yy4XIqdqx1KResdQbtegYxnmXSlk6gxQ6AhAC3tkhhVXV1TezgBV5YzqG8
+	 wrvnIY/UzWqufjTHSoJ0TuOHiYws3CbBT8lqYQLhUm+1LWGJp6FRm2moKUfsMf7qAU9Lb
+	 eOPREg0vb0SNT6vDWp7iKubQlojOtOmfyrU4buQRXnLo+49qadlS1Hed8cvCkiZvsEZgr
+	 RSxGEfhN3LSzcTuD1p3MXBPqbFeu0vOOK7waGeEGQTJ9nGJKZTgegcFyf8LrmvxsqJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay52sA+y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59811606A31A;
+	Thu, 24 Dec 2026 01:05:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay52sA+y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798074344;
+	b=mtl2QP1an+nbrjyZLqKSqgZlPzln0EcZJ7Ab6lrzBxWpu76vT74irgasT4HLO1T8vCBQ
+	 IqeX7z9gkXvn5wOnwRzOHW7eTWnmzubuQkDU4FLGTp+7tkOuOl7/6S0Yq3I3eExcu058Z
+	 fksiA6xy/eNmMj2KV2LdMn7sXCNK+gAJez2LK1z8lyzFWqGdn6+EGYP+7xLC1mkeujIUd
+	 iN+JimS41zTztZ/OjSZvaYnG7U8zNZDKKzcV7L9ypgzIHSNlengv0HIq3yGc9KcnMXbRx
+	 qw7KP21wYGgipbbGDTQ8EDOEXcQcrQsbg7YAgH13Q654nGvkd34hZcZ2Tlmq9BblNiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798074344;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=86R4MG0DT0OIzenw5MZKnDZsOBwZDT1AaBV605DZ8Yg=;
+	b=3fICvhSr+Tvh2UYHLFrqDB8BxG8AuvpIOLsNnc+HcGg5Nf0/Z0nVWQWwiN3xdylEBD/N
+	 W69RWeDTabQ3tjvzWecq+5WEbm1rlXXq6+uLOO+qCr30HC9mVnNDuQ7M45JhYmlBxTnLz
+	 rD2HgyMzjlF6xfEUbk1eCKFFRQII15AyTiifh4H9oCWp7YH8D88aB6TzgWtl/KhUXabf/
+	 q0hTGE0y/ha0wjPERAirrQgP4rLCbKq/FHAfbzwsKe22NbNa3V6lQoWV2oJw0/Yr2UR4E
+	 FR3hREf5MLMT5qK6U7SquioSGYr9XbctGitDbsivU3Wd+c/kPNc92xePaX5JTF5pM7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1957A606A33A
-	for <fstests@vger.kernel.org>; Wed, 23 Dec 2026 20:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1957A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTf4aQh6
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ec860521d9so1796437f8f.3
-        for <fstests@vger.kernel.org>; Wed, 23 Dec 2026 12:08:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798056481; x=1798661281; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
-        b=fTf4aQh6NDofR+VaniAsaoopWUzPcA7pcCJqEtxLTDHv+rh2LPclXdOyFkC9kYgZxw
-         1txT7X5sf8dx0utOPzP9rCNt2OMSiljPI67UI7cmFKQGlUOOUNoluBu8HiBz15KBusfo
-         PuFguUD0fsqmBDK0mngqN6zJADREFwrAStw5V+tInqc3Xmcb3CdH9kWo+iVTq8lRSSwa
-         +5FwxlW+TvmLVPC/sjXLX/3JDuvQX3CiZzfMZRHbRltqCoqjS+oDNk+t8JBDzaA4xvFd
-         Ky/oIPvisn13V06n++vNjsgVWFrZmA130TRMFxNb+GgbGGMZcPDN+sXAoM0e7IkjLM68
-         5mBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798056481; x=1798661281;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
-        b=fZcfHBXhrDFKw2D/ChE3UHIOdcPxrLNMMaUP4ThLuqdNlIDDVgzJdKQoGKoSg/xQ+2
-         GJ0JoLnSCUr+FILX5Miv8QIh99JeFvOZnL6BVGrGCPBp+TzKs5hs+rlcvk+Ezqr5d/GU
-         pUJUNwbMzdSxPVkjsMhlDnqinUcgzJ91GQWnY2L/eR8Xp918pZQwUtTjsUwnEp/J5Z42
-         XAcRFB2cv1wBxQM/JKDHoVxXa5TWcItt8PGEcW6UcUUDxaK5VHseOW61p15uC1snG1VD
-         cgvPhQOVTaT0GPSbQGuoHSMxpq/zG6iPbvawPqIkqZgI4WPkC0jkjKFmVIYQHMXdpciV
-         PTNA==
-X-Gm-Message-State: AB4q+uEbzsREQLgnT4t9RMJDOQ1dKWL24mchwUtaW8a6PBMCfAyHQ34a
-	VO8ZPUOlpuMnAq3CTmZpc+UzI7yTRYQC9QuzxE9nsD8DFrlNwJmO8EWnmxrhM51j
-X-Gm-Gg: AZFdTZcm1VQFpM7/+scNGmgr2pINMmIP3u3HTvf97seOT+1XEiugxKcgT3A4vmfDjjq
-	O5K0Tbht5LPwzPBu9YmdKjs3/jFZLijccrPYsgvsHKqxeLIELfFR8jMKj8XYdZvF4mamvtkz2nz
-	KfMjSSqy6naSipHoO5RNPaqkKZqdj0UFI7nec0T36O+/oqNBEFfSU8ttrfxhOhRlhJBPmT6gtvh
-	WIsXMSXFcwNZBveq/H0nMmb04CHlx6bxA7hNWt7q+tRIf0vX9JYvy1QEm9sJnybcgMOuqpFPgh+
-	POjkxxA2TIcZN8vE+lOhHdRA5bEJbGzgcibZI0MgU+z2aTOdwXRcQ685I5FIPXW9sMihSoWpnaI
-	l73xhZ+FeeoJlKhDguZKvjMHnztdh8g9St9VmO/BaA5EPKaA1x4bVbImLVkNgwz+Ily5pJm9V+b
-	oeXII10tvCp/TMrNmZZALJOxvL02q5ZIFqMXEhKJUlt5ps2qcnrL1UmIXrwLUNVF62Fs48sAjGN
-	ZDptRo1ed1YIHtmJOIzFQHDD2yNwFYS8qiB8l5lRWMEyoxMHDu5hJ9TSMQAEmVkQCwHWPkwcDzy
-	wWEW2PnuES2MrUuSwNTryagAMXbbSCxwto/PF5GLt7NZ49socTD1ZPdFndfszjGN7LuWwnJZpBb
-	uVZaF5Rkc3INMaWRdw5p1UVQAeDLdBo91GwBOMecxXw==
-X-Received: by 2002:a05:600c:46c9:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bdcf8c5864mr111394425e9.33.1798056481326;
-        Wed, 23 Dec 2026 12:08:01 -0800 (PST)
-Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm398631225e9.0.2026.12.23.12.08.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:08:01 -0800 (PST)
-From: Christoph Berliner <caberliner@gmail.com>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>,
-	Zorro Lang <zlang@kernel.org>,
-	Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH fstests] btrfs: test a device replace that is started during a scrub
-Date: Wed, 23 Dec 2026 21:08:00 +0100
-Message-ID: <20261223200800.1494604-1-caberliner@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 688771F000D9;
+	Thu, 24 Dec 2026 01:05:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798074344;
+	bh=86R4MG0DT0OIzenw5MZKnDZsOBwZDT1AaBV605DZ8Yg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ay52sA+y8rh0LhVvKx1U1f/z12ae46y37z7V6KrEa0/DsMjmDdvfZhAnzySWgGXlF
+	 VSIPlnWCql7HrHKjNPIAUYiKRYgQup1BsZxMqbPqcltXNihAVqEqtREIeTTBSrh+q7
+	 iVQ0FMPdtVkKFrugXU24YJlwg7py2Ky7gYAFsyoksTOvEZOlDUjmHbDpWdVPVjdyUu
+	 8jr7tO6B4Oay2l6HOGVFTgHx5w0O7zNRc38uFzLY8CGh795tQv5kGz2QuBgrOQ6zpR
+	 VhJ77xTXJVoiWmYrrr5qs/wlyu3BR2X8Fs11u4T8vC0bmn7qd/VeRmjA/fvQsEf3da
+	 2Pw8f8qA29F8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F04A35726D;
+	Thu, 24 Dec 2026 01:05:42 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Thu, 24 Dec 2026 10:05:43 +0900
+Subject: [PATCH fstests] xfs: test that the log tail does not pass
+ unflushed metadata
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -96,183 +83,297 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-xfs-log-tail-test-v1-1-882f431f4957@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAOZvLGsC/x2MSQqAMAwAvyI5G7CpG35FPIimGhCVpkhB/LvV4
+ 8DM3KDshRW67AbPl6gcewKTZzCt474wypwYqKDaEJUYneJ2LBhG2TCwBqyMbWxL7VxWFlJ3enY
+ S/2cPTj9HYXieF9tTKTRsAAAA
+To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org, 
+ pdaejun@gmail.com, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074342; l=9275;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=k5clDNKziKUT4Jptl7NLbjJyEPwtWViz14VnSGQ96C0=;
+ b=jV8ExWcN2p5xxh4mMYK76/YouWpI+5UINJnilyW6Ju3thXDgKYQ+dwdN8XbjcrC9GUevXSjFe
+ sdcrMQpL804C61eHmCRXempMvk0oOXt7QCup1wFU/fcoVaZ7oedKsxc
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-Start a slow scrub of one device and then a slow replace of the other one.
-After the scrub is done, interrupt the replace with a remount to read-only,
-and let the next mount resume it. Then read the data back from the new device
-only.
+From: Daejun Park <daejun7.park@samsung.com>
 
-On an unfixed kernel the scrub changes the progress of the replace, so the
-resumed replace skips data and metadata that was never copied, and the new
-device can't even be mounted alone. This is fixed by the following kernel
-patch:
+A log record carries the tail lsn at which recovery starts. If the metadata
+that was written back to move the tail is still in a volatile cache when
+such a record reaches the disk, a power failure loses it and recovery does
+not replay it.
 
-  btrfs: scrub: only update the replace cursor for a replace
+Record a metadata workload with dm-log-writes. For up to 40 pairs of
+flushes with a new tail lsn and other writes in between, build the state
+that has everything up to the first flush and only the log writes after it.
+Check that it mounts and that xfs_repair finds no damage.
 
-The test also needs the following patch, as the interrupted replace could
-skip the rest of a chunk without it:
+Without commit fdb5a4114585 ("dm-log-writes: log earlier flushes' writes
+when a later flush completes"), the record can list a write after the flush
+that made it stable. The test then loses a write that a disk would have
+kept, and could fail on a fixed kernel. All runs below had that commit.
 
-  btrfs: dev-replace: only advance the cursor after a complete chunk
+An unfixed kernel failed 11 of 11 runs, 7 on loop devices in tmpfs and 4 on
+an NVMe partition, with 3 to 14 bad states in a run. A fixed kernel passed
+9 of 9 on loop devices. A run took up to a minute, 3 minutes on a debug
+kernel, and used up to 1.6 GiB of the log device.
 
-Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+This covers log records in the middle of a checkpoint on an internal log.
+It does not cover the other two cases of the kernel fix, an external log
+and an old tail that is overwritten too early.
+
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- tests/btrfs/368     | 136 ++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/368.out |   2 +
- 2 files changed, 138 insertions(+)
- create mode 100755 tests/btrfs/368
- create mode 100644 tests/btrfs/368.out
+The kernel fix is "xfs: keep the log tail behind everything that recovery
+needs", posted to linux-xfs.
 
-diff --git a/tests/btrfs/368 b/tests/btrfs/368
+Not run with block sizes above 4 KiB. The test is skipped if the log device
+gets full.
+
+The second mount in check_state() is for a log that still looks dirty after
+recovery found an overwritten tail. That is a separate problem.
+---
+ tests/xfs/842     | 207 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/842.out |   2 +
+ 2 files changed, 209 insertions(+)
+
+diff --git a/tests/xfs/842 b/tests/xfs/842
 new file mode 100755
-index 00000000..b8f12458
+index 0000000..5cd15ba
 --- /dev/null
-+++ b/tests/btrfs/368
-@@ -0,0 +1,136 @@
++++ b/tests/xfs/842
+@@ -0,0 +1,207 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
++# Copyright (c) 2026 Samsung Electronics. All Rights Reserved.
 +#
-+# FS QA Test 368
++# FS QA Test No. 842
 +#
-+# Test that a scrub of one device that is already running when the replace of
-+# another device starts doesn't change the progress of the replace. Interrupt
-+# the replace after that scrub, resume it at the next mount, and verify the
-+# result by reading the data from the new device only.
++# Check that the metadata which was written back to move the tail of the log is
++# stable before a log record with the new tail can reach the disk.
++#
++# Record a metadata workload with dm-log-writes. Between two flushes a disk may
++# keep any of the completed writes when the power fails. Build the state that
++# keeps all log writes and loses the other ones, for up to 40 pairs of flushes
++# with a new tail lsn in between. Log recovery starts at the new tail, so the
++# file system is damaged if the metadata behind it was not flushed.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick raid remount replace scrub volume
++_begin_fstest auto log metadata recoveryloop replay
 +
 +_cleanup()
 +{
++	_kill_fsstress
++	[ -n "$syncd" ] && echo $syncd > /proc/sys/fs/xfs/xfssyncd_centisecs
++	_unmount $mnt &> /dev/null
++	_log_writes_cleanup &> /dev/null
 +	cd /
-+	if [ -n "$scrub_pid$replace_pid" ]; then
-+		echo 0 > $devinfo/1/scrub_speed_max
-+		echo 0 > $devinfo/2/scrub_speed_max
-+		# Both do nothing if there is nothing to cancel.
-+		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
-+		$BTRFS_UTIL_PROG scrub cancel $SCRATCH_MNT &> /dev/null
-+		wait $scrub_pid $replace_pid &> /dev/null
-+	fi
-+	rm -r -f $tmp.*
++	rm -r -f $tmp.* $dir
 +}
 +
-+. ./common/filter
++. ./common/dmlogwrites
 +
-+_require_scratch_dev_pool 3
-+_require_scratch_dev_pool_equal_size
-+# No check of the scratch device, its superblock is wiped in the end.
-+_require_scratch_size_nocheck $((4 * 1024 * 1024))
-+# No RAID1 for data without the raid-stripe-tree feature on zoned devices.
-+_require_non_zoned_device "$SCRATCH_DEV"
-+_require_btrfs_command inspect-internal dump-tree
-+_require_btrfs_command scrub start --limit
-+_require_command "$WIPEFS_PROG" wipefs
++_fixed_by_kernel_commit XXXXXXXXXXXX \
++	"xfs: don't log a tail lsn before its metadata is stable"
++_wants_kernel_commit fdb5a4114585 \
++	"dm-log-writes: log earlier flushes' writes when a later flush completes"
 +
-+# The status of a running scrub needs the progress file.
-+if [ -e /var/lib/btrfs ]; then
-+	test -w /var/lib/btrfs || _notrun "/var/lib/btrfs is not writable"
-+else
-+	test -w /var/lib || _notrun "/var/lib/btrfs cannot be created"
++_require_test
++_require_loop
++_require_scratch_nocheck
++_require_non_zoned_device $SCRATCH_DEV
++_require_no_logdev
++_disable_scratch_realtime
++_require_log_writes_sized $((4 * 1024 * 1024))
++_require_fs_space $TEST_DIR $((1024 * 1024))
++
++dir=$TEST_DIR/$seq
++mnt=$dir/mnt
++replay="$here/src/log-writes/replay-log --log $LOGWRITES_DEV --no-discard"
++max_states=40
++rm -r -f $dir
++mkdir -p $mnt
++
++# Flags of a dm-log-writes entry
++flush_flag=1
++discard_flag=4
++mark_flag=8
++
++mkfs_dry_run()
++{
++	eval "$(_scratch_mkfs_xfs_opts) $MKFS_OPTIONS -N $* $SCRATCH_DEV" \
++		>> $seqres.full 2>&1
++}
++
++# A small log makes the tail move often. Not all mkfs options allow 16 MiB.
++mkfs_args="-K -d size=512m"
++log_size=16m
++if ! mkfs_dry_run $mkfs_args -l size=$log_size; then
++	log_size=$(_scratch_find_xfs_min_logblocks $mkfs_args)b
++	mkfs_dry_run $mkfs_args -l size=$log_size || \
++		_notrun "cannot make a 512 MiB filesystem with a small log"
 +fi
 +
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: scrub: only update the replace cursor for a replace"
-+# Without this one the resumed replace could skip the rest of a chunk.
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: dev-replace: only advance the cursor after a complete chunk"
++# Push the AIL every second. No fsync, because its flushes shorten the time in
++# which writes can be lost.
++syncd=$(cat /proc/sys/fs/xfs/xfssyncd_centisecs)
++echo 100 > /proc/sys/fs/xfs/xfssyncd_centisecs
 +
-+_scratch_dev_pool_get 2
-+_spare_dev_get
-+dev1=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $1 }')
-+dev2=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $2 }')
++_log_writes_init $SCRATCH_DEV
++_log_writes_mkfs $mkfs_args -l size=$log_size >> $seqres.full 2>&1
++_log_writes_mount || _fail "mount failed"
++_log_writes_mark mounted
++# Not scaled, the record has to fit on the log device
++_run_fsstress -z -f creat=6 -f mkdir=1 -f rename=2 -f unlink=4 \
++	-n 60000 -p 8 -d $SCRATCH_MNT
++_log_writes_unmount
++_log_writes_mark end
++_log_writes_remove
 +
-+_scratch_pool_mkfs "-m raid1 -d raid1" >> $seqres.full 2>&1 || _fail "mkfs failed"
-+_scratch_mount
++# Keep the log device open. Its page cache is dropped at the last close, and
++# each replay reads the headers of all entries before its start.
++exec 3< $LOGWRITES_DEV
 +
-+devinfo=/sys/fs/btrfs/$(_btrfs_get_fsid $SCRATCH_MNT)/devinfo
-+[ -f $devinfo/1/scrub_speed_max ] || _notrun "kernel can not limit the speed of a scrub"
-+
-+$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 200M" $SCRATCH_MNT/data >> $seqres.full
-+sync
-+md5sum $SCRATCH_MNT/data > $tmp.md5
-+
-+# A scrub can't be started while a replace is running, so start it first. Both
-+# need 20 seconds for the data with this limit.
-+echo 10M > $devinfo/2/scrub_speed_max
-+# Older btrfs-progs restore the previous limit too early, so set it here, too.
-+echo 10M > $devinfo/1/scrub_speed_max
-+$BTRFS_UTIL_PROG scrub start -B --limit 10M $dev1 >> $seqres.full 2>&1 &
-+scrub_pid=$!
-+while kill -0 $scrub_pid 2> /dev/null; do
-+	$BTRFS_UTIL_PROG scrub status $dev1 2>&1 | grep -q "running" && break
-+	sleep 0.1
-+done
-+# No trim of the new device, as the scrub could be done before that.
-+$BTRFS_UTIL_PROG replace start -B -K -f 2 $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 &
-+replace_pid=$!
-+# Wait until it started or gave up, it reaches the data soon after that.
-+while kill -0 $replace_pid 2> /dev/null; do
-+	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "% done" && break
-+	sleep 0.1
-+done
-+sleep 2
-+if ! kill -0 $scrub_pid 2> /dev/null; then
-+	wait $scrub_pid || _fail "scrub failed"
-+	_notrun "scrub finished before the replace started"
++# List all entries: entry number, position of the data, sector, size, flags
++if ! $replay -vv --find --end-mark end > $tmp.list; then
++	_check_dmesg_for "Ran out of space on the logdev" && \
++		_notrun "LOGWRITES_DEV is too small for the record"
++	_fail "the record is not complete"
 +fi
-+if ! kill -0 $replace_pid 2> /dev/null; then
-+	wait $replace_pid || _fail "replace failed"
-+	_notrun "replace finished before the interruption"
-+fi
++sed -n -e 's/^seek entry \([0-9]*\)@\([0-9]*\): \([0-9]*\), /\1 \2 \3 /' \
++	-e 's/size \([0-9]*\), flags \(0x[0-9a-f]*\).*/\1 \2/p' \
++	$tmp.list > $tmp.entries
++echo "$(wc -l < $tmp.entries) entries, last one $(tail -n 1 $tmp.entries)" \
++	>> $seqres.full
++mounted=$(_log_writes_mark_to_entry_number mounted)
 +
-+# Let the scrub finish while the replace is still copying the data, and write
-+# the replace item.
-+echo 0 > $devinfo/1/scrub_speed_max
-+wait $scrub_pid || _fail "scrub failed"
-+unset scrub_pid
-+$BTRFS_UTIL_PROG filesystem sync $SCRATCH_MNT
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT >> $seqres.full
++ss=$($replay | sed -n -e 's/.*sectorsize=\([0-9]*\).*/\1/p')
++logstart=$(_scratch_xfs_get_sb_field logstart)
++logblocks=$(_scratch_xfs_get_sb_field logblocks)
++blocksize=$(_scratch_xfs_get_sb_field blocksize)
++log_daddr=$(_scratch_xfs_db -c "convert fsblock $logstart daddr" | \
++	sed -e 's/.*(\([0-9]*\)).*/\1/')
++log_first=$((log_daddr * 512 / ss))
++log_last=$((log_first + logblocks * blocksize / ss - 1))
 +
-+# This stops the replace.
-+_scratch_remount ro || _fail "remount failed"
-+wait $replace_pid
-+unset replace_pid
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT > $tmp.status
-+cat $tmp.status >> $seqres.full
-+grep -q "finished" $tmp.status && _notrun "replace finished before the interruption"
-+# The limit survives the unmount and would slow down the resumed replace.
-+echo 0 > $devinfo/2/scrub_speed_max
-+_scratch_unmount
-+$BTRFS_UTIL_PROG inspect-internal dump-tree -t dev $dev1 | \
-+	grep -A 5 "DEV_REPLACE" >> $seqres.full
++truncate -s 512m $dir/stable || _fail "cannot create the image"
 +
-+# The mount resumes the replace, the status command waits until it is done.
-+_scratch_mount
-+$BTRFS_UTIL_PROG replace status $SCRATCH_MNT >> $seqres.full
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "finished" || \
-+	_fail "resumed replace did not finish"
-+_scratch_unmount
++# Print the tail lsn if there is a log record header at this position
++record_tail()
++{
++	dd if=$LOGWRITES_DEV bs=$ss skip=$1 count=1 2> /dev/null | \
++		od -An -v -tx1 -N 32 | tr -d ' \n' | \
++		sed -n -e 's/^feedbabe.\{40\}\(.\{16\}\)$/\1/p'
++}
 +
-+# Read the data from the new device.
-+$WIPEFS_PROG -a $dev1 $dev2 >> $seqres.full 2>&1 || _fail "wipefs failed"
-+_mount -o degraded $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 || \
-+	_fail "can not mount the new device alone"
-+md5sum -c --quiet $tmp.md5
++# Something may still look at the new mount, so try again for some seconds
++unmount_image()
++{
++	local i
 +
-+_spare_dev_put
-+_scratch_dev_pool_put
++	for ((i = 0; i < 20; i++)); do
++		_unmount $mnt >> $seqres.full 2>&1 && return
++		sleep 0.5
++	done
++	_fail "cannot unmount the image"
++}
++
++# Check the state between the flushes at entries $1 and $2
++check_state()
++{
++	local what="entries $1 to $2, tail $3 to $4"
++	local i ret
++
++	$replay --replay $dir/stable --start-entry $replayed \
++		--limit $(($1 + 1 - replayed)) >> $seqres.full || \
++		_fail "replay failed"
++	replayed=$(($1 + 1))
++	cp --sparse=always $dir/stable $dir/crash || _fail "copy failed"
++	$replay --replay $dir/crash --start-entry $replayed \
++		--limit $(($2 - replayed)) --start-sector $log_first \
++		--end-sector $log_last >> $seqres.full || _fail "replay failed"
++
++	echo "=== $what ===" >> $seqres.full
++	# If recovery had to skip an overwritten tail, the log can look dirty
++	# after the first mount. Mount again before the final check.
++	for ((i = 0; i < 2; i++)); do
++		if ! _mount $(_common_dev_mount_options -o loop) $dir/crash \
++				$mnt >> $seqres.full 2>&1; then
++			echo "mount failed: $what"
++			return
++		fi
++		unmount_image
++		$XFS_REPAIR_PROG -n -f $dir/crash > $tmp.repair 2>&1
++		ret=$?
++		cat $tmp.repair >> $seqres.full
++		grep -q "valuable metadata changes in a log" $tmp.repair || \
++			break
++	done
++	[ $ret -eq 0 ] || echo "xfs_repair failed: $what"
++}
++
++replayed=0
++states=0
++moved=0
++flush=
++old_tail=
++new_tail=
++other=0
++while read entry pos sector size flags; do
++	if (( flags & flush_flag )); then
++		[ -n "$new_tail" ] && moved=$((moved + 1))
++		if [[ -n "$flush" && -n "$new_tail" && $other -eq 1 ]]; then
++			check_state $flush $entry $old_tail $new_tail
++			states=$((states + 1))
++			[ $states -ge $max_states ] && break
++		fi
++		# Only states of the mounted file system
++		(( entry > mounted )) && flush=$entry
++		old_tail=${new_tail:-$old_tail}
++		new_tail=
++		other=0
++	fi
++	(( size == 0 || flags & (discard_flag | mark_flag) )) && continue
++	if (( sector < log_first || sector > log_last )); then
++		other=1
++		continue
++	fi
++	tail=$(record_tail $pos)
++	if [ -n "$tail" ] && [[ "$tail" > "${new_tail:-$old_tail}" ]]; then
++		new_tail=$tail
++	fi
++done < $tmp.entries
++
++echo "checked $states states, $moved intervals with a new tail" >> $seqres.full
++[ $states -eq 0 ] && _notrun "the log tail did not move between two flushes"
 +
 +echo "Silence is golden"
-+_exit 0
-diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
++status=0
++exit
+diff --git a/tests/xfs/842.out b/tests/xfs/842.out
 new file mode 100644
-index 00000000..57f74658
+index 0000000..643d052
 --- /dev/null
-+++ b/tests/btrfs/368.out
++++ b/tests/xfs/842.out
 @@ -0,0 +1,2 @@
-+QA output created by 368
++QA output created by 842
 +Silence is golden
+
+---
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261224-xfs-log-tail-test-51373828d453
+
+Best regards,
 -- 
-2.98.0
+Daejun Park <daejun7.park@samsung.com>
+
 
