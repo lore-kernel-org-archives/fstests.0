@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119041;
-	b=xPUTKIxgQhexvaQDJDkqvx5+Jb4VvIz1rhQagzeEBt17CF2d0kB4T+U00NFF6xyH2NXA
-	 qSLzVe24T2AfalAcwKQERBEUb8gOjhPzLk2ebvhk7EGk3PX73USfvjiDSuUje1AKpk+z3
-	 k79vAb7UTzkfwoZikrZjGDtxbj6/tLEVeACoz4qSJAzdA3/mmaCQ5UIQP0HpBIk51bjz7
-	 oBDxJCdFLo6963cVNPvGVIaV9L0CsUjziwNRM+BsvfSkjjPkLgNuN+hyFRHUVCgDb6vgL
-	 5ih6yPJASxI/ZJ/bywpp4P2+l/c//Ffz5XFHpZvCxhI+PumA+CuSDJ5KsV4JsJMioYA==
+	t=1798119043;
+	b=4fXcW5CHT8dQXFo4qhEFcvH3Ev90U9uU5qzldzz91+06nibIUKqq8J689qdEKr97HKaS
+	 Cyvb+tTzc3YETNe90L2GafEXnGld9IsCyISQwgRGtyQOkbB8cxfMlz7xOxALRL4a5qyE/
+	 jioSv2JPR0Fp7ex/ZKrwpP8XFhFRyLRwhx8TwH4kDVkxLbNsoHBPWBqauXHb12UPBoZdh
+	 3Hg2SroT7db9OhG9kJWhCxo9EXzOIQ//71CU/7Gvzjjg6GvSAj8rkvHrSodtxKQbuB5gf
+	 b4KRP6aNep+fEnpI52Ymqal4gAnCqERbhsYLRx9oP20iBNaGyrRLAZE6EQuR8xwIKng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=6h2igF7iShdSIhyzjeJWcgbTAsPa6FMcK44Lp1KvPlc=;
-	b=Kp0GWFj2hGwtn+wYPyhvkd7eI7r+7TTmtrba1uKqm3TI4nI5rmrP+TCQw1d5nJA0stOn
-	 axEQdafBgxQlLDYq6GnDISLuyZWrDYId0G0WoC8OkVBT7R9+we4gIiC3uvx0S2RUb9zql
-	 4IkVsMTJCq56TSQYouPaqHX10W82jP7+SKjJHz/eSJ0gTulT/12bhPUers92dkLN9htdQ
-	 yliL4oyhjsABsyFWM8IOtsW1Ml183mDnQNPZ2qBROF4kI98Z1Xc/p2XKevlTm4NFFvBJ0
-	 uNQjrxg63DHWsoRaLVV1RycIpjA67bpEAlIVpsYiT89JkG9T7YwtX/MIF2SrX8kKIPw==
+	bh=93BjEc7/wnraJZCLAA9KRbOzwi5rt0yvDfm3SY11HVc=;
+	b=iUVRM5I9Xon2vpMJl4A0wDxpAeiAn6TFRLiHw5cxMyF9b+4p7f5+3rSdI3sgB8NDQ+kS
+	 inp09rHL+NRfux+yt6ZkrSRSqXTMtwvDCz5CoTdmBcKW3VZ/TflYe4Ahv6kxFcN4z7Z9s
+	 zvjoIrTRcx/srMN5yduhR+V95q+/ry4AjAxRpLaLD7d0kz1v05copOy8VeWqY7KrPpSRq
+	 WqPJgvBbiAd2DW/Oc/0Kc8sLUG57ym7cg0kAD/J/DgjHfo9XfRYPYxhx5WEE0OAMD1A5Y
+	 +CxOI0Oq+hy1aMWdzh8NcmUbZZMJsnPDlvEDx1gCzdP0sbD7BWf2fixotNbGNigcx1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EhVAqXhf;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hdRAWIUp;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7300D606A31F
-	for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 13:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7300D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B261606A322
+	for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 13:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B261606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EhVAqXhf
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso3235538a12.1
-        for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 05:30:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hdRAWIUp
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so4123219a12.2
+        for <fstests@vger.kernel.org>; Thu, 24 Dec 2026 05:30:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119039; x=1798723839; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798119041; x=1798723841; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=6h2igF7iShdSIhyzjeJWcgbTAsPa6FMcK44Lp1KvPlc=;
-        b=EhVAqXhfvMotgi7Lb2j4TGtPYaJfr/Xgt0BL25Y20EK5p/OQEQyql71mI8kYH2jbD+
-         sQlBCJQcjXk4ZLYBRBRUXGXD0IAOBuT0yJU8if2Kq6b9ejycmoxXQ97y9cTiB/IRNKQ6
-         5cXLXGE2yfXbVuPChCZIqoDBEBfPEsDSRBzNoNbB6VsbhgNbmlPqho2pfLx1qsVCsZBc
-         U8Z02qkArZlakNOr1JdeRrHJCZfDlyAq+S8lmFnFFdRYZAjmgphL3SXPS+p3N2bT7W8K
-         zcdbJ16AG8aSM9Hz+jp84Kt785iiRnupgSRx19jdTkfF9ZGVs37WACQJpucomI7xlcnh
-         bpmA==
+        bh=93BjEc7/wnraJZCLAA9KRbOzwi5rt0yvDfm3SY11HVc=;
+        b=hdRAWIUpgiF2arbCgJKzyr7FBgvMObtmL5R4YX3fT21IUPQfx9KiWuv2SzNRSWrg2v
+         Xz9sQOeKW912ywQw0HqNxkCeOBEesshnej+NwdFyJQ/MqF/YXDvcizIwWCKH3v/JAeWR
+         hTlMA2oha9SuoU7XIcDiPlezyExE8MQVX2GMhjWawr1BVGHC0fvntdgb9zzKejNQCEFZ
+         chh+XuC2M8/2ZT+bfdQMoPetjca58yZYrm4tRuOg7VAb1AQFcCbOV+5TLf05wqep7AnW
+         eIl/tHfhQljNJfY8gLAYU8E2zKugTo32Rs9YRqVt/f4j7SJX4dOq3sfimGb8bTQPTJyN
+         fLSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119039; x=1798723839;
+        d=1e100.net; s=20260707; t=1798119041; x=1798723841;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6h2igF7iShdSIhyzjeJWcgbTAsPa6FMcK44Lp1KvPlc=;
-        b=IIew06CKelCJrQwIqDrKuKNK5GDxG7Bkj8FH/C3GyQ3gn+8RLWCygTC+zbFbEeoatx
-         wy+NNm2htkIeOcvx++StC2qF/Rehft1SCy9Kbps2vvsWCxwxeQyB46qoshOf5x45ypCJ
-         LJElaX7OcPqjhWG1PqlrcWjpLdrNSNaHSSyCiWQ1SRDQcFWOl6My6dmJCiBlf8rlT5BM
-         7R5jWLXI8IE1brIlelKH99sbl1QzuBYQ06d5XkyQRMknpfTkDNsOV3Cy7EvKISGknel+
-         pKI/IhHcjCHEz3WS8K6eBBZ9UICVeWTeqMeea/3o//T/ncGCpvSB4KEv+eSQSRyBw7wW
-         rWDQ==
-X-Gm-Message-State: AB4q+uGGHx/xkuGys8IyHiFOd5TnoEB9trVW3gCJoJGVVdNMWpi/Bm8j
-	T7KjTJq9thUuDXjtUmzVVIXniKkMrOvSRW/xTZLaRLDW4CCR3kMOIuIyoagNDeXkgZg=
-X-Gm-Gg: AZFdTZf9KQ96Mvz3TTaLVzeo8wvSAdtF1Yj+LTNj5ZtHZ1plIdkkkmJ4H/2KdZH3yic
-	e5AAhyoMs7VG/ubmXtEVvLjSJp29J7ZUW6eGk7BqH6NLZadITEemaUCM5Z/Nyk/CXXUhRiRmP6W
-	opit2KzdO90rBOKSRY24wfvSTaFUjAbr0rMvpOp+7vERnMrQe+dyyEbDRHlnVUebLa8qubwU1+6
-	CPVTj4Q9eoAUSS2Tqi/CbQH+g9f3usLTohRr49zYDdU4QHQw2i6eLUjlvv3afArJUEK56nR/MpO
-	sRlB4wfmPG1/GtDw/okbFeTLkrM0fkpRlaYZwIXYD5r8TKfYqbRY8tT4AQwnAjHHXCeFzt4L8gP
-	Dhx344JNaGOEM2UZ3AvUpt84VAjGPZoW+hf1VFNLPfQwvsRnedOGtY67Npr28yVMlfr9VTi2WPn
-	XkHyJeEuIMuoLnRQWSS8rWtVTEcfPCz+Md2Qa4QFUX185Lw9CNZC6qLsCEBpSZwiLzruUwRQVPu
-	Ka6kVoVMjZXOKQVP4+qiZV1wC05J2nvpRz8PphtoY6k65jOBEHo1XWgud9RZUgQZpsHUqz2LeNj
-	HcRcoZm//MVHtLPYavk10urugr8X9J2PuOjUx99shd2vcyUWbDt0jZjgdXA=
-X-Received: by 2002:a05:6402:c542:b0:6d6:cab7:7bc4 with SMTP id 4fb4d7f45d1cf-6d6cab7865bmr368398a12.27.1798119038794;
-        Thu, 24 Dec 2026 05:30:38 -0800 (PST)
+        bh=93BjEc7/wnraJZCLAA9KRbOzwi5rt0yvDfm3SY11HVc=;
+        b=ENlYN8aUOd37O+zhSQXg/8jpLseAoRlL6m4qN/mIhCcIuN9JU1OhIYP7Tj1LV9eRuI
+         5fNEEzx3wB5d70alDG+lm+fRFreFB8gANw29dYZqzDea3NJ+VhauncyTOROFcvBAQwN3
+         hltlR8IjfC7sWeO8x4tcTCzSkEm4myoeiBeLIRgd/GsqAYNSkEWF1wOii34EzU51VrRZ
+         wj42rBFgmRtmdTDZd+8mC+UupR7UW+i5caR0wrhJdM246XnoRGJ5ZlRCbJ+dPZO3wUKI
+         PWLekBhYhC27uW0uU0SoCshI+4R5mcrXZzUQEAcO6M9DzFaNPciOBNhb/zRWrIfGRYYG
+         tOYA==
+X-Gm-Message-State: AB4q+uEZAg9PwWD8wAt0H9aficWyq27My03rzFLntFkUw8y6REDbtvqY
+	LGJk5twhEWXj9bZMDAI8KPWvrhAM5VgPLF0eI+6HVlGtQoCOifkrRP77w1ZM+iqGLdM=
+X-Gm-Gg: AZFdTZc6UTJiTV9yb8UcluYiaHjaWKkip0dM7pWaZFiX4+pcY9dEYL24iYvi7BF2LBI
+	baC6UqlJPJa4Cd+Ma22jLdnG2inTJko4GUBlrJlgCq2NzNfssTF5Djvn9K9IxkF/DRu5C5sizGn
+	ofwY7z+YPDLMuXOPaM6OqWGuhiU/WOrpXePLd8xyVcjhxAwOk3O7RAgUhlc3L5jGs5MDjFXf/ZX
+	FSUu5R1hhap7YaJQvPSOajq3114MCF1g33QfGo35Rp4peEFXiTFMe6pcApNb+mZWlMn+kuupDgV
+	Q5WqRDwrr5pKTNPYQV49Cm7926us9fOEWakwJPpJOqofPlHlTwaGWISZxXIhohf2Q06MtF6btP7
+	IM0otFkMHaLASuYNNKyYnRZ5doJZAvPByldaizL5X/VEFslZzw1A3D4xfFux2NN8l+VR0e95eep
+	pZpOC4fsMi/EMMbqNgRSu7RqoRqTbsZKmDr1QyPhx3QASNJWA0AvcavU4uyuLjAimQBzDL+pFQG
+	V3/uBoz3CmU4D6xUL5V97bLKk1PxvpWF7fTtlr16WZpFmnohgyeMZwRAEvqvwTbHivIBck2NsEX
+	Ty9fd8yqH3c57A/qDtnmPvjgwAnw/qIw/1qHMW5VUvYE6PMg4H5F4LNSgkg=
+X-Received: by 2002:a05:6402:2713:b0:6d2:f173:66df with SMTP id 4fb4d7f45d1cf-6d300559a48mr5507429a12.45.1798119040969;
+        Thu, 24 Dec 2026 05:30:40 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:799:3a1:9700:2307:de8e:a814:88ab])
-        by smtp.googlemail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm3497069a12.32.2026.12.24.05.30.35
+        by smtp.googlemail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm3497069a12.32.2026.12.24.05.30.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:30:37 -0800 (PST)
+        Thu, 24 Dec 2026 05:30:39 -0800 (PST)
 Sender: Torstein Eide <torsteine@gmail.com>
 From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Thu, 24 Dec 2026 14:30:22 +0100
-Subject: [PATCH 4/6] btrfs: test writes during replace -r with preallocated
- sectors
+Date: Thu, 24 Dec 2026 14:30:23 +0100
+Subject: [PATCH 5/6] btrfs: test a RAID5/6 device replace with an
+ unreadable source
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-btrfs-raid56-replace-tests-v1-4-297c2ded347d@gmail.com>
+Message-Id: <20261224-btrfs-raid56-replace-tests-v1-5-297c2ded347d@gmail.com>
 References: <20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com>
 In-Reply-To: <20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com>
 To: fstests@vger.kernel.org
@@ -104,192 +104,143 @@ Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
  Christoph Berliner <caberliner@gmail.com>, 
  Torstein Eide <torsteine+linux@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798119022; l=5972;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798119022; l=4014;
  i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=P++6m/ockoiGkAIX3hf0C5b0NOj2gF1ss1+0H1ZVxps=;
+ bh=/w6gYMhnNbSgRVJdXLRpNKQ7Xy8wraMIGMlGar/UtHQ=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
  +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QI7YHVHq08LvorpLtbu77lmclIHmX6AEzXMLxb9Mm8xr3OBsz7FjZ+U6Bv7w7PcPYg3zPYFmyVM
- V2YvJwdrpNg4=
+ QN8YuAeJ0Ru/dbhC5tHeszAj9WVMxfv1pAwxTTy21J+3+FMsNX/01Dx6FCaU20W5j2Ao0HJ6v0D
+ 2UP5SRGMWugE=
 X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
  fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
-Test writes to a preallocated nocow file during "btrfs replace start -r" on
-RAID5 and RAID6, when the old device has old content in the preallocated
-sectors. The replace rebuilds them from P/Q, so the new device can get
-other content than the old device, from which the writes calculate P/Q.
-Also test this with a canceled replace.
+Test that all files can be read with other devices missing after a device
+replace of RAID5 and RAID6, when all reads from the data chunk of the old
+device fail. The replace must also rebuild the sectors without an extent,
+as P/Q still cover their old content.
 
 This currently fails and is fixed by the following kernel patch:
 
-  btrfs: raid56: write all data sectors to the dev-replace target
+  btrfs: scrub: copy free sectors of raid56 data stripes on dev-replace
 
 Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
 ---
- tests/btrfs/375     | 147 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/375.out |   2 +
- 2 files changed, 149 insertions(+)
+ tests/btrfs/376     | 99 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/376.out |  2 ++
+ 2 files changed, 101 insertions(+)
 
-diff --git a/tests/btrfs/375 b/tests/btrfs/375
+diff --git a/tests/btrfs/376 b/tests/btrfs/376
 new file mode 100755
-index 000000000000..26fb0869d26a
+index 000000000000..b9f44cf21c05
 --- /dev/null
-+++ b/tests/btrfs/375
-@@ -0,0 +1,147 @@
++++ b/tests/btrfs/376
+@@ -0,0 +1,99 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Torstein Eide.  All Rights Reserved.
 +#
-+# FS QA Test 375
++# FS QA Test 376
 +#
-+# Test sub-stripe writes behind the copy position of "btrfs replace start -r" on
-+# RAID5/6, next to preallocated sectors that were never written. The device can
-+# hold old content in these sectors that P/Q do not match. The replace rebuilds
-+# them from P/Q, so the new device gets other content. A later write calculates
-+# P/Q from the content of the old device, so it must also send this content to
-+# the new device. If not, the write is lost when another device fails later.
-+#
-+# Also cancel the replace after the writes: P/Q must match the old device then.
++# Test a device replace of RAID5/6 when the old device cannot read its data
++# chunks. All its sectors must be rebuilt, also those without an extent: P/Q
++# still cover their old content. There is no csum for them, and a failed read
++# must not stop the replace.
 +#
 +. ./common/preamble
-+_begin_fstest auto replace raid volume prealloc
++_begin_fstest auto replace raid volume eio
 +
 +_cleanup()
 +{
 +	cd /
-+	if [ -n "$replace_pid" ]; then
-+		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
-+		wait
-+	fi
-+	_scratch_unmount &> /dev/null
-+	_dmsetup_remove $delay_name
++	_dmerror_cleanup
 +	rm -r -f $tmp.*
 +	_btrfs_rescan_devices
 +}
 +
 +. ./common/filter
++. ./common/dmerror
 +
-+_require_xfs_io_command "falloc"
-+_require_dm_target delay
-+_require_chattr C
++_require_dm_target error
++# checked after each workload
++_require_scratch_size_nocheck $((2 * 1024 * 1024))	# kB
 +_require_btrfs_command inspect-internal dump-tree
 +_require_scratch_dev_pool 5
 +_require_scratch_dev_pool_equal_size
-+# checked after each workload
-+_require_scratch_size_nocheck $((2 * 1024 * 1024))	# kB
-+_require_command "$FILEFRAG_PROG" filefrag
 +_require_btrfs_raid_type raid5
 +_require_btrfs_raid_type raid6
 +_require_btrfs_fs_feature raid1c34
 +_require_btrfs_forget_or_module_loadable
 +
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: raid56: write all data sectors to the dev-replace target"
-+
-+delay_name=delay-spare.$seq
-+delay_dev=/dev/mapper/$delay_name
-+dev_size=$((2 * 1024 * 1024 * 1024))
-+
-+# The offset between the logical address and the file position of each extent.
-+extent_pos()
-+{
-+	$FILEFRAG_PROG -v -b4096 $1 | _filter_filefrag | \
-+		$AWK_PROG -F '#' '{ printf "%.0f\n", $1 - $3 }' | sort -u
-+}
++	"btrfs: scrub: copy free sectors of raid56 data stripes on dev-replace"
 +
 +# $1: data profile, $2: metadata profile, $3: number of devices,
-+# $4: "cancel" or "", $5...: sets of devids to lose
++# $4...: sets of devids to lose
 +workload()
 +{
-+	local data=$1 meta=$2 ndevs=$3 cancel=$4
-+	local what="$data${cancel:+, $cancel}"
-+	local file=$SCRATCH_MNT/prealloc
-+	local i pos src physical
++	local data=$1 meta=$2 ndevs=$3
++	local i dev opts physical len
 +
-+	shift 4
++	shift 3
 +	_scratch_dev_pool_get $ndevs
 +	_spare_dev_get
-+	src=${SCRATCH_DEV_NAME[1]}
 +
-+	# The device was in use before: mkfs -K keeps its old content.
-+	$XFS_IO_PROG -d -c "pwrite -q -i /dev/urandom -b 4M 0 512M" $src || \
-+		_fail "write to $src failed"
-+	_scratch_pool_mkfs -K -b $dev_size -d $data -m $meta \
-+		>> $seqres.full 2>&1 || _fail "mkfs failed"
++	_scratch_pool_mkfs -b 2G -d $data -m $meta >> $seqres.full 2>&1 || \
++		_fail "mkfs failed"
 +	_scratch_mount
-+
-+	touch $file
-+	$CHATTR_PROG +C $file
-+	$XFS_IO_PROG -c "falloc 0 32M" $file
-+	# The data to copy goes to the second data chunk.
-+	physical=$(_btrfs_fill_first_data_chunk)
-+	[ -n "$physical" ] || _fail "no second data chunk"
-+	$XFS_IO_PROG -f -c "pwrite -q -i /dev/urandom -b 1M 0 96M" \
-+		$SCRATCH_MNT/fill || _fail "write failed"
-+	rm $SCRATCH_MNT/pad*
++	# Each file fills one data stripe of 64K.
++	for ((i = 0; i < 300; i++)); do
++		$XFS_IO_PROG -f -c "pwrite -q -i /dev/urandom 0 64K" \
++			$SCRATCH_MNT/file$i || _fail "write failed"
++	done
 +	_scratch_sync
-+	pos=$(extent_pos $file)
-+
-+	# scrub_speed_max does not slow down "replace -r".
-+	_dmsetup_create $delay_name --table \
-+		"0 $(blockdev --getsz $SPARE_DEV) delay $SPARE_DEV 0 0 $SPARE_DEV 0 40" || \
-+		_fail "dmsetup failed"
-+	$BTRFS_UTIL_PROG replace start -B -f -r 2 $delay_dev $SCRATCH_MNT \
-+		>> $seqres.full 2>&1 &
-+	replace_pid=$!
-+	if ! _btrfs_wait_replace_offset $replace_pid $physical $dev_size; then
-+		wait $replace_pid || _fail "replace failed"
-+		_notrun "replace finished before the writes"
-+	fi
-+
-+	# The first data chunk is copied. Write one block in every second data
-+	# stripe.
-+	for ((i = 0; i < 256; i++)); do
-+		echo "pwrite -q -i /dev/urandom $((i * 128 + 8))K 4K"
-+	done | $XFS_IO_PROG $file || _fail "write failed"
-+	$XFS_IO_PROG -c fsync $file || _fail "fsync failed"
-+	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT > $tmp.status
-+	cat $tmp.status >> $seqres.full
-+	if ! grep -q "% done" $tmp.status; then
-+		wait $replace_pid || _fail "replace failed"
-+		_notrun "replace finished before the writes"
-+	fi
-+	[ "$(extent_pos $file)" == "$pos" ] || _notrun "the writes were not in place"
-+
-+	if [ -n "$cancel" ]; then
-+		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT >> $seqres.full 2>&1 || \
-+			_fail "cancel failed"
-+		wait $replace_pid
-+	else
-+		wait $replace_pid || _fail "replace failed"
-+	fi
-+	replace_pid=
-+
-+	md5sum $file > $tmp.md5
++	# Free one of the two data stripes of each full stripe.
++	for ((i = 0; i < 300; i += 2)); do
++		rm $SCRATCH_MNT/file$i
++	done
++	_scratch_sync
++	md5sum $SCRATCH_MNT/file* > $tmp.md5
 +	_scratch_unmount
-+	_dmsetup_remove $delay_name
-+	_btrfs_rescan_devices
-+	_scratch_mount
-+	_btrfs_check_files_degraded $tmp.md5 "$what" "$@"
-+	_check_scratch_fs
++
++	# All reads in the data chunk of devid 1 fail.
++	_btrfs_get_raid56_data_chunks 1 > $tmp.chunks
++	[ $(wc -l < $tmp.chunks) -eq 1 ] || _fail "expected one data chunk"
++	read -r physical len _ < $tmp.chunks
++	_dmerror_init
++	_dmerror_reset_table
++	_dmerror_mark_range_bad $((physical / 512)) $((len / 512))
++	_dmerror_load_error_table
++	$UDEV_SETTLE_PROG > /dev/null 2>&1
++	_btrfs_forget_or_module_reload
++	opts="device=$DMERROR_DEV"
++	for dev in ${SCRATCH_DEV_NAME[@]:1}; do
++		opts+=",device=$dev"
++	done
++	_dmerror_mount -o $opts || _fail "mount failed"
++
++	$BTRFS_UTIL_PROG replace start -B -f 1 $SPARE_DEV $SCRATCH_MNT \
++		>> $seqres.full 2>&1 || _fail "replace failed"
++	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT >> $seqres.full
++	_btrfs_check_files_degraded $tmp.md5 "$data" "$@"
++	_dmerror_cleanup
++	# SCRATCH_DEV is not in the filesystem any more.
++	_check_dev_fs $SPARE_DEV
 +	_spare_dev_put
 +	_scratch_dev_pool_put
 +}
 +
-+for cancel in "" cancel; do
-+	workload raid5 raid1 3 "$cancel" "1" "2" "3"
-+	workload raid6 raid1c3 4 "$cancel" "1 2" "1 3" "1 4" "2 3" "2 4" "3 4"
-+done
++workload raid5 raid1 3 "2" "3"
++workload raid6 raid1c3 4 "2 3" "2 4" "3 4"
 +
 +echo "Silence is golden"
 +_exit 0
-diff --git a/tests/btrfs/375.out b/tests/btrfs/375.out
+diff --git a/tests/btrfs/376.out b/tests/btrfs/376.out
 new file mode 100644
-index 000000000000..86aae4c4a4b5
+index 000000000000..d4176d911720
 --- /dev/null
-+++ b/tests/btrfs/375.out
++++ b/tests/btrfs/376.out
 @@ -0,0 +1,2 @@
-+QA output created by 375
++QA output created by 376
 +Silence is golden
 
 -- 
