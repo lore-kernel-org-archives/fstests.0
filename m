@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192071;
-	b=IFOhmJKi6bTxrjvPvpggNIyRwBgiTzH49okDIrh7CACiC+ZZGPeqe8uKSGwpV9/0fhz1
-	 Wxo5RjTMXMJuNFOboyLFu8bwmQ8a+F/G5Sr+pPjZHc6MI9FYjewrFj7ohss7Dn3MidnO2
-	 KczGJ9B1pB4XzdXiHb9Pu6zYHd+JJVF93SR/FtRFr10h73cRybzdiRwYtRw9887WT+pt4
-	 HTyzSJUfCjpV8tgTbEQg0EXmC5rONmHYLHv8v76zqG4lK5S9YBQDQWJK2fNilMx6aguum
-	 oBct0+9Z78u7k7ixi4riD3B/wFLKnJVZUj/ElyD+cUNDqidt+07aeqRnWlwkDGvGgPw==
+	t=1798195138;
+	b=bnR6BHS/F7yUs0Y+Hq5oQJ2MUDECjLOVVTf65DFvRYWCFYT1sNKgyP3X0kicIfjGVOG2
+	 lnbq9y8R8bVQZTlqi8TAs2aEQYRKRddNYEitvFFchUoYobgbiOVRTQKlnbkTXjC2pSoZy
+	 iEqgqykEYMkdvbRTUfstT7MzchGfdCWYd1Jgcolju4R1gVji1EsMLJImdUHiQFCrQdT17
+	 y1P1hfN42MNCZgvCBZVh5YlebwOTxXvGOrFaZpNrKo1ZElWlGvJwJVQcEdlvuIXgYMFYa
+	 6r4kIk8ESUV6yF0nYKMtxO7WR+TGT8SCTYCzJZ8+xHbeoxc/Kh0b6liZOTJQeKxwycA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192071;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xF55epodrH244DtGTR/bj7mGNGqxxn/3vXbEKVfHMPY=;
-	b=RyCWwUkHqU6CgDsmpPPjjMPQ1bivYKlM4of9C26l/kj6fD4/V6qa+Jtncm9krXB1dYIG
-	 juTwfs38UKp9L7gFIxe4f/z53U1ERPCjbPwal6ZvZ26REkfJ8GQG5VjQyE/PdKVgo63gM
-	 9gv15uovcfuYBGgRMNJCQUiysBHTjbd7YHjzP8zPlA1VNKjmvfAfXIMdvCxqdMDYUCkco
-	 +V7/+UDnez02QYqf1Px2ZnZ/nB9HfuqF1B172ihwWpC0QpidFy2aJtLR2VMH7qDC7cmyJ
-	 4BozCzQQtX2dQkOIZE2rh+o1waEna6GSdss+d9sQ7h5ucu+Tt3nvSQUIh8L2aA1s0kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195138;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=sp/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=;
+	b=SC5RKvOWq4P77sEedPj5Br/TUxudc11oIKuSXZaxFbUd/vd4wPfPycB9N215p0w7uZyu
+	 JOCrrlhWe1e/tOJRLOK0SA3X+VY4S+s2xyC6oUwDDDa9ywuwZEFwE20wNPCrTX3dhHH6V
+	 UsSnSI+gK7L39yW1YyukMmNGvyz3at20EKckjpSYCikOpUS7iP1UYYDYaWgrfgZJK9xJn
+	 YrCVIichiXKi5YT7TMrfx7eftoTI1me8W08fY5Us1kUxGTCU3e4XkfIf5Sg0R6fY8+TkU
+	 m2YyJ/cECcTZq+OINsTn+oYagxZTmRaRprR7HkSBNqhKHPzSj/JwCjCbhg0iZBb/ZMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZSKkbNn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35E6606A31A;
-	Fri, 25 Dec 2026 09:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB27D606A31A;
+	Fri, 25 Dec 2026 10:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB27D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZSKkbNn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F711F000D9;
-	Fri, 25 Dec 2026 09:47:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192071;
-	bh=xF55epodrH244DtGTR/bj7mGNGqxxn/3vXbEKVfHMPY=;
-	h=From:To:Cc:Subject:Date;
-	b=FZSKkbNnG87GVfxqDCVGCp4Bk7HS6UFVIMWvi4vPD2ut8KgKXYCkXcWOFhqQgpMGz
-	 xB0JsLrpklSJk8t2tJ4ElTyXb/FoLelD9GsEIQEzbFVGCUWTCBLUhXRhHWXXGwcf+1
-	 ylcLXKQtYUn59Vg+8lbuIf7Q90vTgainm7jGhvSHj+7d40gTPfOXOy4tGjJAwXQ8dr
-	 V2pX5X1ZgQzqifeq+woHkIyXfbBTUCTYRFj00Y/cnTpiRzZcS+/IX8QIWuJED8LTML
-	 MzYBjA9yA0RT6CR90zff4z6otLvSgJ073HZW2dUh0vEzKFRFvLyuR5L99ITERytgYo
-	 PgnIj80u6UzyA==
-From: Zorro Lang <zlang@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sp
+	/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=; b=WC3qfG+rCr5VzmduNl
+	CliZUlO9Tp92R2GwEfAjGaRXEQ3os39FQCmQavO98E9lPjjoBBnr1V7HYFmH6vWv
+	grVDlU4FjdWPDX5WUajVn6ig47o2OOYrO4FWqL3vaXIWgYVFik1MeDnhuzCwXhrR
+	li0AX4vRrONf+5uY5d7WxERVw=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD33zG5Ry5rF2TCQw--.35146S2;
+	Fri, 25 Dec 2026 18:38:50 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
 To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org
-Subject: [PATCH] generic/747: recover from ENOSPC on unallocatable free space
-Date: Fri, 25 Dec 2026 17:47:48 +0800
-Message-ID: <20261225094748.1582964-1-zlang@kernel.org>
-X-Mailer: git-send-email 2.52.1
+Cc: amir73il@gmail.com,
+	linux-unionfs@vger.kernel.org
+Subject: [PATCH v2] overlay/093: test immutable operations through open files
+Date: Fri, 25 Dec 2026 10:38:49 +0000
+Message-Id: <20261225103849.2552667-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -56,119 +60,137 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD33zG5Ry5rF2TCQw--.35146S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF1DtF4DJw1DJr4xWF17ZFb_yoWrGr1fp3
+	yFg3s0gwnxW3WIqwnxKFZ2vFy5uw4kCF1UZrs2vry3XryUWw4Syay8K34aqa48JF97Xw1Y
+	v390qr9rCw1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeE_NUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RpmdGsuR7pRLAAA38
 
-The test uses statfs as a heuristic water level: while used <95% it
-creates files, otherwise it deletes.  Near the boundary the reported
-free space can exceed what is actually allocatable: on btrfs the
-buffered writeback backlog (reserved but unwritten space) is
-invisible to statfs, so a single file can cross the remaining data
-space and get ENOSPC while statfs still reports hundreds of MB free
-(e.g. f_bavail 517M with a 388M backlog and a 235M file).  The test
-then aborts; on btrfs this reproduces reliably (10/10 at the 8G
-scratch size), while ext4 and xfs pass because their statfs accounts
-for pending reservations.
+Test write, truncate, and fallocate through a writable overlayfs file opened
+before the immutable flag is set.
 
-On ENOSPC only, remove the partial file, free one file and sync (via
-_delete_random_file, which drains the writeback backlog and commits
-the transaction to release extents), and retry the write, at most 10
-times; any other error, or persistent ENOSPC, remains fatal, so real
-space-accounting bugs are still caught.
-
-Signed-off-by: Zorro Lang <zlang@kernel.org>
+Run each operation on the same xfs_io file descriptor used to set the flag.
+Cover an upper-origin file and a lower file copied up by the initial
+writable open. Clear the flag on the backing upper inode so the test also
+cleans up after kernels that do not enforce it through the overlay inode.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- tests/generic/747 | 36 +++++++++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 7 deletions(-)
+Changes in v2:
+- Match the xfs_io operation names in expected failure output.
+- Exercise the test against the v3 overlayfs patch on an ext4 upper layer.
 
-Hi,
+Tested: xfstests overlay/093 on x86_64 QEMU with the v3 overlayfs patch
+applied; passed all 1 tests.
 
-I'm not sure this is the best solution, though it's the best I can come
-up with for now. If anyone has a better idea, please feel free to share.
+tests/overlay/093     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/overlay/093.out |  2 ++
+ 2 files changed, 94 insertions(+)
 
-From a quick look (as above and below), this doesn't seem to be a btrfs
-bug, so I chose to fix it on the xfstests side. Corrections are welcome
-if the btrfs folks think otherwise.
-
-* Verified with ./check -i 10 generic/747 on btrfs (10/10 pass) and
-  single runs on ext4 and xfs (pass).
-* Measured at the failing creates on the 8G btrfs scratch, four
-  consecutive failures, decision time vs ENOSPC moment:
-
-    decision-time:                  actually free data space
-    f_bavail  backlog  file         (btrfs fi usage -b)
-    557M     419M     154M          545M
-    517M     388M     235M          517M
-    624M     465M     225M          612M
-    493M     392M     202M          493M
-
-  Each failure happens exactly when backlog + file crosses the free
-  data space, while f_bavail still reports roughly that space: it
-  cannot see the reserved-but-unwritten backlog, and may also include
-  a few MB of unallocated device space via
-  btrfs_calc_avail_data_space().
-* At the ENOSPC moment f_bavail is 0 and df shows 100% (the data
-  chunks are full), while f_bfree still reads ~500M -- the free space
-  inside the metadata chunks, which is correctly not part of
-  f_bavail.  The kernel's ENOSPC is therefore genuine, not a btrfs
-  accounting bug.
-
-Thanks,
-Zorro
-
-diff --git a/tests/generic/747 b/tests/generic/747
-index 44834186..3bce1311 100755
---- a/tests/generic/747
-+++ b/tests/generic/747
-@@ -33,13 +33,35 @@ _create_file() {
- 	local file_sz=$2
- 	local dd_extra=$3
- 
--	POSIXLY_CORRECT=yes dd if=/dev/zero of=${file_name} \
--		bs=${bs} count=$(( $file_sz / ${bs} )) \
--		status=none $dd_extra  2>&1
-+	local out
-+	local retries=0
+diff --git a/tests/overlay/093 b/tests/overlay/093
+new file mode 100755
+index 0000000..dc1fd9c
+--- /dev/null
++++ b/tests/overlay/093
+@@ -0,0 +1,92 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# FS QA Test 093
++#
++# Writes, truncates, and fallocates through an open overlayfs file must fail
++# after the immutable flag is set, for upper and copied-up files.
++#
++. ./common/preamble
++_begin_fstest auto quick perms
 +
-+	while true; do
-+		out=$(POSIXLY_CORRECT=yes dd if=/dev/zero of=${file_name} \
-+			bs=${bs} count=$(( $file_sz / ${bs} )) \
-+			status=none $dd_extra 2>&1)
-+		[ $? -eq 0 ] && return
++# Import common functions.
++. ./common/attr
++. ./common/filter
 +
-+		echo "$out" >>$seqres.full
++_require_test
++_require_scratch
++_require_chattr i
++_require_xfs_io_command "chattr"
++_require_xfs_io_command "falloc"
 +
-+		# Only recover from ENOSPC: statfs can lag behind buffered
-+		# writes (on btrfs, pending writeback reservations are
-+		# invisible to f_bavail), so a write may hit ENOSPC before
-+		# the fill threshold is seen.  Free a file and sync, then
-+		# retry a bounded number of times; any other error, or
-+		# persistent ENOSPC, is fatal.
-+		if ! echo "$out" | grep -q "No space left on device"; then
-+			break
++_scratch_mkfs
++
++lowerdir=$OVL_BASE_SCRATCH_MNT/$OVL_LOWER
++upperdir=$OVL_BASE_SCRATCH_MNT/$OVL_UPPER
++mkdir -p "$lowerdir" "$upperdir"
++
++for layer in upper copyup; do
++	for operation in write truncate fallocate; do
++		name="ovl-immutable-$layer-$operation"
++		if [ "$layer" = upper ]; then
++			printf original > "$upperdir/$name"
++		else
++			printf original > "$lowerdir/$name"
 +		fi
-+		if [ $retries -ge 10 ]; then
-+			break
-+		fi
-+		retries=$(($retries + 1))
-+		rm -f $file_name
-+		_delete_random_file
 +	done
- 
--	if [ $? -ne 0 ]; then
--		_fail "Failed writing $file_name"
--	fi
-+	_fail "Failed writing $file_name"
- }
- 
- _total_M() {
-@@ -56,7 +78,7 @@ _used_percent() {
- 
- _delete_random_file() {
- 	local to_delete=$(find ${SCRATCH_MNT} -type f | shuf | head -1)
--	rm $to_delete
-+	[ -n "$to_delete" ] && rm $to_delete
- 	_scratch_sync
- }
- 
--- 
-2.52.1
++done
++
++_scratch_mount
++
++clear_immutable_flags()
++{
++	local file
++
++	for file in "$upperdir"/ovl-immutable-*; do
++		[ -e "$file" ] || continue
++		$CHATTR_PROG -i "$file" > /dev/null 2>&1
++	done
++}
++_register_cleanup clear_immutable_flags
++
++check_open_file_operation()
++{
++	local layer=$1
++	local operation=$2
++	local command=$3
++	local name="ovl-immutable-$layer-$operation"
++	local file="$SCRATCH_MNT/$name"
++	local upperfile="$upperdir/$name"
++	local output="$tmp.$name"
++	local command_name=$4
++
++	# xfs_io opens the file before running these commands.  Keep that fd
++	# open while setting the flag and attempting the operation.
++	$XFS_IO_PROG -x -c "chattr +i" -c "$command" "$file" > "$output" 2>&1
++	if ! grep -Eq "^$command_name:.*(Operation not permitted|Permission denied)" \
++		"$output"; then
++		echo "$layer $operation did not fail on the immutable file"
++		cat "$output"
++	fi
++
++	# On older kernels, clean up through the backing upper inode in case
++	# the immutable flag was copied to the upper filesystem.
++	$CHATTR_PROG -i "$upperfile" > /dev/null 2>&1
++
++	if [ ! -e "$upperfile" ]; then
++		echo "$layer $operation did not create an upper file"
++	elif [ "$(stat -c %s "$file")" != 8 ] ||
++	     [ "$(cat "$file")" != original ]; then
++		echo "$layer $operation changed the immutable file"
++	fi
++}
++
++for layer in upper copyup; do
++	check_open_file_operation "$layer" write "pwrite 0 1" pwrite
++	check_open_file_operation "$layer" truncate "truncate 0" ftruncate
++	check_open_file_operation "$layer" fallocate "falloc 0 4096" fallocate
++done
++
++echo "Silence is golden"
++status=0
++exit
+diff --git a/tests/overlay/093.out b/tests/overlay/093.out
+new file mode 100644
+index 0000000..f1c4027
+--- /dev/null
++++ b/tests/overlay/093.out
+@@ -0,0 +1,2 @@
++QA output created by 093
++Silence is golden
 
