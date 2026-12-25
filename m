@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798213845;
-	b=u6cOwQQ0B3YUjMOXXjuWI8wN06lPk0++h4IX6hvfwj+I5zeuQZnkjvNZar74ygThKWn1
-	 985bG8An7fPacH/kd9LOZsokHB+xaeOX6i4GSoasmjTWjv4f82fz5cOT2K9L36Qxd7ZC9
-	 cq55+gOYHLMJvFL7GgFtvl170V1tj5xVRsTSM5CQuedylJWk1n8y1nDfDp1/N5WdyiDRa
-	 2yXMmgci+hG7Q7Z6qshKd49GbFHvCid5BDaAhSSin5fBpcx9JytoXgIwyPq7TX1kwlBDS
-	 Pt6HbOj43jQXzVmny98QZzfYlJMKvAAPij3NXZP/TXzOOgEFh6haNZjn8V5/NwJwVjg==
+	t=1798216062;
+	b=zVFJc25B4yCZitFfBrvxDOcgVYw8KUy/RIaymGH9ykr0eWy7c8tpXCtS+86QZQ9JTrGq
+	 //E9xP6+Dy03baYZpSEjohT0D2scEQfyBD+uF4eAVdLqdmRw1JgvSv5f6w6WaU/U/bgea
+	 s+eHVyWzoKXtZ61+q1LPWB/Bhx8MzjZ/4lO8tJQgNm98bIyZrPT8EX8k70piEmpLy4dOI
+	 jJL6JIVPH+0ZqOO7Tu7Cfy2FNfRzwi9jfDPrEoOAUUArOatc1AOZxs+V+qDYzJ/W2bfeH
+	 4x09BZJnckOuwvDmrf8NFoiDInM53PRbmoJlBAkOD1dAxlL2ZQf/W12K3MxsuGhQLKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798213845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216062;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Subject:MIME-Version:
 	 Content-Type:Content-Disposition;
-	bh=4Q5yNv6kDXZVqxp3SNBb2LQAULQWL1DPaQDX5bdyEvY=;
-	b=ElnTvBCSUOPT1cbuSkLxjHeLvsWdVTJjZcJ6rBPyeAYT69+2j6HKs0vCNYz7LaWsoFyY
-	 pM0CH4sj8rMkpr6V2bNHL7XXJVi0Bwug3jkKMWfALOUAmMAXPtRc8lKmFzVMLKO/eWzKR
-	 d3fiIivNA35V6Op3b4ciUe3Z2bdkevIgPR/uk/OMbAnq9aIiAAYxTLOKpmiLFI47bMgCa
-	 QqCeT77UK9YWFBBbI/QXogHxPHqsng3/4bnJdc77t2hkc9XfbBHUh6cgWFrgini5yTdl0
-	 zpJBWQsQUukreXIz9TI0iTk2nPEuqUX3d8vkYVDIUNkIFy32FT12xtuU/jnR48qMLrw==
+	bh=xwUsfAgsjLAIjdWk+HTTWJJwVfbIpSp/IZOlfT+fphE=;
+	b=q5sqkhkDF3Paxma2tZ2OOOTB+q4AEOF9ybP75wu0qtp/a07BoqX/sL33YmqXe665meft
+	 FyxaPqqF3j8JtV+PVgAecGILgwLlgFZEITZkp10v3MPrEf2mQk8+jZ+z2mI/d51SuYMyM
+	 FnuLuMeIQ/NUgRICnW0OBUFSkSioo0ClpS0jejFh5J8C0L7W2iy0+bRG+N7BQgPT8DMQo
+	 GIvLPip1Mbh8ADzX3HTWjUMBsrLq21AV0nQjYgOJ0I4MvSI+ahG3Z/GHzi8qaz3eENDfO
+	 ncGB/1VQqAf35F3xv0uTtTpY5Mzj+fXtMnHicQRDGloh8eZa3O1v6bk4W7MVqwBzL5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNK5NPlV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qxsu/olh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615D2606A31A
-	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 15:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430B5606A31A
+	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 16:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNK5NPlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2481F1F000D9
-	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 15:50:43 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxsu/olh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03BC1F000DA
+	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 16:27:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798213844;
-	bh=4Q5yNv6kDXZVqxp3SNBb2LQAULQWL1DPaQDX5bdyEvY=;
+	s=k20260515; t=1798216061;
+	bh=xwUsfAgsjLAIjdWk+HTTWJJwVfbIpSp/IZOlfT+fphE=;
 	h=Date:From:To:Subject;
-	b=hNK5NPlVmdNz/tkjE9RBlLJBM7eiYfbuOjH1iiBR3IM7qCvCynI9Pf4NhA0UJO3fd
-	 b6Qd0sm9d0x9aYGM0NN9Wv60lvW4sqO7BOPio7IafBR6L/qMd4BDXA7TsXH1Mer+wc
-	 4wbIA0PiXN4t0rIBbag8rqQJfgCUJbhP0wjocpt9G5Yhgp0x8NZ+SE6hnxmpOj0W2i
-	 KqZd783xtUZaDbI2w/rgVfc+ZQLuaR4YzX4oBdjc9TFWei2a+DaBxXp5TF29sQDeSj
-	 OQvfNnheB6DS+QIyE876NpwHPxGOVuUQUcothueewoKGBWf1V3co+muuZUyyu59YjR
-	 ZOhAm4CjqVWyA==
-Date: Fri, 25 Dec 2026 23:50:40 +0800
-Message-ID: <828fe9cb62964a3ba6401413f98475c7@kernel.org>>
+	b=Qxsu/olhpa+q/Q33nhZTxzdcP3kgIGGuL6vu5Fvh2Lvb6hwgoTwK8SxH11lMIJc5h
+	 i69cD7NL2CXOYhZXyYMHJeMizTnCZXn7pJ0N0pgPOnOyY2sf2looiCakLZYZi8w/mc
+	 RSGDNIzVJUqaQZ/1/K9j0CkO4LwMr4o1v3RqQBUkM3E5An+YcrYVO4NkC8jZIykU+u
+	 7yB5odWLpC61uUacvJQNH8hs3iim3An1C9EziWBlZh7Rzn5Y+ukHoOyLkALW1qouif
+	 z5Kqtc+MKvEBprkaZtlkiE/yrPc/c1Ms0iQNVMb16jAnhcv7QP/6pOSnKVecSIoyrK
+	 qJJ8XfSjlQq1g==
+Date: Sat, 26 Dec 2026 00:27:36 +0800
+Message-ID: <4f0283fc5373eaf9ef0545fe0927d2b0@kernel.org>>
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
-Subject: [ANNOUNCE] fstests: merge v2026.12.07 onto master branch
+Subject: [ANNOUNCE] fstests: for-next branch updated to v2026.12.25
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -54,134 +54,165 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha256;
-  protocol="application/pgp-signature"; boundary="X4HOQJyIVtMb"
+  protocol="application/pgp-signature"; boundary="DP7n9L2nO3Qs"
 Content-Disposition: inline
 
---X4HOQJyIVtMb
+--DP7n9L2nO3Qs
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Hi all,
 
-The master branch of the xfstests repository at:
+The for-next branch of the xfstests repository at:
 
 	git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git
 
-has just been updated to v2026.12.07 version.
+has just been updated and tagged as v2026.12.25 release.
+
+Release Notes:
+1) 9 new test cases in this release: include btrfs/365, generic/816~820,
+   overlay/092, xfs/684 and xfs/842. There're nearly all regression
+   tests for recently fixed kernel bugs.
+2) ./check framework upgrade: New loop-family options to repeat tests
+   automatically — --loop, --loop-on-fail (long alias for -L),
+   --loop-while-successful, plus long aliases --iterate and
+   --iterate-while-successful.
+3) Expanded coverage: xfs/633 now verifies that xfsdump/rdump restores
+   xattr values; generic/804 looks up the last sector instead of
+   calculating it, avoiding wrong offsets on some devices.
+4) Infrastructure fixes: common/populate no longer exhausts scratch space
+   from metadump caching; _require_file_attr{,_special} now checks for the
+   file_attr helper; btrfs helpers use _btrfs_get_fsid instead of findmnt.
+
+More fixes or updates refer to below.
+
+Thank you all for your help and contributions over the past year. Wishing
+everyone a Merry Christmas and a Happy New Year in advance!
 
 Thanks,
 Zorro
 
-The new head of the master branch is commit:
+The new head of the for-next branch is commit:
 
-51346b3cce8c btrfs: test an incremental send scenario with hole punching
+a4e24f0a007b check: add --loop-while-successful option
 
 New commits:
 
-Amir Goldstein (1):
-      [9268c3c869d3] common/overlay: fix _check_overlay_feature for default-on param-less options
-
-Andrey Albershteyn (1):
-      [e7970a7da5d2] xfs: add tests using xfs_admin to the admin group
-
 Avinesh Kumar (1):
-      [a9493111e5b4] xfs/654: don't complain if the healthmon xfs_io already exited
+      [326cfd04bb9a] generic/804: look up the last sector instead of calculating it
 
-Daejun Park (5):
-      [65478b0af491] xfs: test that swapext waits for in-flight direct I/O
-      [de86ae74d69d] src/t_dir_offset2: do not check d_ino of a stale first entry
-      [78fc19eb4779] overlay: test d_ino of hard links in an impure dir
-      [d99f49c91afb] xfs/438: retry failed metadata writes again
-      [e41d3aa14088] xfs/438: fail metadata writes with the buf_ioerror error tag
+Barnali Guha Thakurata (2):
+      [5b83a6540c8b] common/populate: avoid test directory space exhaustion from metadump caching
+      [7dae5b0e7cd1] xfs/601: skip test if TEST_DEV has insufficient space
 
-Filipe Manana (1):
-      [51346b3cce8c] btrfs: test an incremental send scenario with hole punching
+Christopher Lusk (1):
+      [97c80aaab151] generic: kill a truncate just before it zeroes the EOF block
 
-Giuseppe Scrivano (2):
-      [7a38c0ccaea5] overlay: add a test for redirect_dir=followdata
-      [36fbf4abaf1f] overlay: accept EIO for metacopy files with missing lazy data
+Ding Feng (2):
+      [c5e1353a06a8] generic: test that insert range respects RLIMIT_FSIZE
+      [ce82fd89c816] generic: punch a hole past EOF over preallocated blocks
 
-Hengyu Liang (1):
-      [2978c5bef7d8] xfs: test that statfs does not report negative free blocks
+Eric Biggers (1):
+      [c75ec99f4d3c] generic/572: remove check for EBUSY
 
-Hungyu Lin (2):
-      [6c318c74a9bb] generic: test overlayfs casefold flag changes
-      [21e23cdc8205] generic: test whiteouts on casefolded overlay layers
+Filipe Manana (3):
+      [9d97841575c3] generic: test fsync of file written with direct IO after inode eviction
+      [22cedaa6ce38] btrfs: test rename exchange with subvolume stubs
+      [4fa345ea61db] generic: test fsync of a file in a new direcory with a hardlink removed
 
-Johannes Thumshirn (1):
-      [797ca4a9a76c] generic: test that fsync on zoned doesn't fail with -EAGAIN
+Josef Bacik (2):
+      [f328edbd7b7b] xfs/177: let bulkstat finish before reclaim runs
+      [3b236bfbd546] xfs/841: compare the tree once, after the last mkfs
 
-Josef Bacik (1):
-      [d713c0cef1e3] overlay: test that syncfs and unmount persist all changes
+Kyuwon Cho (1):
+      [d23f42eadec9] xfs: test same-inode exchange range to EOF
 
-Sahaj Chaudhari (1):
-      [dcf24c4a49a2] ext4: test reserved GID block allocation
+Mohamed Bekheira (1):
+      [cb856301822a] xfs/633: check that rdump restores xattr values
+
+Su Yue (1):
+      [7a39e8d63f50] btrfs: call _btrfs_get_fsid instead of findmnt
+
+Theodore Ts'o (1):
+      [841799386dad] check: add --loop option to run each test multiple times
+
+Todd Neal (1):
+      [604e814452d8] overlay: test ACL changes on files from a ramfs lower
+
+Yifan Feng (1):
+      [c645d69aebd9] xfs: test that a remount keeps inode32 and max_atomic_write
+
+Zorro Lang (3):
+      [ebb45de07b22] check: add long aliases --iterate and --iterate-while-successful
+      [ab192a46f576] check: add --loop-on-fail long alias for -L
+      [a4e24f0a007b] check: add --loop-while-successful option
 
 koraynilay (1):
-      [32ca1b0b0193] generic: add test for garbled stat output from negative nanoseconds
+      [a6558d0937fc] common/rc: require file_attr program in _require_file_attr{,_special}
 
 
 Code Diffstat:
 
- common/overlay        |  37 +++++----
- src/t_dir_offset2.c   |  15 +++-
- tests/btrfs/362       |  84 +++++++++++++++++++++
- tests/btrfs/362.out   |   7 ++
- tests/ext4/309        |  75 +++++++++++++++++++
- tests/ext4/309.out    |   2 +
- tests/generic/812     | 147 ++++++++++++++++++++++++++++++++++++
- tests/generic/812.out |   3 +
- tests/generic/813     | 148 ++++++++++++++++++++++++++++++++++++
- tests/generic/813.out |   2 +
- tests/generic/814     |  92 +++++++++++++++++++++++
- tests/generic/814.out |   2 +
- tests/generic/815     |  46 ++++++++++++
- tests/generic/815.out |   3 +
- tests/overlay/013     |  58 ++++++++++++++
- tests/overlay/013.out |   2 +
- tests/overlay/079     |   6 +-
- tests/overlay/085     |   6 +-
- tests/overlay/088     |   6 +-
- tests/overlay/090     | 151 +++++++++++++++++++++++++++++++++++++
- tests/overlay/090.out |  50 +++++++++++++
- tests/overlay/091     | 204 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/overlay/091.out |   9 +++
- tests/xfs/158         |   2 +-
- tests/xfs/160         |   2 +-
- tests/xfs/161         |   2 +-
- tests/xfs/287         |   2 +-
- tests/xfs/438         |  90 ++++++----------------
- tests/xfs/548         |   2 +-
- tests/xfs/612         |   2 +-
- tests/xfs/654         |   2 +-
- tests/xfs/682         | 139 ++++++++++++++++++++++++++++++++++
- tests/xfs/682.out     |   2 +
- tests/xfs/683         |  57 ++++++++++++++
- tests/xfs/683.out     |   2 +
- 35 files changed, 1363 insertions(+), 96 deletions(-)
+ check                 | 158 ++++++++++++++++++++++++++++++++++++++++----------
+ common/populate       |  20 ++++++-
+ common/rc             |   4 ++
+ tests/btrfs/010       |   2 +-
+ tests/btrfs/215       |   2 +-
+ tests/btrfs/282       |   2 +-
+ tests/btrfs/285       |   3 +-
+ tests/btrfs/296       |   2 +-
+ tests/btrfs/365       |  49 ++++++++++++++++
+ tests/btrfs/365.out   |   5 ++
+ tests/generic/572     |   9 ---
+ tests/generic/572.out |   3 -
+ tests/generic/772     |   1 -
+ tests/generic/780     |   1 -
+ tests/generic/804     |  25 +++++---
+ tests/generic/816     |  46 +++++++++++++++
+ tests/generic/816.out |   6 ++
+ tests/generic/817     |  72 +++++++++++++++++++++++
+ tests/generic/817.out |   7 +++
+ tests/generic/818     |  54 +++++++++++++++++
+ tests/generic/818.out |   2 +
+ tests/generic/819     | 142 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/819.out |   2 +
+ tests/generic/820     |  65 +++++++++++++++++++++
+ tests/generic/820.out |  15 +++++
+ tests/overlay/092     | 155 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/overlay/092.out |  53 +++++++++++++++++
+ tests/xfs/177         |   9 ++-
+ tests/xfs/601         |  12 ++++
+ tests/xfs/633         |  23 ++++++++
+ tests/xfs/648         |   1 -
+ tests/xfs/684         |  36 ++++++++++++
+ tests/xfs/684.out     |   2 +
+ tests/xfs/841         |  14 ++++-
+ tests/xfs/842         |  49 ++++++++++++++++
+ tests/xfs/842.out     |   8 +++
+ 36 files changed, 991 insertions(+), 68 deletions(-)
 --
 Zorro Lang
 zlang@kernel.org
 
---X4HOQJyIVtMb
+--DP7n9L2nO3Qs
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Disposition: inline; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCAAdFiEEI6yX1/+Fhk84DbzBlNbPkfr2tMwFAmsukLEACgkQlNbPkfr2
-tMz+fA//X2eVMpLYfG5Jo7opMlUtSZc4Druw/wwe9kKqB5+wwXcJPCwCNRzwkCk5
-sPi1gqemAodAQfV9os/HTS677mFt2tmg3j0bh8JcTXAmQpKnfxzuOqEfaVJVBBQJ
-VQWv9DpA+TB90EHnDMmYGOukTx9W7PjNl+XyiwdsQiUEZ7NzN1kBtSeN/cIgCd9y
-GPs/emdnb8ZjUZf2a3ZQ77uMCPMbx3qW9k8Luc+SMEvWFVPBZvNLjGWfhryIgl0e
-GRuu6B3527bk7nNw1GdcEsGwb9n29Jp+VQvaH+TgPVVlFUjR7fpUUqLGaQVWvRqm
-VMZy+MUiPv/gUTicXxakWLfOao3n7WNaoPsYRiAwSFBu6VnuKUAUmIytVtRnzfpf
-S+9uXEyIMNvhNsILrje0uVb/YEqyyTn8kCGjbwQEmAkffOJ0yih2030jNQ1PYGuY
-SUfWfurHRU4X9jDpVBSxZpRJnqcph13LTD5S29KpWY2AugdHLBgheFBkmBw85HmI
-j/OVEkXWhRzMqOH+OhIsxXmLCSmDvHySq57pqJIXq5ciijwXiqvjQCYoJRL9qEcT
-TZFUt1Uw9kVnrtcy64w5FlNXZFgQd+tx81fksSTZP9FUB42IRMgdUixBUImIcnuj
-UWmxYrUFwy6Ib0RCDBTKR6zmLKsDk2REyozPmGnHl6JYI+z3PcM=
-=crm1
+iQIzBAABCAAdFiEEI6yX1/+Fhk84DbzBlNbPkfr2tMwFAmsumT4ACgkQlNbPkfr2
+tMyquQ/9EYAUMoBBztzs/j6SAcOYfuMt34efBruhBqZGvO9qQnhUW/vfl/UAXiQN
+isOBULrBG+T3hNGmtTVpJejxvbYKw+HfQbcN5UXdKQDr3QpKLJBNzsw+So41yxt4
+5HUiLpKYnIR91HMjdPs3OANlnR0I9ZKoJvr35Cj16kUAKV7GR32GX931bM/t+4sM
+U+frmd6qD7tBguB4TV7Mti3oBorxtwVKXiRqI6eiyk2F2RPbwLbHFR+eROvuqoxe
+d0sZFgcMLjb3HbvRmFmzwSHmis/nSmBQGdGlzsuJ+vLuZ2OrhtKYvcH4m5yZSK/R
+n/Rm6slb/qHwztsVKTkNyQwishl+gXHcsa4M5H2hqwntvPAhTSBPXAcg0oIfTmrg
+ealiWnEDP2SjM8lfIKie96vhSOUm54UU/ESkffgQuE3H5N+qurvo+kyuGqUmFya3
+9afMW+7+p0eoKPrgCcOuXbl+meCxfh1LvTL0V/68T8/p+7h/v5pPKBeybx2ouq66
+MlHMQLZ/Bq859dvpynznn7MTdIs17JAitW8jUYaVM/CF/ZxbHGQzZJ/PcmhVB9Xl
+jaSNzbdMJr5ChntVdrZNCV30agwdal3WOvvyNARHTLceiwN3A5+7s8mDlmvROmdb
+854Y3AlVP6uOX6yv5WUTIds2o2Z1M3eL517V9xRCMCHflwO73wU=
+=aJCD
 -----END PGP SIGNATURE-----
 
---X4HOQJyIVtMb--
+--DP7n9L2nO3Qs--
