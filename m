@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195138;
-	b=bnR6BHS/F7yUs0Y+Hq5oQJ2MUDECjLOVVTf65DFvRYWCFYT1sNKgyP3X0kicIfjGVOG2
-	 lnbq9y8R8bVQZTlqi8TAs2aEQYRKRddNYEitvFFchUoYobgbiOVRTQKlnbkTXjC2pSoZy
-	 iEqgqykEYMkdvbRTUfstT7MzchGfdCWYd1Jgcolju4R1gVji1EsMLJImdUHiQFCrQdT17
-	 y1P1hfN42MNCZgvCBZVh5YlebwOTxXvGOrFaZpNrKo1ZElWlGvJwJVQcEdlvuIXgYMFYa
-	 6r4kIk8ESUV6yF0nYKMtxO7WR+TGT8SCTYCzJZ8+xHbeoxc/Kh0b6liZOTJQeKxwycA==
+	t=1798195164;
+	b=ejYVnMnl3v5qCaeEhXc5xza1cRTz/s+Oa2NTihvcm+JNpsVGb7BazrNMGsU76gyuOucC
+	 UzNAByIp2lHOWpuYXjjzBVVU/L8XH1rn9dkPvoqUS76wV/aL2ppXaZZS7kM4lcxBFg4AQ
+	 E2PnmhLvTxXHmvA3jF51zPMrlaTvYEB1nFH9MzDHO6waRzddGQZDgn7L+zS7ehCxlayjK
+	 4w9Ak8WEOqyyyHSzgGnCpAshDAiRTHKMfxuE/F1Z79FJvkONtslPQZKPLxTorshHdpWZn
+	 4CfudSZ3O/sC1Mu/OUCjL3Ztr0uXWWH5fg0gQ2isWQAzVUlNCfU2+3KvKpyH7itqivw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195164;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=sp/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=;
-	b=SC5RKvOWq4P77sEedPj5Br/TUxudc11oIKuSXZaxFbUd/vd4wPfPycB9N215p0w7uZyu
-	 JOCrrlhWe1e/tOJRLOK0SA3X+VY4S+s2xyC6oUwDDDa9ywuwZEFwE20wNPCrTX3dhHH6V
-	 UsSnSI+gK7L39yW1YyukMmNGvyz3at20EKckjpSYCikOpUS7iP1UYYDYaWgrfgZJK9xJn
-	 YrCVIichiXKi5YT7TMrfx7eftoTI1me8W08fY5Us1kUxGTCU3e4XkfIf5Sg0R6fY8+TkU
-	 m2YyJ/cECcTZq+OINsTn+oYagxZTmRaRprR7HkSBNqhKHPzSj/JwCjCbhg0iZBb/ZMA==
+	bh=vxA3XkZoT1TvMKRoqGwV1N9ySJ2uIGazvWcRXdKb868=;
+	b=ZfPWDO0sLgYk4l0ubftp+PEF2PRgCHskdq9fvdqdrfJ0AKO0aFSnvkh9qx58+6tsFgy6
+	 NTVTgM2VSIRZQqBltHv60HgyZ75PtqY1oZe0td/1Njte87F8aky2cVfjPizh+3H2VyG6C
+	 PisGP4lNVFX/LFohQTtQEXo3eUGLku2l7VnMB+00BZ+o4YSfsDgu/8gJ0o6zT9mvytH8c
+	 yS6Oq8wfurF2bAz7c1HcSy2YfdMMDAGypEnUKZq6upYqAwtTpf4vOk9OLaSWp7sBr+6bv
+	 /QedsDfaj9zpQY1H488qrb1JX7lZ+7xCLEWp8VnKejdSPeT/zRYXgRVbIjvY3zSaaBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="do/UuXCx";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB27D606A31A;
-	Fri, 25 Dec 2026 10:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB27D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04F4606A31A;
+	Fri, 25 Dec 2026 10:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=do/UuXCx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sp
-	/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=; b=WC3qfG+rCr5VzmduNl
-	CliZUlO9Tp92R2GwEfAjGaRXEQ3os39FQCmQavO98E9lPjjoBBnr1V7HYFmH6vWv
-	grVDlU4FjdWPDX5WUajVn6ig47o2OOYrO4FWqL3vaXIWgYVFik1MeDnhuzCwXhrR
-	li0AX4vRrONf+5uY5d7WxERVw=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vx
+	A3XkZoT1TvMKRoqGwV1N9ySJ2uIGazvWcRXdKb868=; b=do/UuXCxn7IvMU4Tud
+	SkSrzu6VuPxzJWsD0IGxTPA/9pXbGvKSkGYwvL12Q8+6ALRRsg1dwXvkyDv0y4GB
+	66VkSbD2iTp/Cg8l/6hsCr2/+W5RpJdE698lVVJ7ug8WvWlWmKho5Rv/0Ra/6HBN
+	8zU9tkIDV4kDGyXFLp7lYreh8=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD33zG5Ry5rF2TCQw--.35146S2;
-	Fri, 25 Dec 2026 18:38:50 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgA3NTzORy5r+vspOA--.4657S2;
+	Fri, 25 Dec 2026 18:39:10 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: fstests@vger.kernel.org
-Cc: amir73il@gmail.com,
-	linux-unionfs@vger.kernel.org
-Subject: [PATCH v2] overlay/093: test immutable operations through open files
-Date: Fri, 25 Dec 2026 10:38:49 +0000
-Message-Id: <20261225103849.2552667-1-shawnq1@163.com>
+Cc: ebiggers@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev
+Subject: [PATCH v3] generic/574: test mixed sparse-hole fs-verity reads
+Date: Fri, 25 Dec 2026 10:39:10 +0000
+Message-Id: <20261225103910.2552752-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
@@ -60,137 +62,100 @@ List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33zG5Ry5rF2TCQw--.35146S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF1DtF4DJw1DJr4xWF17ZFb_yoWrGr1fp3
-	yFg3s0gwnxW3WIqwnxKFZ2vFy5uw4kCF1UZrs2vry3XryUWw4Syay8K34aqa48JF97Xw1Y
-	v390qr9rCw1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeE_NUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RpmdGsuR7pRLAAA38
+X-CM-TRANSID:PigvCgA3NTzORy5r+vspOA--.4657S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrWfWFyDtw13Kr1UAFy7ZFb_yoW5Zrykpa
+	4v9r10krn7G3W2qay7CF18Xrs8Gw4DCF1jqryDX343AryDJFnrC34kKryrWayjgwn3XF4S
+	vF4kKrWxKr1vy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UM89_UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q5reWsuR85SPgAA3N
 
-Test write, truncate, and fallocate through a writable overlayfs file opened
-before the immutable flag is set.
+Add mixed sparse-hole layouts to generic/574. A leading data block followed
+by a hole tests ext4's mapped-prefix path, and a later data block exercises
+the generic fallback for an interior hole.
 
-Run each operation on the same xfs_io file descriptor used to set the flag.
-Cover an upper-origin file and a lower file copied up by the initial
-writable open. Clear the flag on the backing upper inode so the test also
-cleans up after kernels that do not enforce it through the overlay inode.
+Corrupt the Merkle leaf hash for the hole and require reading that block to
+fail with EIO. Use the digest length and supported fs-verity block size to
+locate the hash.
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-Changes in v2:
-- Match the xfs_io operation names in expected failure output.
-- Exercise the test against the v3 overlayfs patch on an ext4 upper layer.
+Changes in v3:
+- Write directly to the verity file instead of creating and copying an
+  unused original file.
+- Strip the algorithm prefix from fsverity's digest output before deriving
+  the hash size, corrupt five bytes, and update generic/574.out.
 
-Tested: xfstests overlay/093 on x86_64 QEMU with the v3 overlayfs patch
-applied; passed all 1 tests.
-
-tests/overlay/093     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/overlay/093.out |  2 ++
- 2 files changed, 94 insertions(+)
-
-diff --git a/tests/overlay/093 b/tests/overlay/093
-new file mode 100755
-index 0000000..dc1fd9c
---- /dev/null
-+++ b/tests/overlay/093
-@@ -0,0 +1,92 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# FS QA Test 093
-+#
-+# Writes, truncates, and fallocates through an open overlayfs file must fail
-+# after the immutable flag is set, for upper and copied-up files.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick perms
+Tested: xfstests generic/574 passed all 1 tests on ext4 in x86_64 QEMU
+with the v4 kernel patch diffs applied.
+diff --git a/tests/generic/574 b/tests/generic/574
+index ebe081e..093293b 100755
+--- a/tests/generic/574
++++ b/tests/generic/574
+@@ -191,6 +191,47 @@ test_block_size()
+ 	corruption_test $block_size 200000 100 10 true true
+ }
+ 
++mixed_sparse_hole_test()
++{
++	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
++	local verity_block_size=$FSV_BLOCK_SIZE
++	local file_len=$((fs_block_size * 4))
++	local hole_block=1
++	local hash_size
++	local hash_offset
++	local digest
++	local layout
 +
-+# Import common functions.
-+. ./common/attr
-+. ./common/filter
++	for layout in tail interior; do
++		rm -rf "${SCRATCH_MNT:?}"/*
++		echo "Testing $layout hole verification" >> "$seqres.full"
++		truncate -s "$file_len" "$fsv_file"
++		dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
++			seek=0 conv=notrunc status=none
++		if [[ $layout == interior ]]; then
++			dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
++				seek=2 conv=notrunc status=none
++		fi
++		_fsv_enable "$fsv_file" --block-size=$verity_block_size
++		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
++		digest=${digest#*:}
++		hash_size=$((${#digest} / 2))
++		hash_offset=$((hole_block * fs_block_size / verity_block_size *
++			    hash_size))
 +
-+_require_test
-+_require_scratch
-+_require_chattr i
-+_require_xfs_io_command "chattr"
-+_require_xfs_io_command "falloc"
-+
-+_scratch_mkfs
-+
-+lowerdir=$OVL_BASE_SCRATCH_MNT/$OVL_LOWER
-+upperdir=$OVL_BASE_SCRATCH_MNT/$OVL_UPPER
-+mkdir -p "$lowerdir" "$upperdir"
-+
-+for layer in upper copyup; do
-+	for operation in write truncate fallocate; do
-+		name="ovl-immutable-$layer-$operation"
-+		if [ "$layer" = upper ]; then
-+			printf original > "$upperdir/$name"
-+		else
-+			printf original > "$lowerdir/$name"
++		# Four data blocks fit in one Merkle block; corrupt block 1's hash.
++		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
++			$hash_offset
++		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
++			status=none of=/dev/null 2>$tmp.err; then
++			echo "Unexpectedly read corrupted $layout hole"
++		elif ! grep -q 'Input/output error' "$tmp.err"; then
++			echo "Wrong error reading corrupted $layout hole:"
++			cat "$tmp.err"
 +		fi
 +	done
-+done
-+
-+_scratch_mount
-+
-+clear_immutable_flags()
-+{
-+	local file
-+
-+	for file in "$upperdir"/ovl-immutable-*; do
-+		[ -e "$file" ] || continue
-+		$CHATTR_PROG -i "$file" > /dev/null 2>&1
-+	done
-+}
-+_register_cleanup clear_immutable_flags
-+
-+check_open_file_operation()
-+{
-+	local layer=$1
-+	local operation=$2
-+	local command=$3
-+	local name="ovl-immutable-$layer-$operation"
-+	local file="$SCRATCH_MNT/$name"
-+	local upperfile="$upperdir/$name"
-+	local output="$tmp.$name"
-+	local command_name=$4
-+
-+	# xfs_io opens the file before running these commands.  Keep that fd
-+	# open while setting the flag and attempting the operation.
-+	$XFS_IO_PROG -x -c "chattr +i" -c "$command" "$file" > "$output" 2>&1
-+	if ! grep -Eq "^$command_name:.*(Operation not permitted|Permission denied)" \
-+		"$output"; then
-+		echo "$layer $operation did not fail on the immutable file"
-+		cat "$output"
-+	fi
-+
-+	# On older kernels, clean up through the backing upper inode in case
-+	# the immutable flag was copied to the upper filesystem.
-+	$CHATTR_PROG -i "$upperfile" > /dev/null 2>&1
-+
-+	if [ ! -e "$upperfile" ]; then
-+		echo "$layer $operation did not create an upper file"
-+	elif [ "$(stat -c %s "$file")" != 8 ] ||
-+	     [ "$(cat "$file")" != original ]; then
-+		echo "$layer $operation changed the immutable file"
-+	fi
 +}
 +
-+for layer in upper copyup; do
-+	check_open_file_operation "$layer" write "pwrite 0 1" pwrite
-+	check_open_file_operation "$layer" truncate "truncate 0" ftruncate
-+	check_open_file_operation "$layer" fallocate "falloc 0 4096" fallocate
-+done
+ # Always test FSV_BLOCK_SIZE.  Also test some other block sizes if they happen
+ # to be supported.
+ _fsv_scratch_begin_subtest "Testing block_size=FSV_BLOCK_SIZE"
+@@ -207,6 +248,9 @@ for block_size in 1024 4096 16384 65536; do
+ 	test_block_size $block_size
+ done
+ 
++_fsv_scratch_begin_subtest "Testing mixed sparse-hole reads"
++mixed_sparse_hole_test
 +
-+echo "Silence is golden"
-+status=0
-+exit
-diff --git a/tests/overlay/093.out b/tests/overlay/093.out
-new file mode 100644
-index 0000000..f1c4027
---- /dev/null
-+++ b/tests/overlay/093.out
-@@ -0,0 +1,2 @@
-+QA output created by 093
-+Silence is golden
+ # success, all done
+ status=0
+ exit
+diff --git a/tests/generic/574.out b/tests/generic/574.out
+index 3ed57f1..d5f9fd8 100644
+--- a/tests/generic/574.out
++++ b/tests/generic/574.out
+@@ -9,3 +9,5 @@ QA output created by 574
+ # Testing block_size=16384 if supported
+ 
+ # Testing block_size=65536 if supported
++
++# Testing mixed sparse-hole reads
 
