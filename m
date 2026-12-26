@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216062;
-	b=zVFJc25B4yCZitFfBrvxDOcgVYw8KUy/RIaymGH9ykr0eWy7c8tpXCtS+86QZQ9JTrGq
-	 //E9xP6+Dy03baYZpSEjohT0D2scEQfyBD+uF4eAVdLqdmRw1JgvSv5f6w6WaU/U/bgea
-	 s+eHVyWzoKXtZ61+q1LPWB/Bhx8MzjZ/4lO8tJQgNm98bIyZrPT8EX8k70piEmpLy4dOI
-	 jJL6JIVPH+0ZqOO7Tu7Cfy2FNfRzwi9jfDPrEoOAUUArOatc1AOZxs+V+qDYzJ/W2bfeH
-	 4x09BZJnckOuwvDmrf8NFoiDInM53PRbmoJlBAkOD1dAxlL2ZQf/W12K3MxsuGhQLKQ==
+	t=1798272149;
+	b=HnFhoEUI4ew9PCCNlxYxmtbdwGvK02GjfhB/deMtl94fHl+1x51NeU552eW6mP4tWEgH
+	 amCN58+2awswn+kmjDYhr1g56ARsDScHtNZeOXFQD4m58P5urvN7GBDpSJ1xuvovjO6Az
+	 w9MWvUfX8y5PDtO3iOaTsK+DGpsxHflX+gUMEWDVnwaYSHYy88LE4PCjmcXA+N/7IsMpi
+	 sEqMRbtfUOfCORJXyGjxz0/5Kp6JscXunod3Ut1bZSHqtrijw+r2wP6QI/z2OWY3pmxIk
+	 vqyswFJyoxYPGqoszinVlK6IwZVFRLxRPkMfwF4TjDQN9QC5WoHunKYUNhkRw3DZsMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216062;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=xwUsfAgsjLAIjdWk+HTTWJJwVfbIpSp/IZOlfT+fphE=;
-	b=q5sqkhkDF3Paxma2tZ2OOOTB+q4AEOF9ybP75wu0qtp/a07BoqX/sL33YmqXe665meft
-	 FyxaPqqF3j8JtV+PVgAecGILgwLlgFZEITZkp10v3MPrEf2mQk8+jZ+z2mI/d51SuYMyM
-	 FnuLuMeIQ/NUgRICnW0OBUFSkSioo0ClpS0jejFh5J8C0L7W2iy0+bRG+N7BQgPT8DMQo
-	 GIvLPip1Mbh8ADzX3HTWjUMBsrLq21AV0nQjYgOJ0I4MvSI+ahG3Z/GHzi8qaz3eENDfO
-	 ncGB/1VQqAf35F3xv0uTtTpY5Mzj+fXtMnHicQRDGloh8eZa3O1v6bk4W7MVqwBzL5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=elSNqZJuRdT1kPkC1BtesJfu+vX42rQJH7hmPxFGNA4=;
+	b=n/mlPHT2xZ4CROJlQ19cfKNTeUkVUK+qeToS4uBkI/e32eC53U2OtXjtK1tgYgkgcjIj
+	 6xc8FqqTORhbrEbx/7fq+EgDVTfaY/T5EsJe1twC2RWYwXKxzMuclGL1oIamQJ6EIH3NL
+	 KyYKuy3Qy5luamO4uws7+kq/W/uqDp/Wjq+6Rr+Ok3oazhtVOLrKh14e31guT4VCWf1b5
+	 bGpG+limXojv7ynI9wOhDT0blOWYkExZM4IAgztI0NvCPCN2FSkZAzHAI7K+TD/nLNlWi
+	 MVcul9RaQ57MrH6Ndd3XR6X+99hKtokTXNHRAuC96lPueu+PbLsdcF2na9M+Y30m0Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qxsu/olh";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvlvsKbl;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430B5606A31A
-	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 16:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEB4606A31A
+	for <fstests@vger.kernel.org>; Sat, 26 Dec 2026 08:02:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEB4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxsu/olh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03BC1F000DA
-	for <fstests@vger.kernel.org>; Fri, 25 Dec 2026 16:27:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798216061;
-	bh=xwUsfAgsjLAIjdWk+HTTWJJwVfbIpSp/IZOlfT+fphE=;
-	h=Date:From:To:Subject;
-	b=Qxsu/olhpa+q/Q33nhZTxzdcP3kgIGGuL6vu5Fvh2Lvb6hwgoTwK8SxH11lMIJc5h
-	 i69cD7NL2CXOYhZXyYMHJeMizTnCZXn7pJ0N0pgPOnOyY2sf2looiCakLZYZi8w/mc
-	 RSGDNIzVJUqaQZ/1/K9j0CkO4LwMr4o1v3RqQBUkM3E5An+YcrYVO4NkC8jZIykU+u
-	 7yB5odWLpC61uUacvJQNH8hs3iim3An1C9EziWBlZh7Rzn5Y+ukHoOyLkALW1qouif
-	 z5Kqtc+MKvEBprkaZtlkiE/yrPc/c1Ms0iQNVMb16jAnhcv7QP/6pOSnKVecSIoyrK
-	 qJJ8XfSjlQq1g==
-Date: Sat, 26 Dec 2026 00:27:36 +0800
-Message-ID: <4f0283fc5373eaf9ef0545fe0927d2b0@kernel.org>>
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Subject: [ANNOUNCE] fstests: for-next branch updated to v2026.12.25
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvlvsKbl
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so4653420c88.0
+        for <fstests@vger.kernel.org>; Sat, 26 Dec 2026 00:02:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798272148; x=1798876948; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=elSNqZJuRdT1kPkC1BtesJfu+vX42rQJH7hmPxFGNA4=;
+        b=AvlvsKblUc9HxMZArZZeufR1RP/qt6/aHzLEcPT+ZT+zS2ZFC3uoNjSSoiIQPCWBvs
+         61Kpb1KzY31CskKQCa/Is4FnJJzr499rlmw1TmVVUqxlLd39fuPY1eay7dWH4hby7f2b
+         g5vz5FmLVplSxxMfebGOvECjdtvB/JQ8eVe0GYUbReFX71r05rIuDuYS/DmQm1OmFLLX
+         ks2Hi+0ya8XwpcLtFn2aaarJWv72sbrg/IELx5eLT5Q53v1UuCKXT1eG/YhXgDxluUXf
+         EGxj8QPJ/NJdlFU5No0Nn4x/Wl3Zit0WOIs8PPj0xIq3TlyCktmTroo49zTd5dvUTBbV
+         erVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798272148; x=1798876948;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=elSNqZJuRdT1kPkC1BtesJfu+vX42rQJH7hmPxFGNA4=;
+        b=nI3peJrtnmCtO2vmhw6gBGiCNOga1ycOWvpGSB9kzpbsOb/arYcTLjVj5EBM6GRUN6
+         Ec8VweKaTuzKu+DgMegGREQ9z80N/R4LFCYUMRhmF7jZcVnqMaXPEct5ovQsF//UjofX
+         gBHJYJvYPIlg1PqzJ+2Snb5pTV/EGMVITzqHZzWDRsPKLaYxRIL8d7uuFd/mMTl4mGyu
+         /pKkp05pKV86l2M/gFX7A+8AkQIvZdthgiovOcgSDkPIrnOjZK5LPnMovvGKrVv1Y4IF
+         Sd4dlkzQN3Xz9Hw67gGYZkPu7+17YI1v4tq1CF0oz6c4l6mSZGD6zgeWQXrmO9bai5tM
+         qTSQ==
+X-Gm-Message-State: AB4q+uGSfmPiac/IdjM08JGzzBQdzHHaUnaGT2T+4RDBgzTZ9wE+d8VM
+	ndoLDidIbFp39wjGHXBHufGf8C06Ca8nJPy/slA0QRXoUOqxGJwFpUwtn2UysFxdm/th2Q==
+X-Gm-Gg: AZFdTZfpW2IAlW5hOalnnw1YNE2svk7ShcCS7aR9ivTyfycqPdTf+1AWoUThF37Ez41
+	E6EVAigrdZhT7uzXV3Q9TMdiWuW66mXGv02UjWdFRPChgFKC2N7bQqW+7QemZ3xvnRUt5Hh6xcH
+	PBZv7PdQzBVpHwH4AbqIolNZ4EKc8NYwPxXa0UZTYSKNiaoJeaEFmxOl4xyylRbtZbZ08RiSKh1
+	lBXB0pERMS1P8ZoCPT211RUVBJbya/wEJqU+UPZKEDIyFd/26koz7fqjxlM3o4V4sw6r1uezszW
+	gM60/2nCg49AKCRR1r+MIQdlWDCg33gdjyBBSC2oz0fDQgUFjatApWq7R8Z3eykYsCwGetu6PvR
+	C8fRP7YQNVbQHI9/UX6sSIpCIwWk2JvsDgeiAAL0H2TFlOyVrihLjcHC2Vttk9bjvFUlujux0Gg
+	0DmThohX4z+zthKHqout7RHMUoH1L+nAJ6+auKyrQZHkN7zzufS2uYkyScddArZoZ6Hu/o1esCW
+	qd2AWmQaZ8Xz1uWFGDckm8P4t0wYRvC3mL+y6QebIyPplyPjc3o7PwqkFXBFbq06CrJPyWlo5lo
+	XMSDfh7VrEn4pgaR1f3YmxDEDOL9lVqvtlgtcquGPXhgrQicd/Zq+ZTAc7zJdZ3g5WUeEoy7uB+
+	tcwKPoPbLly4=
+X-Received: by 2002:a05:7300:7312:b0:385:fa10:ee3d with SMTP id 5a478bee46e88-38b182e1c5fmr18514397eec.19.1798272147838;
+        Sat, 26 Dec 2026 00:02:27 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm5416462eec.6.2026.12.26.00.02.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:02:27 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: fstests@vger.kernel.org,
+	zlang@kernel.org
+Cc: dennylin0707@gmail.com,
+	amir73il@gmail.com
+Subject: [PATCH] generic/564: test zero-length copy_file_range at RLIMIT_FSIZE
+Date: Sat, 26 Dec 2026 08:02:24 +0000
+Message-ID: <20261226080224.389633-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -53,166 +94,73 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-  protocol="application/pgp-signature"; boundary="DP7n9L2nO3Qs"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
---DP7n9L2nO3Qs
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+generic/564 checks that copy_file_range() fails with EFBIG when the
+destination range exceeds RLIMIT_FSIZE, but every call it makes has data
+to copy. A source offset at or beyond EOF, or a zero length, reduces the
+copy to nothing, and such calls used to fail the same way:
+generic_copy_file_checks() checked the destination write limits even
+after reducing count to zero, so the call returned -EFBIG and sent
+SIGXFSZ although no data would be written.
 
-Hi all,
+Commit 81dfa035891f ("fs: skip copy_file_range write limits when there
+is no data") checks the limits only when data is left to copy, so these
+calls now succeed.
 
-The for-next branch of the xfstests repository at:
+Add the three cases to the existing RLIMIT_FSIZE section. SIGXFSZ is
+ignored there so that an old kernel reports EFBIG for each call instead
+of killing xfs_io, which keeps the output deterministic.
 
-	git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git
+Made with an AI coding assistant, reviewed by the submitter.
 
-has just been updated and tagged as v2026.12.25 release.
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+ tests/generic/564     | 13 +++++++++++++
+ tests/generic/564.out |  2 ++
+ 2 files changed, 15 insertions(+)
 
-Release Notes:
-1) 9 new test cases in this release: include btrfs/365, generic/816~820,
-   overlay/092, xfs/684 and xfs/842. There're nearly all regression
-   tests for recently fixed kernel bugs.
-2) ./check framework upgrade: New loop-family options to repeat tests
-   automatically — --loop, --loop-on-fail (long alias for -L),
-   --loop-while-successful, plus long aliases --iterate and
-   --iterate-while-successful.
-3) Expanded coverage: xfs/633 now verifies that xfsdump/rdump restores
-   xattr values; generic/804 looks up the last sector instead of
-   calculating it, avoiding wrong offsets on some devices.
-4) Infrastructure fixes: common/populate no longer exhausts scratch space
-   from metadump caching; _require_file_attr{,_special} now checks for the
-   file_attr helper; btrfs helpers use _btrfs_get_fsid instead of findmnt.
+diff --git a/tests/generic/564 b/tests/generic/564
+index b66b7249..223ac9fa 100755
+--- a/tests/generic/564
++++ b/tests/generic/564
+@@ -25,6 +25,8 @@ _cleanup()
+ # Import common functions.
+ . ./common/filter
+ 
++_fixed_by_kernel_commit 81dfa035891f \
++	"fs: skip copy_file_range write limits when there is no data"
+ 
+ _require_test
+ _require_loop
+@@ -121,6 +123,17 @@ do_rlimit_copy()
+ ulimit -f $((8 * 1024))
+ ulimit -c 0
+ do_rlimit_copy 2>&1 | grep -o "File size limit exceeded"
++
++echo
++echo copying no data at the file size limit returns 0
++# Ignore SIGXFSZ so that a failing call reports EFBIG instead of killing
++# xfs_io, which keeps the output stable across shells and processes.
++(
++trap '' XFSZ
++$XFS_IO_PROG -c "copy_range -s 128k -d 8m -l 32k $testdir/file" $testdir/copy
++$XFS_IO_PROG -c "copy_range -s 129k -d 8m -l 32k $testdir/file" $testdir/copy
++$XFS_IO_PROG -c "copy_range -s 0 -d 8m -l 0 $testdir/file" $testdir/copy
++)
+ ulimit -f unlimited
+ 
+ # success, all done
+diff --git a/tests/generic/564.out b/tests/generic/564.out
+index 848d3c70..0080556d 100644
+--- a/tests/generic/564.out
++++ b/tests/generic/564.out
+@@ -35,3 +35,5 @@ copy_range: File too large
+ 
+ destination larger than rlimit returns EFBIG
+ File size limit exceeded
++
++copying no data at the file size limit returns 0
+-- 
+2.47.3
 
-More fixes or updates refer to below.
-
-Thank you all for your help and contributions over the past year. Wishing
-everyone a Merry Christmas and a Happy New Year in advance!
-
-Thanks,
-Zorro
-
-The new head of the for-next branch is commit:
-
-a4e24f0a007b check: add --loop-while-successful option
-
-New commits:
-
-Avinesh Kumar (1):
-      [326cfd04bb9a] generic/804: look up the last sector instead of calculating it
-
-Barnali Guha Thakurata (2):
-      [5b83a6540c8b] common/populate: avoid test directory space exhaustion from metadump caching
-      [7dae5b0e7cd1] xfs/601: skip test if TEST_DEV has insufficient space
-
-Christopher Lusk (1):
-      [97c80aaab151] generic: kill a truncate just before it zeroes the EOF block
-
-Ding Feng (2):
-      [c5e1353a06a8] generic: test that insert range respects RLIMIT_FSIZE
-      [ce82fd89c816] generic: punch a hole past EOF over preallocated blocks
-
-Eric Biggers (1):
-      [c75ec99f4d3c] generic/572: remove check for EBUSY
-
-Filipe Manana (3):
-      [9d97841575c3] generic: test fsync of file written with direct IO after inode eviction
-      [22cedaa6ce38] btrfs: test rename exchange with subvolume stubs
-      [4fa345ea61db] generic: test fsync of a file in a new direcory with a hardlink removed
-
-Josef Bacik (2):
-      [f328edbd7b7b] xfs/177: let bulkstat finish before reclaim runs
-      [3b236bfbd546] xfs/841: compare the tree once, after the last mkfs
-
-Kyuwon Cho (1):
-      [d23f42eadec9] xfs: test same-inode exchange range to EOF
-
-Mohamed Bekheira (1):
-      [cb856301822a] xfs/633: check that rdump restores xattr values
-
-Su Yue (1):
-      [7a39e8d63f50] btrfs: call _btrfs_get_fsid instead of findmnt
-
-Theodore Ts'o (1):
-      [841799386dad] check: add --loop option to run each test multiple times
-
-Todd Neal (1):
-      [604e814452d8] overlay: test ACL changes on files from a ramfs lower
-
-Yifan Feng (1):
-      [c645d69aebd9] xfs: test that a remount keeps inode32 and max_atomic_write
-
-Zorro Lang (3):
-      [ebb45de07b22] check: add long aliases --iterate and --iterate-while-successful
-      [ab192a46f576] check: add --loop-on-fail long alias for -L
-      [a4e24f0a007b] check: add --loop-while-successful option
-
-koraynilay (1):
-      [a6558d0937fc] common/rc: require file_attr program in _require_file_attr{,_special}
-
-
-Code Diffstat:
-
- check                 | 158 ++++++++++++++++++++++++++++++++++++++++----------
- common/populate       |  20 ++++++-
- common/rc             |   4 ++
- tests/btrfs/010       |   2 +-
- tests/btrfs/215       |   2 +-
- tests/btrfs/282       |   2 +-
- tests/btrfs/285       |   3 +-
- tests/btrfs/296       |   2 +-
- tests/btrfs/365       |  49 ++++++++++++++++
- tests/btrfs/365.out   |   5 ++
- tests/generic/572     |   9 ---
- tests/generic/572.out |   3 -
- tests/generic/772     |   1 -
- tests/generic/780     |   1 -
- tests/generic/804     |  25 +++++---
- tests/generic/816     |  46 +++++++++++++++
- tests/generic/816.out |   6 ++
- tests/generic/817     |  72 +++++++++++++++++++++++
- tests/generic/817.out |   7 +++
- tests/generic/818     |  54 +++++++++++++++++
- tests/generic/818.out |   2 +
- tests/generic/819     | 142 +++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/819.out |   2 +
- tests/generic/820     |  65 +++++++++++++++++++++
- tests/generic/820.out |  15 +++++
- tests/overlay/092     | 155 +++++++++++++++++++++++++++++++++++++++++++++++++
- tests/overlay/092.out |  53 +++++++++++++++++
- tests/xfs/177         |   9 ++-
- tests/xfs/601         |  12 ++++
- tests/xfs/633         |  23 ++++++++
- tests/xfs/648         |   1 -
- tests/xfs/684         |  36 ++++++++++++
- tests/xfs/684.out     |   2 +
- tests/xfs/841         |  14 ++++-
- tests/xfs/842         |  49 ++++++++++++++++
- tests/xfs/842.out     |   8 +++
- 36 files changed, 991 insertions(+), 68 deletions(-)
---
-Zorro Lang
-zlang@kernel.org
-
---DP7n9L2nO3Qs
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Disposition: inline; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEI6yX1/+Fhk84DbzBlNbPkfr2tMwFAmsumT4ACgkQlNbPkfr2
-tMyquQ/9EYAUMoBBztzs/j6SAcOYfuMt34efBruhBqZGvO9qQnhUW/vfl/UAXiQN
-isOBULrBG+T3hNGmtTVpJejxvbYKw+HfQbcN5UXdKQDr3QpKLJBNzsw+So41yxt4
-5HUiLpKYnIR91HMjdPs3OANlnR0I9ZKoJvr35Cj16kUAKV7GR32GX931bM/t+4sM
-U+frmd6qD7tBguB4TV7Mti3oBorxtwVKXiRqI6eiyk2F2RPbwLbHFR+eROvuqoxe
-d0sZFgcMLjb3HbvRmFmzwSHmis/nSmBQGdGlzsuJ+vLuZ2OrhtKYvcH4m5yZSK/R
-n/Rm6slb/qHwztsVKTkNyQwishl+gXHcsa4M5H2hqwntvPAhTSBPXAcg0oIfTmrg
-ealiWnEDP2SjM8lfIKie96vhSOUm54UU/ESkffgQuE3H5N+qurvo+kyuGqUmFya3
-9afMW+7+p0eoKPrgCcOuXbl+meCxfh1LvTL0V/68T8/p+7h/v5pPKBeybx2ouq66
-MlHMQLZ/Bq859dvpynznn7MTdIs17JAitW8jUYaVM/CF/ZxbHGQzZJ/PcmhVB9Xl
-jaSNzbdMJr5ChntVdrZNCV30agwdal3WOvvyNARHTLceiwN3A5+7s8mDlmvROmdb
-854Y3AlVP6uOX6yv5WUTIds2o2Z1M3eL517V9xRCMCHflwO73wU=
-=aJCD
------END PGP SIGNATURE-----
-
---DP7n9L2nO3Qs--
