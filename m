@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383186;
-	b=TGvpiegceD0fP1un0zE1TOTg9Ny+gWQDvX0oJA3wZymJeCLNYs1tpgiAT5PF1TcPoQr2
-	 n38uuPDsB8DHHOObMEpxp8b8oJFW/06cRfc/l9KqDHKqEDYuanSPJVFyU4aHf0xoILEjp
-	 uI66DD+x/gfJf9V5OprqFrCEX3TsRoh5TxC5QDy1kBhpzffxYKF47/s1B/pkjLjefGqjv
-	 FtVxqj+chueBqYiZOMWEjdU7UZkfa5Yx1R82/hkh4ts/WfLjzMp1kMZvUMp1EdHs1tmNX
-	 Y62R8jDqpcvoqsXad2uSLYqsEB9NZvCQmBOLHAqOFbsqWd+Yk1ZVWPaqwtnIeMudVXw==
+	t=1798398702;
+	b=2KLKUyVHAg45+kGWIU9d7M4PPkaVfhHq46ytkw2kvEwHs3iCcFm7a6KUnoPGm4bjdt+G
+	 o2DgPTVyAnZt/lh2Y5V0uRXqznQnfQ0PKgTS10E/Cdw93Qv55t/ceN1z/TCXQu+7grXvR
+	 IwbzIq5Km2LypkVZpxrhwGKNMxk9IEMw/Bda324bGSU9h0YJCcXvewyR8pMQWLMsRrdXJ
+	 W5FvxpGwn6Lf5i30RjgQFVWTh5BBaz8TFwYY6mo4YHYKH3xSQbbwG4ogZ5TgBN1LZjW//
+	 6C8uC3cJPuudVwNC6UBGaBQFp/p0yM/XeGhrtn8dtlgreb5aGVNgIteiNcXPbQ8XQaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398702;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PtzLc+LiE1K7xYqwZeRPabN77xQL3zqUvj6AoPMl1jE=;
-	b=hg5BuwsXMOzRl8TYphGTEO/c7dY7sfd/k9qQmg8Dec4S+K5uksTeaqHCEKeHEi6ZU1j5
-	 T0ypmN90AWhOAFWGS+Z20SqdnXmTPSx+QVykMetQXYvAAchBoFhMXqazLl9O9rG5dRpeR
-	 D4EWQ4kbRgZIXpu4oidJuPvZJUOw0Y+utkPaHCbc/ixhjMmHPMNgF+4XUxO2IeSznovmk
-	 4wsmWk/m+yR4h9L8iw0s0Fn2nYeygTxIHfDW2slUX6kHeVLqNdg3ll8br6DPnfzIx5SH6
-	 jEQrES3Zh+hTYdb8VPWWZAdBOZx130BuSURiz+z46Ml0mb6i4h7l1h8OIHEhfORVXaQ==
+	bh=z6hanHhXKvgzB2JwdkmTtXHbuOdIspV7GwaxyFnBOfA=;
+	b=ANRwmHCFexEea/smki31yilahTIOyIQPbdTc9YxBKAkJv03BFTU7LFJmqpuLIi1KmzVu
+	 AHLXGMg2iNSgTxsjvHwU51o2H3FWc5d0xpVm3eav4R2j6Nd52taRVOOfQif1j1PyP6ADH
+	 BOYoFL/8h493KK0RPsuW4uOADMz4Ik44sUaPN1TjQ9rvwr5K0wJ7+H+FlHt/JLwfb8gi3
+	 ++rCAXsIjLuaG1qFIpe3+YePUlZebpPzvhSp5dcJF0NSzMUhFBItYrZWSPbPVMdr3tsuv
+	 aVo97yoYarflxaySyg5e5rrMDDSV7ysG8zQN/gws9rby5nsm3Z+NFT9Xpl8Ce1/XCOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aikUy5kT;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCVV5Oix;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6A3606A327
-	for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 14:53:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6A3606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11E2606A325
+	for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 19:11:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11E2606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aikUy5kT
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so2818383f8f.1
-        for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 06:53:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCVV5Oix
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso46092845e9.1
+        for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 11:11:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383184; x=1798987984; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798398700; x=1799003500; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PtzLc+LiE1K7xYqwZeRPabN77xQL3zqUvj6AoPMl1jE=;
-        b=aikUy5kTCgYbang4t09GA6bpUz4zuESCmOqZDO6WEWvRZZeCYMu2JRBu4kLzwLH8ld
-         3CBSbWgj8LL3wrsMLye/yjcdJiL2ni5axjEq2KipXr+U3STeeXpqUUbCUAq88ZyqeqgF
-         y0N+OaJ4rpytTB3Ba3fGAsZnZr4p9SHsOy5ZKF+5kO0rm7a8U7PZyYyF8R2yd7o41ubM
-         0zQKmCyuwjTzojiGnf1YSvQkit1W12sO1/8ROjjliBD+uJlycRSMe7YTcINC1Ka5gtc8
-         g/tk8RGQ6e5uEmekdK78qJKZBhtQWw4ymxQLUglNc/39+vmWdk1b87Nzr24npJMjxSb1
-         R5hw==
+        bh=z6hanHhXKvgzB2JwdkmTtXHbuOdIspV7GwaxyFnBOfA=;
+        b=wCVV5OixJoqXhk87TEe75eI/KZIxQHA/QB1I44XmG8W+DWzUVE/VUDkPAVRxy3jx8t
+         7Mu5pSVCy3YoUSD1UCrldgoo1DF83wzuF0x9RCLteQI2lN23T8/m36Hd/FAOge6S4aOi
+         JQzvZ/SM3l/BlguNH6ABK2ztBhDA9+IMCoa2tDH+L5LBglYvGkcV7KkPFNCymE7Xr7v0
+         ScEbqyQTERmiRiT0VIv4Z1DwmX9QAsd6QIpqF1GOTs23VNU+2novzL2B62LKu1OFhmbp
+         BmzmpVXU1GSAg26C1lipp1gcgnIvLGHaAIOiMtclsbaOM7N8qE6+j4ABkthEFAKgRH4R
+         kOUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383184; x=1798987984;
+        d=1e100.net; s=20260707; t=1798398700; x=1799003500;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PtzLc+LiE1K7xYqwZeRPabN77xQL3zqUvj6AoPMl1jE=;
-        b=Kd+S2eMnpQHONv/x3jluDUxvMoul9mH64Z05RIV71/aO84tmrWPAehMnPwhIIgiKHy
-         OYzZ4RzLY2CV2gQv+HkUOC1LJKGHVFV7lKEF9N/VuJ9M8e8gQQsecSBvcG896IQZ9KSF
-         kfTTACIZm7DRYgHGYE0auX2mRz0YjIawjDO69pYFLs9zEFlU1VUUJ9q3/cz2o0BWnxxJ
-         kx1grDDn/+ClN6oa3nqXyQ5K6pEIRBxBkURur0pv52QVY9CG+muugT2t/3Tl3bQ5Lj2q
-         KDUAnYqF0215E5pH+W9EMdpz4qLWvENXEY/cmM0+PoyFPczyBv7XVhQyRnhOzw/p7/ib
-         DoSg==
-X-Gm-Message-State: AB4q+uHdoIVv70NCPXPW2h7j0TA1ww6e1kILB83yVmCvD/6xzyXYoBiJ
-	qEpj5vRRj4Rkp1Z5Rcwhb2kooXaeO6YlOU0FMj2uZ1Twq6n1Wlr2/gag7avD3+Z9
-X-Gm-Gg: AZFdTZeUcJaZIlRYzJH3mh1gFLvgcPjSydQfixA2Kaig9W/xesI/u+QOPUgEF0LdbRV
-	RRMjtUvoefWMmkduEIyVj+KDQeI8nfx/DwTFhwVNwF/xY3/DT2Pk8I5Pzi9vwchBMZlECA+Lgru
-	ZgULD8JHqnjv/RO/vEhzK6KlmhHDHwiBixuYBKdU578fb1ytPOUaGmpbNKVS8gbdP7WD3dlA8MF
-	HFvIdByvuNK3+dETA/NURp7KLmCfUO0NhkzhkZ8q83GwOhSkv+0FQStcZIDpCqUG02GeSh0jb93
-	K+q2U15pJ/xWnhE0UWu91+6GrN9ibhy5JpXO1yDXaLYpVPvrnoJYanBsGp9W6zEZe5jeqO+XOgq
-	ADy4vuWQYRAas66qXz2JIe5PrThngTRKFsAUYJg6CntzlHfsEPBScacpKtIBqPo5elsEJn8oj6m
-	opomFf8mD0q7fHV6n5Ek0oBOY/2/G+akNm4iYkm3qpOYsIrbeDugbtipu+rYoIJBk4snNuevyYc
-	BNreE+fqsd9lUrlM5Uc5zA0pL1dF4Nyk8tlMe8wrVjrRv736sWCJJVLMDps2jjjkJd4w56jTgju
-	lRiSnYG7/zsX6b7OsNwNmEIzKAnoR1Olp/bc4J+sKMs89M1sTkWGuLAYx6UT6jUqSousAvaTYVM
-	vD92zBkOvYnNgDS/lL3xyofVQrlpOaDKUGgRuizxjaQ==
-X-Received: by 2002:a05:6000:2384:b0:4ef:fae8:75bd with SMTP id ffacd0b85a97d-4effbcc95e7mr25588173f8f.34.1798383184148;
-        Sun, 27 Dec 2026 06:53:04 -0800 (PST)
+        bh=z6hanHhXKvgzB2JwdkmTtXHbuOdIspV7GwaxyFnBOfA=;
+        b=pPw5aswh22ioHReiY3NT+J/5VnE8APVGqTzoebrS8qih3RkJHAzq5c6WQ0KZrujYKW
+         pRVExF31135VvHyPAhorjGaN57MBDXVgcBdSb3SWzucx0tFmwWBhc73WgE4D6Iq2u+k4
+         XQuaJ32TkkltpXFiHbojj9tN7a8I0FIT8nawPc/JGlSRKARmrtmOO7yYP5PwtEKIkTgf
+         wMdBe9oRLx01dLoTzthJA68/YU/4Pxm5R6bRTKBi4ZBN4UfGIrhqVFnDSXomdJI94qvB
+         BPOgdshNQG0SR+PggGoDJ2iLqZntO4NmEhyZQFWnsQGPMlk+ijuW4sQNee+IUbqY/hJQ
+         7TkA==
+X-Gm-Message-State: AB4q+uF1Fdv+N/DyEtD7LsZUmsomAg/F+ax7px/eSMTZzu5+XUDWW+Zb
+	fXT+Ni0NiTG8isWqHrOSEwYx666K9B6V2+vY9qk23gO13cB6XZmplsk+EvR6zNQ9
+X-Gm-Gg: AZFdTZce8NXZ+Kg953yaZ4RoG1SjS/igu8I30F3aNgLH4CysOiyQFJitkUzOaGnYpUQ
+	OLxQBf9F4QcraB7WU9RWULPfw8kTzOJm+sm2YmBJKpXZ4VxPsDP3PQrpDs0Ui/YvMsXXG1MaZsp
+	v3e8ZNPvSKEJmxqv/yNm4mYV5kegO/406VYh56PkoaWoFw1ouSWnhGxAWXz9tB8ukMOkgy4/300
+	urWzNPZc1zgK14i/ghqw8ODm79wpARjML0mH5LdGy4yqhnVlFeUvo+0kQQAuhTSxzCORYejs5cb
+	hP2XvNWW1TKBm+ulzm0V1CGf9rqMMxKY9Z03ockHFtcfXs+ZCoYpRKQIhmBJqp/lVGLpdT0TYHz
+	2RadJEyfbZzPrgP2E34j7OMALnUOnLAWko7d+jgvfWbmWAuk/TiA6lT36nA8VglOk/3bpvHEHdM
+	WaIBesj11nbDqCXYL06accYCzq2D9uY5HxnjcG1As2NulW+SpeC2/1XwpbNrQ7lgvreqVc1ctUF
+	lzoiLqcowCTys+XMNoCdeQJpQSPZK3aRwqEmn9rJr/Z02z05Kb3RXelIxReHPS/XVyksoynyROu
+	RH/LHEss4Wonwt37pKsnmnBRDOj23aAbrH21HMH9uTyx8Zq7ymGPtmq5dup3Bq0l1jwo0bbp5dE
+	ZwdsLhVdUzAsfPp00+c9eyUZTJiqmK6e09h3tUNKFXgZw9pgsXUOq0qx8g3ry/w4=
+X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr275868885e9.31.1798398700346;
+        Sun, 27 Dec 2026 11:11:40 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm36759518f8f.33.2026.12.27.06.53.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm639019785e9.3.2026.12.27.11.11.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 06:53:03 -0800 (PST)
+        Sun, 27 Dec 2026 11:11:40 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
 To: fstests@vger.kernel.org
 Cc: linux-btrfs@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>,
 	Zorro Lang <zlang@kernel.org>,
 	Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH fstests] btrfs: test replace with a read error and a wrong parity
-Date: Sun, 27 Dec 2026 15:53:02 +0100
-Message-ID: <20261227145302.1109021-1-caberliner@gmail.com>
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>
+Subject: [PATCH fstests] btrfs: test free space tree rebuild with cached bitmap state
+Date: Sun, 27 Dec 2026 20:11:39 +0100
+Message-ID: <20261227191139.1745209-1-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
@@ -98,180 +98,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace a RAID5 device with a wrong parity, while one block on another
-device is unreadable. Make sure that the readable blocks next to it are not
-overwritten with a rebuild from the wrong parity, and that the new parity
-is correct.
+Fragment the free space until the free space tree uses bitmaps. Then remount
+the filesystem read-only, and back to read-write with clear_cache, so that
+the free space tree is rebuilt. Make sure that the remount does not fail.
 
-This is a regression test for the kernel patch "btrfs: scrub: do not use a
-wrong rebuild for readable sectors".
+An unpatched kernel still treats the block groups as if they use bitmaps. It
+crashes with an assertion failure if CONFIG_BTRFS_ASSERT is enabled.
+Otherwise the remount fails.
+
+This is a regression test for the kernel patch "btrfs: reset cached bitmap
+state when rebuilding the free space tree".
 
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
- tests/btrfs/430     | 142 ++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/430.out |   2 +
- 2 files changed, 144 insertions(+)
- create mode 100755 tests/btrfs/430
- create mode 100644 tests/btrfs/430.out
+ tests/btrfs/411     | 43 +++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/411.out |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100755 tests/btrfs/411
+ create mode 100644 tests/btrfs/411.out
 
-diff --git a/tests/btrfs/430 b/tests/btrfs/430
+diff --git a/tests/btrfs/411 b/tests/btrfs/411
 new file mode 100755
-index 00000000..bf3662b3
+index 00000000..923804fe
 --- /dev/null
-+++ b/tests/btrfs/430
-@@ -0,0 +1,142 @@
++++ b/tests/btrfs/411
+@@ -0,0 +1,43 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
 +#
-+# FS QA Test 430
++# FS QA Test 411
 +#
-+# Replace a RAID5 device that has a wrong parity, with and without the -r option,
-+# while one block on another device is unreadable. The parity of that block is
-+# good. The readable blocks next to it must neither be overwritten nor be used
-+# with a rebuild from the wrong parity.
++# Rebuild the free space tree on a remount when a block group used bitmaps
++# before. The rebuild must not use the cached bitmap state of the block group.
++# An unpatched kernel can crash.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick raid replace
-+
-+dust=dust-test.$seq
-+
-+_cleanup()
-+{
-+	cd /
-+	_unmount $SCRATCH_MNT &> /dev/null
-+	_dmsetup_remove $dust
-+	# The devices may be registered with the removed dust device.
-+	_btrfs_rescan_devices
-+	rm -r -f $tmp.*
-+}
++_begin_fstest auto quick remount
 +
 +. ./common/filter
 +
-+_require_scratch_dev_pool 4
-+_require_scratch_dev_pool_equal_size
-+_require_btrfs_raid_type raid5
-+_require_dm_target dust
-+# Scrub reads 64K at once, so use a smaller block size.
-+_require_btrfs_support_sectorsize 4096
-+# The test needs uncompressed extents, and csums in the first workload.
-+_require_no_compress
-+_require_btrfs_no_nodatacow
-+_require_btrfs_no_nodatasum
-+_require_command "$WIPEFS_PROG" wipefs
-+_require_command "$BTRFS_MAP_LOGICAL_PROG" btrfs-map-logical
-+_require_btrfs_forget_or_module_loadable
-+
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: scrub: do not use a wrong rebuild for readable sectors"
++	"btrfs: reset cached bitmap state when rebuilding the free space tree"
 +
-+# $1: name, $2: free the blocks next to the unreadable one, $3: replace options,
-+# $4: mount options
-+workload()
-+{
-+	local name=$1 free=$2 replace_opts=$3 opts=$4
-+	local logical data_dev parity_dev bad_dev physical bad sector_size
++_require_scratch
++_require_btrfs_free_space_tree
++_require_btrfs_command inspect-internal dump-tree
 +
-+	_scratch_pool_mkfs -s 4096 -d raid5 -m raid1 >> $seqres.full 2>&1 || \
-+		_fail "mkfs failed"
-+	opts+=" $(_btrfs_no_v1_cache_opt)"
-+	_scratch_mount $opts
++_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
++_scratch_mount -o max_inline=0,space_cache=v2
 +
-+	# foo fills the first data stripe, bar and baz the second one.
-+	_pwrite_byte 0xaa 0 64k $SCRATCH_MNT/foo >> $seqres.full
-+	sync
-+	_pwrite_byte 0xbb 0 4k $SCRATCH_MNT/bar >> $seqres.full
-+	sync
-+	_pwrite_byte 0xbb 0 60k $SCRATCH_MNT/baz >> $seqres.full
-+	sync
++# Delete every other file, so that the free space tree switches to bitmaps.
++blksz=$(_get_block_size $SCRATCH_MNT)
++for ((i = 0; i < 4000; i++)); do
++	head -c $blksz /dev/zero > $SCRATCH_MNT/$i
++done
++sync
++rm -f $SCRATCH_MNT/*[02468]
++sync
 +
-+	# Mirror 1 is the data, mirror 2 is the parity.
-+	logical=$(_btrfs_get_first_logical $SCRATCH_MNT/foo)
-+	data_dev=$(_btrfs_get_device_path $logical 1)
-+	parity_dev=$(_btrfs_get_device_path $logical 2)
-+	physical=$(_btrfs_get_physical $logical 2)
-+	[ $(_btrfs_get_first_logical $SCRATCH_MNT/bar) -eq $((logical + 65536)) ] && \
-+	[ $(_btrfs_get_first_logical $SCRATCH_MNT/baz) -eq $((logical + 69632)) ] || \
-+		_fail "unexpected extent layout"
-+	# The range looked up also covers baz, only use the line for bar.
-+	bad_dev=$(_btrfs_get_device_path $((logical + 65536)) 1 | head -n 1)
-+	bad=$(_btrfs_get_physical $((logical + 65536)) 1 | head -n 1)
++$BTRFS_UTIL_PROG inspect-internal dump-tree -t free-space $SCRATCH_DEV | \
++	grep -q FREE_SPACE_BITMAP || _notrun "no free space bitmaps were created"
 +
-+	[ $free = yes ] && rm $SCRATCH_MNT/baz
-+	md5sum $SCRATCH_MNT/* > $tmp.md5
-+	sync
-+	_scratch_unmount
-+
-+	# Make sure that this is the parity, and overwrite all but the first block.
-+	$XFS_IO_PROG -f -c "pwrite -S 0x11 0 64k" $tmp.parity >> $seqres.full
-+	cmp -n 64K -i 0:$physical $tmp.parity $parity_dev >> $seqres.full 2>&1 || \
-+		_fail "parity not found"
-+	_pwrite_byte 0xff $((physical + 4096)) 60k $parity_dev >> $seqres.full
-+
-+	# Make the block of bar unreadable.
-+	sector_size=$(blockdev --getss $bad_dev)
-+	_dmsetup_create $dust --table \
-+		"0 $(blockdev --getsz $bad_dev) dust $bad_dev 0 $sector_size" || \
-+		_fail "failed to create dust device"
-+	$DMSETUP_PROG message $dust 0 addbadblock $((bad / sector_size))
-+	$DMSETUP_PROG message $dust 0 enable
-+
-+	# A late udev event could register the device below the dust device.
-+	$UDEV_SETTLE_PROG > /dev/null 2>&1
-+	_btrfs_forget_or_module_reload
-+	_mount -o device=/dev/mapper/$dust,device=$parity_dev $opts $data_dev \
-+		$SCRATCH_MNT || _fail "mount failed"
-+	$BTRFS_UTIL_PROG replace start -B -f $replace_opts $parity_dev \
-+		$SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 || _fail "replace failed"
-+
-+	# Make sure that the replace did hit the unreadable block.
-+	$BTRFS_UTIL_PROG device stats $SCRATCH_MNT > $tmp.stats
-+	cat $tmp.stats >> $seqres.full
-+	grep -q "$dust\].read_io_errs *[1-9]" $tmp.stats || \
-+		echo "$name: no read error"
-+	_unmount $SCRATCH_MNT
-+	_dmsetup_remove $dust
-+
-+	# The data on the other devices must be unchanged.
-+	_btrfs_forget_or_module_reload
-+	_mount -o ro,device=$bad_dev,device=$SPARE_DEV $data_dev $SCRATCH_MNT || \
-+		_fail "mount failed"
-+	md5sum -c $tmp.md5 >> $seqres.full 2>&1 || echo "$name: wrong data"
-+	_unmount $SCRATCH_MNT
-+
-+	# Read foo without its data stripe, so it is rebuilt from the new parity.
-+	$WIPEFS_PROG -a $data_dev >> $seqres.full 2>&1 || _fail "wipefs failed"
-+	_btrfs_forget_or_module_reload
-+	_mount -o ro,degraded,device=$bad_dev $SPARE_DEV $SCRATCH_MNT || \
-+		_fail "degraded mount failed"
-+	md5sum -c $tmp.md5 >> $seqres.full 2>&1 || \
-+		echo "$name: wrong data with a missing device"
-+	_unmount $SCRATCH_MNT
-+}
-+
-+_scratch_dev_pool_get 3
-+_spare_dev_get
-+
-+workload "free blocks" yes ""
-+workload "free blocks, -r" yes "-r"
-+workload "nodatasum" no "" "-o nodatasum"
-+workload "nodatasum, -r" no "-r" "-o nodatasum"
-+
-+_spare_dev_put
-+_scratch_dev_pool_put
++_scratch_remount ro,space_cache=v2
++_scratch_remount rw,clear_cache,space_cache=v2 >> $seqres.full 2>&1 || \
++	echo "remount with clear_cache failed"
 +
 +echo "Silence is golden"
 +_exit 0
-diff --git a/tests/btrfs/430.out b/tests/btrfs/430.out
+diff --git a/tests/btrfs/411.out b/tests/btrfs/411.out
 new file mode 100644
-index 00000000..ce48ccb7
+index 00000000..d122f5f6
 --- /dev/null
-+++ b/tests/btrfs/430.out
++++ b/tests/btrfs/411.out
 @@ -0,0 +1,2 @@
-+QA output created by 430
++QA output created by 411
 +Silence is golden
-
-base-commit: a4e24f0a007b57bb9f910dbd83e645ae331a87e0
 -- 
 2.98.0
 
