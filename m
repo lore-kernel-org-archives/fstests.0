@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798357466;
-	b=AkEgXHmUGfbHMKkdBqrttveU88rCbF4nnc9uPKVywXiqdrFN09lBQ7NWby4jLVmNpjVn
-	 kA2uYB893/3Hih5DQtdbNJDBsiUfPiKtqa69iTLa6a6sJj2E3y+5ToXzqDH/89PoKteSW
-	 74jlsjsmryvtlLK6qOtAXqR1BehyFy0gCxuwiKRfrgewlLaYeqmBGiwsWb5vs2e0oBrar
-	 PJDauGebelcjBkKKgHvD59blQgfH+TnVKJw2luE0YNfDIzZP4kVIl/+JFNfQjys/YY9aX
-	 ZSqD2WS0MlHd3eUVVyEQMzPKKi5pkpjhEl7f/oQRY04bkmb3WiRvCvLKxWpQ4pWpUCw==
+	t=1798360304;
+	b=jb0wmWxNrV0cfBtumu1KgzfZf36yun0Mict4DBG7/TkaQXzEYGOj4WgjRzKMxysUdWec
+	 jGDZ6DHfGyV1ZFqgXQGRXatsy/nH6i5+g8irrPJvhsHL2lHXnRDZUyGj3bZ05kh8ey2xF
+	 yr/31RgmojlRvNoLCFxeoIju6IJvD37ondyT7cJnqTDZMH6di/J6hTf0FqfvCqlIGLDBD
+	 UdylivI0gh/mg+gYKuxb8T7aN9QmGeFYDdrcg5MK2qj567+TL79DGG29m3LeaMBzDRGdl
+	 1dZWykXFka5kIByeej5PPqeWFUslAptl52HTSRQQW1drYocNQC8UTfmI6MRWSEG8bJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8zBQSlkOQJa2g0/EdFhdYhHP8ZyHbCTX6EgvFGACuF8=;
-	b=JhJotu1AS8RjpbxcDGbieEaC1OqUg+apaVT2G3ppQ/WXU3W6hUDh95G+h81EsIw6vs3D
-	 fSmPTSLaym7cwCc2fUx4r7xdM/5NNJ77+M/423Qu4/X2yICdjIKDzUyeLbba+6gIrnU7r
-	 yabZquPPSVe8zbdBsRkFos5b1V1+gdd+P8h/wNwmINCK+voPBdac77ds3cP5C/KkuymiD
-	 OpzrxpNhnCHdejElebEEpinVKOflKV5zKlRHjtg2fgaX2a7EkmCCsPYU73CZetKNYmxT4
-	 jsGC6OrdOic81BjQpvdCugFexh68nHvs84FY//q380D5843IjFXqNDoPTcq4mmUpnSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360304;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=4rcqbiFGCLaYjwB01oMxkA8XB2JQGTuw3LebluMLjKU=;
+	b=qVjl6ZOXdNhiA7LPJcwtVGzwd/cJOCVmFviBZlOozoKfYpTJ8Q/XefzPLv5TXuNuQoUU
+	 JAqvcKJb6ZSm0fW+G9XS7mElo5Te3+6T/pFa42wujHj/Nc0hJ56NAQTqYBmGI1EwAk2yH
+	 gxu48fyZz8EV7zaswCgyZibex8WZKkCHEg5uerXOAJWTrATHB0HJ9Xojtf8nV2rhahNtS
+	 pUZJzNBIRXIRQuUm4jWHgA/0fZRlA+/v8NDnElzYr3Izf5yDCsfh+lowkGyP1mRlDzNr7
+	 UxQlFjW8DwKGYPywbMJVTLdmatle9ZwbYQi2in4SE3GD7K6tgiTuwyYCTEziEYrNkLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7rFu1Cu;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=NQuEY9Cl;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16543606A329
-	for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 07:44:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16543606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60AE606A31A
+	for <fstests@vger.kernel.org>; Sun, 27 Dec 2026 08:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7rFu1Cu
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso3297914f8f.0
-        for <fstests@vger.kernel.org>; Sat, 26 Dec 2026 23:44:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798357464; x=1798962264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8zBQSlkOQJa2g0/EdFhdYhHP8ZyHbCTX6EgvFGACuF8=;
-        b=B7rFu1CuY1kI8BaqMY1AiqzQYmzRv7iGzz4uWw5g6AdBsUd+ypnxfzxRcvEOt1bCqA
-         eFRg6UNvMB+TW3+GU+Dvrmp9TCZPdKjHbHQazMERMu5PaRUnoLWP7irUeUtjsEcniiKt
-         3m7upOhaxvxRGcsvlHC59J4ltOOL3k0GSePRGPR7boJslqciYZnANpyniUeqfxjzUt8Z
-         AyAuzcCCLwv0Hg9GHwTyDu2WCjurM4tfAv9Tz/MWCH76D79hxbkTk9NHAiRjooWDwvQR
-         TXHNtJIlmZ3fTeJJRyouQLIpxpMdUHZUs91xGAMrLV9PPnxwLIrMncYrIO92zXLf7hd1
-         ahuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798357464; x=1798962264;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8zBQSlkOQJa2g0/EdFhdYhHP8ZyHbCTX6EgvFGACuF8=;
-        b=rlDyBAj7v0oSHm2jaE3qdjrCaqezJNrTQ4Bwh71TODVH24SYqWv+iMPstoH2ZagPmv
-         D5gGrMChU9W+Yz28gNM42XjZwnTawbhpWnEkYI6N660HI3wBwmSTaBwRpEfwUywNWysb
-         ZFsltnZHKeR1MynixplqviXWm9IGme+wJ1SpBPccWKQAZw5RhUu5w4Jq2abATwf1/CcG
-         IR1YY8/wSUlXct3un+KZXRhw7eUnV8WUnxMjjkDLokHC+SOV3Kdx7o+ZtSFLoilmDA3k
-         KtAEzqUejIIvpLjO5dNIxR/enuT3HA6qHDipFayP4P7ab0fZ065IEwpxZmMCNpY4r8sW
-         AsBA==
-X-Gm-Message-State: AB4q+uF4FRHvyZd0oDOImrvzPH5xYz9ToKZdIYTUzkfaj9JfPR0DjbLH
-	kKdGaQzJEohiNrWsIxdoLe/9iY3B18rxzTjGQxgp+NXhL08Y688Xuiui0xJ/rAOq
-X-Gm-Gg: AZFdTZcuHPpeBjL9uM2id4+aoZNpRHo12F2X7cXQ4KgUs3a8u5HKejfJMPAcXFSh62O
-	Hh7LlwZurbUMHo3yY7vME0y1vgzn2DjVszYAE3c2lGa9sbTBc/sy0JK2abvBUmE0eVvq9DhfEzm
-	Bdwn1vAQej3SN7f7qVz5ntsLvXxi3vPhxXtwneqRbjLxisc1sr3Eq8gf/xD/YkaRvKYJZ5PkpBC
-	dJcAjtziFeoGaCghr2Xzi9vZHR+Wdr/SG8Ys+iWfGaIL2spqzV8VwraxTccI/5bKGfxPZirfIbk
-	xcgU3pTH1O8odgMSMWiyIWa3Bn0JDx6jZRsyqyuJh/nhUacBJXMrMcAror7Q+7+tURnsgdOnAl9
-	0AKLONU16rFvjDq1oiT6R88jCYi625jRhZJ/vL+Ii1kcZC+RipkBZms7m4ddNXWGGkJz/PR4r+E
-	mpiICQDnTlKXo8KSqInM7iC6f0wLhLQdyzk65uXhv1rH0kOpS5oLaXTrvQB/PNJgNVgI6FuaUFn
-	J2n842cSXYlNc27ro0RB1bjZ8rqAo5XwxO94egPvwqroZHAPyDKnWL6FGr2U92AfdbS8Dvt9zh2
-	P3IZmOeO5HBdj6SCj0yLtrMT8vVlwujZCVsrX174RV0fTYZw1S3hhbSYdePz8Z2av1HUaSI2NVc
-	mPXIBb62oGbbrflZ59NX0BaRkMHAtRg7Qm9RZ875pEw==
-X-Received: by 2002:a05:600c:8b85:b0:4bf:320e:f87 with SMTP id 5b1f17b1804b1-4bf320e1018mr42070395e9.11.1798357464409;
-        Sat, 26 Dec 2026 23:44:24 -0800 (PST)
-Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm20769258f8f.5.2026.12.26.23.44.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 23:44:24 -0800 (PST)
-From: Christoph Berliner <caberliner@gmail.com>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>,
-	Zorro Lang <zlang@kernel.org>,
-	Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH fstests v2] btrfs: test a device replace that is started during a scrub
-Date: Sun, 27 Dec 2026 08:44:23 +0100
-Message-ID: <20261227074423.246121-1-caberliner@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=NQuEY9Cl
+DKIM2-Signature:  i=1; m=1; t=1798360301;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGZzdGVzdHNAdmdlci5rZXJuZWwub3JnPg==;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:kNrXB0d88WjpxqyB49RMDN9UpHBe
+   D7AXoB9lZ88bZCtZIgfFvEjGQ6+UDzfoNHVgGpDD4HnBffRq3YvX1PSYHcpbVWkY9YG532aRwTe
+   AGQaIpyHutI/6iWj0rUVKSrQ9bUQjT0ZEv07+VezZbwVv9/Cy89HYkvvvt7mQ76HXQs87q7hkI9
+   yC1McximQ/h75FYkjNK7OrHwqqgZWquNYhCI8eD1BCyWxKzysguJ3z/7Kmu8F48VoHhtBcSKmcK
+   IJ/yYRYcPv7BsOXx9bGLXGNMlzmvT5qiWSJJ7MRtVGddvEhclszr4LTDrWHiUYxYN4hiDWEWoAn
+   RFUWDjJaujHf7g==;
+Message-Instance:  m=1;
+ h=sha256:
+   wa8agX8/vqfayGjyOvhj7ahOzaWsjJO9ynrfYfr90t0=:
+   KN/ac7joq/kv9u7fwN1Y/gcMDzIGWmpVgHpC6ms8Rdk=,
+  sha512:
+   tKC/0pK2yBFcSeDqX4bPzSAwzcdd9dJbgKJMQgbrga+txlGiXsp9Wy38GYztxCZhDYkAt6h5M9vwHu22lvotOw==:
+   770+cF59B8mgpd4hOfZMocoyh5SM7QgRwd/mxxZEPGKAY34yc/eqUIuxBIthq9xLoiQzhVBP3qry9LtpdVax4A==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1798360300; x=1798965100; i=quwenruo.btrfs@gmx.com;
+	bh=4rcqbiFGCLaYjwB01oMxkA8XB2JQGTuw3LebluMLjKU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=NQuEY9ClSM1KK4kj325lXSFTD77E+E+PHXoTJbkgWv7P0iA7eVqWJBcS5ye0NFIQ
+	 roer6LABC/Xqx09nucYQhj9ZTxS4X9PRSqbppZ5x1M+Zldr2VNuOmnFNdt/0rIYaP
+	 1RgWIaoxwmEZJudrnTm56xAwODeLBk+q2GW+jBnTb0s+/6lX9rlXtFhynU/8bWz3V
+	 osg1NJJuKmFh6BgkVXPlTJwcKkZiR9ACEDmU8VX3qFrdidX/lf/z0onEIDf50xRhD
+	 iTfETuCBKuiq2ffxt1LfszeLDWoKJuLLO0TYs8se5tA8ARQTlAvVRNuHEI+LaVkiz
+	 VpbhbW1G7W5sAo52tg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.184]) with ESMTPSA (Nemesis) id 1MbzyP-1yKuV21sa7-00lVk1; Sun, 27
+ Dec 2026 09:31:40 +0100
+Message-ID: <5119cf53-2bc1-46c0-9321-2da0f090f407@gmx.com>
+Date: Sun, 27 Dec 2026 19:01:35 +1030
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -96,194 +81,291 @@ List-Unsubscribe: <mailto:fstests+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fstests+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH fstests] btrfs: test the available space after a missing
+ device was replaced
+To: Christoph Berliner <caberliner@gmail.com>, fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Qu Wenruo <wqu@suse.com>,
+ Zorro Lang <zlang@kernel.org>, Anand Jain <asj@kernel.org>,
+ Filipe Manana <fdmanana@suse.com>
+References: <20261227074115.245350-1-caberliner@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <20261227074115.245350-1-caberliner@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:7QIbqx7iQBcansO1F1XUukkCzvSZHU4FHYkeRzjUbVks4gQMCS+
+ G7rAoyWCSvXwBARFr1E1XrFC23W6vuq7maUgSsVunHSKxjangIOrU2nOfeaoRRcIsByc45C
+ u1BfTRhqAzk7JGDmG939z/HoFUmC7NjNfpsoL5Co8mnyme9zVZsvLwj5Pua1jjZ6yX3+5W8
+ r16EYqQBYxhe30UljtRzw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:AkQcLWoZxRc=;SqBDxGrT33znlF5WK+yG5hUnQ4T
+ JZ4qIC8lMk4YNeCBfxpEBptMMfpOoy6QV5I5MRamL0j0rhkyAXUpG65wPqq7/GcJd2L7LLRww
+ /bVhQTTR3GHLX2ELmZuQB7KUESTrM/NZ99t0N+lGuspcDoKKJGn2FCa+2yWiQ53kgnaX8TW/E
+ 3l0/kmK1NeL8mIF/PM9mxgw9tqYRlHzcEwhZku7HAa7LbQjSV0sSAR6UXEmTo1aj2nNnDQ4T6
+ JiyGv1ouGuGXUSi8H6gRZgunfWOy8Hz9PW/Ln50IvoIugxWT9qSjQbUk7PT+9i7RqEETq0rD3
+ 1aj++tF6L6F3Aumi+ZrhDrKzcNfCwTZbHXqoOVONsM/U/ylGdnna1hccXZ1Lhvu4x1raSySg4
+ RxRLb72Is7DtvLCb18keBWRjbnR7/XdVZiFnVZIH+NOa6TFhhfU2H7Md5msqTCwWk2CuKTd4F
+ eICxJ8myJzjntMOgwtF2nFPc5tKGAiBCvoTJsZvOnTZ27GMXJghlqX/blydBFalMzukmSx/U7
+ UvGPS05oM6vsEjNl0APZiJKsgqs9yvgHA2aG+uY5baSePTev81T9CSwFwHGxCt3pbZY005DhH
+ guwIogxzIOcW6JqQBOOYlhlO49QY/0RZDABfrnbXca9EBzkY2yxmiUwhz8TCqboYKwFZmXJGD
+ R+QwnBZn26GAHGQEpldw5Oc0Cy33HJrrqhPNK//LhAQc17HWgu8kd8+VLxK+Kk3pUgVESoJUF
+ QWl00gV0QSlwp4Sgcpjilm+v4rBBkZCjEbBxObNr0WdEzUjLa2GESym6F98ZIQBTA2xNNQWhU
+ cKn4mni1itT8Iy2Dfquv3zt134UdhK3ws/X8Yf0dOvpcttz2wyyz7zaXcDOnOeNUbGE7jkM70
+ qkkdAAS0Su34WifSZKo9xhKjFNUDySvvc0kqa/CnZmoVtwGLF+EIEEUiBbaLXktEqaKz/8SuP
+ GwFOFPm947Of1PItrYn51t+HRid2Qgva/I8BSFenxIHqGqyQuh5ffwVpxQaUWpQ1M5ew9Yzu3
+ 5qsePKz0nyHbGk0yctL899v4uYt30SMYodzrSJT+9YrGEvcZ7kTk6FZvtopEF33ssVVIYDUy5
+ o31TJ3zpjTbuQieAiFFblSaACHf1wZ27OFYc54WFD3ln45WDscCtiYtzDn+acaYemP43tbrTy
+ 8r1xz6HsKHp+Rxl9bOQgTr6BTyvxIxqM//poSq6U+MqXMCNj4c7nY1zJPu89D25ro+i9p5qZo
+ HEWW+ESNOhW9ZsnockpCYgs08CRIVDvjU7RJbv4H+Fu3iXnqfb6hzLn3Q6Dc98euyLIEon9zs
+ FQK+ezVrcZN71kRjesr3bYIDpLRk6U6Vo03e7Jgc8BKhMni7Vh1XvxhZcq2nwUlh+snHic39K
+ gTru3RNv4pcSKI0xfKKrxNNfzGIj9yAMpf0D6a0yZQKjllb0FOm99oM4KdD6dk7xRTP7S2hEL
+ SC8FMsnKJgCmmX/8LqFIs6Mxgqqjc286JPTlPrgITmccQ0fZWFY5/Weo+igYkt0SUSchzU7lr
+ aK6dSpwihW5CMfxnKZrz9ZpCXu36CHUtpOAkoUv0ERNQ8JzygdiCFVo72hs3UFQarbSkFwWyv
+ FL1F6tA1iQKQdVakTz2kzDi9NOD0k2HFlbBl7x9tUR70yYTTzY1umK42mTq9IhbdluMSj4k/j
+ rqEZJdM425brnvv2qqVoadLAXB5ae8spD9O2Qszi63sfdxJ3vfGO6Rib6Xzl2dkSNduPewSJS
+ phJbBwWelKzLJR7Wm9fcP1bS7hQWZS5Z9yPvGW9UNdEKj3M5FrMFnV4jJixhe88kjrMkppR/S
+ DqJk0HwSFFXYhaq8bF0UiLgYETLAsn0KekcGh3oqtQN6tltQtyQE6yvM4npqyZnp8KTvdXfaO
+ DmHhFJk509RtlFysiqgBXWuxJHmC85vRwGGb1JV4NvvZc8AMC0O3bG3BtuWDpWtivgR25IEhF
+ DVRmVn1bQ/qqso7htKveqXWRVxewvi+ZUM3K4ZGR4F/Tk6teX80B/SBYrBvLlheV0brAuZXE4
+ 77qyDSBP/AHEBO4FMsA8FlTLqW65pjzN5ymlwwbCBjqHRw7if+qI5sVec6s5GwuSbO4BCg7TI
+ h19mv/h7t+2HGpYnAOVNEL4ddvS7WmVq7XAkyrjBUFDkojY/bvqjj8RlBGtZ6PBBGr3iD9Rlw
+ PyGfzcUm36U1K07EsSywEg0J6OLP6qWBULcPr71cSodBw+gWQjQybR+EX8F68lNfbUdpxe3Dj
+ Urx/4KMbjbPh2okJhEAbvvYO18Vpw2Zo1wRmgyeRwCGeR1pkausmH7dE8TW1yh1erD811MPVJ
+ zEe0Eqhb4wM0epCkxa/KJm4qRWLOTG+LcqbUSJQ+dxAeuUmOnbvwEnq/z1VXoaeBKy6ZexH4U
+ /Yuz3Xylo6piYo/BgJkaBE9XrGFQWuL1V5hbL8gD0baNV8sc9L0NOuR0kzZZjFkWSrzQhUIP/
+ sJlMTlOyEs8tgPH+CcIjj2PO0i2zHPuKpMjZEvuPsh/RFuMI499/u4AYk6qlBukr91nF3yZyB
+ YB3GqK5Z8mdBvGjTH3B26iYDMU8RJLOCS0DaOD/5s3XLgnX7YWbXlCB85ArKtwjmdkbhjNTxR
+ mOQcv5KHVDdEBgZq0VBNywrfudG6iBJyZI++ZYTbXf03wiyivGdmGGxdpdYV2Rt1C/uw9v/iV
+ Fm8kWndJNopNiDBPA2cALoTBT7U4vP2VLQMiLygQlf6Bd1cXnyEHvBzE7QrY8DZh3JFip6xYv
+ /6EIVMg+/JyoMSf3oHlrf0d7d05nMZEpehcrbD+i3/mJais7QTPeq/F0LqqPU2PzwyHgGEEUc
+ HYxaYyIZ4s7aTYxgYou9BKDctgXij5qkBiWuKb02sYQroZunYfn1gbu8jU2Y1YqjFMmqLSLfj
+ 1C8rY6E/z/Rpl8bFjA48CXk/L9G/+CztVMZubmX+ZGlK/CdufYK4TXVWdUlOxLKwnbqebc7jZ
+ 3fkWtulWMjcL/BuqcoC+UwjwMCzm49M7vknGNz9/BLo09hlkn6cu7s2LCcOihdnsLXcXzgww8
+ 28WzVT63pHUp1WOBsCaPNjQwArnoMPon0SVEi4t9xdXxWw8xtwLQw2TPaNFDZCNq+LXVpT+sp
+ wd8uiULgrkwM/H664xFaDbA8J7nxcbqzlG8H2mrtEN7jsCX5Bcoay4NtUOe0lheYeDMs5Fzoi
+ 2n4s1mm0hyJpHsi5PsOISS7ulgsFdpJ1J+ddqlVv8RoymrZEwkoJZthBamEqSYnodYIfD7MHP
+ HcASEIbo6/FAztPC8frzdVCGqRQ0M6DmTmI0KWXjb5SfNQ2TJWc4211XRDaBRRdaTdqBfg7Qw
+ WQ8e6pnJwUa6fK/JX3Hc2wMorgt3nJDm2yKyPJINYaC231b0yseeuigAbX0VN1MqdgmNERjF4
+ sppQW89mexsRuMqt+Bs8f3U0yLuXsjGCAkl8Jw3Hf0ygnNXbzsKvo2ZN/DyCwDl9bgIdAsHT2
+ 0bp7bvWAt26HyBUKEZaFLDnxAIXGHXFka0LdengIZpAQfLU3z1V3/3PcdBwU40bFhL5JMRLbZ
+ L+1yT3cVK1lsBcPK5gCKH79anE/it3gVQcq8Pe5t5zNhkiEHGic3TnqcNqGp5TifWttTR8xaE
+ oZbv37g+gx6QMuodCzoR/tvp1cvAbuvpNbyPlOEpuuQBM81tkJgNfmaM6aFBvzOQ8YHLDTe84
+ cIeZSjbDlCs/Jy1GSLbO+bN/qtGdFYAXeO3Zj39SrX0LNzY2BeutLaIUCsKKUJ9jq+tGnDJYr
+ PkEx+xgR5W+KLU2bVsttYSXQb2O2uk/1SYnfa9dOo9IpVR1SzNFGFWCj0/YFG6C/gfOyhowUT
+ XKRYmfb6PyILnNkZPhvAYl5s7IbXRJR+Y2b150r4DLZmyA3wAi8J3fP4UH8wp06UeRwGR1RhE
+ //3sAc/zvhJyj46+vhUq2hEOy5WqPVHurA/tpCuG73v45/QVfkH4cJmwlAI8naCQ7R/I1XV3l
+ gt//TvCAq+dKEhpROg0EPTVuPpAFv5uIOn+MkVNYVogY+iGH8c3aapItIrNC5Pz0wkRo268fZ
+ kx7EzgE5LVE1dcGeS09/sxYXsrfbANVgqhsRJlQsp5d67yPftFHYXSv7LknafF7h3GCs1Piwi
+ SyXJBo/OgDA1uG7aDkoB+pTVbMmyiXJgEcfIefCAG4ick4hmZSyqI3r9ytZNF3ar7/kvVIobz
+ B7WuNwV0HlGl5LNeXJPZO+YS2/sG+Tk/YlfRB1pFsUpSTUahOWNpCtGk5qnBYuIFomc0NUdRc
+ H6IUmImRFa7y92w986dLNuutuCkME+56rJ9oWzpx3pm/KNtPZkSNCt9R0hGedXiAahA59rHmr
+ aLtBkzGnQyz2Rh3IlaU97pr068HWGXVD36qRrj28SAhu2JJ/tjqUB0Kga4kyBlBmAKlyrshuJ
+ Dx+rZHOwwHfGWz5giYKgGp3T4jbIO0ZaSB8whaQgD/jBMumdK15d1wbLjxoe8GRNybaf12yTB
+ XysGK89hihX/RgCuVSFSpYe6t9RUEPGvXMi2+v6zXeJcH2Y55imC0biutaw3Ong9vNfDTH6Pd
+ WS8m7W5Mdq75KykP2VfyPk37SY+fMwhicl4QTnzxPx50wNtFbe+dOAiVJ3YQXBg2sziNAac7+
+ KcFJMCtJsdS6Vwzas8uuQtlFQSuLuk+nyc59BBaXNdm7gcd2gDPiHtOdKKtsHuEodNqTt3GMp
+ /dEea67S+IcUPtjsrxDizH/9IqqvmQTqsO0Ptyo/VdfL312Bavp9yqc6c2yx8ZvSZW5XsS9K/
+ LM6LHMOGaSviSXomBgDHhx9w0t0r0R3+PWdOfnHOa93n8QcyxAhUODcynVssizKfINocW6dZn
+ bDNwZ2iKk75uLVLjXIIzzlqID4A03eNvPqZwoVSl0N2T0CfayRLCe9KoF2OWZkVtqr8FTr4QV
+ nKH1ucez221nU+yD1pEsG1BjDg2edeGCzjmut7fPDzbaVkoHtOddsF12oNUJ36V/r5mCN9fiG
+ wq7Kw0QY+QMZwo601J/PqmbeRt2VJpy1Uf1cksidFkPgFTLq2ya8F3Gio4Yhk5PRstze5E+3G
+ nC+VpjQDYhRAOxwAHjMxH5fb39JWt79Q6fEQDNXRTMp6I6Fp52+cMpkrwMdBNqkv82iIdgw/W
+ owjCSkno9qconBKjE4R4/J098R9yfokfGepxAJdpT3aTWNc/CFhgKccycIQr0Yu2Pieuv/yYk
+ RE21c9fxswTwdo0kfhCqVsG1NrnBGVgEtz2Vg5aejI7cn5xBaWnPkYz2Dk4SIfPARmhx35fUy
+ w9YjXORDkwL5fuhMZwjBvFauHsZr6vQ8FrkhuB7h6EfmdEd9D9aIvTH8AhNP0kxb9dGeugEg3
+ ftZXx5roWRzJhVcH8xjTsgO8++vLJBeMysFVeFAZ3UTClnV0sqsK3VCajwEb7Pg79BPDCKfqa
+ /KDw9F6k1iZRy3XDI8EAIxEmM2iSDvOz00AsjUn074zzmSyKiMkDOVIxbq3MfwQDAKMjoVELf
+ 6pdxv04m+/V/vrd2jfx7TTQ/jarEp8cIaVfTjaO/nujm76J480LXFybiSTWhlDw5oHb9NWQ5o
+ IYXj2OvAhth0mMNp0wTJ41kagxOWgHFcVfvR9WKwzX3AzHe0RclkshT9yOlT+pS3wBe7yuiDU
+ 61LCEUbSdE1xrUXoYJzZ5npgpdzyCoKpnm7CWkxPtsB0410DhhgassAp/IyGRNcH+7uUXvKMz
+ IHL/GpNcAcyXKO3zsINwxAfQ6zjZyqYGh8VdawOoH5FKmdCd5czrovR+Mt+eGEKsWmW8auaG1
+ abPHg+dwO+nBcT7irZqMTqNHHKHxcXf90pPbX/iRgeRg3sA3AQCvrPZtkG9NTXdBSDL5MxVYw
+ SHE+GpbW4GR8kSO9NFfSPiZoI8EETbcbcsZt5LCHT+jI0RWxwMzyw3Aloe5Dku/pmU7rWvDAf
+ iy16IsplVKF7/v4FuUi88ITDx+aZowQiWvtpeWeZ4KCS22BFVsbAbDZl6pd2OKGzxR17tW+tj
+ HDe3H5NP8g2sjYZFCJnpl9SV1n/XsFDLsIO/0/k7n+yWJsEuxVnUYanoxwWLRZF8wJ8VZOlJ7
+ Ktsb5k8Q5brzeJv6i+i1VP4JdDVlGN09LFDvaCmCJbFUxop8oSsc5hmcYFpUukN4ZFe11QI3x
+ +y8K/SLUtKm7leIJQi4wCualgoXuoAJGSZlDZICO56ZIAjsyGIbSEGS9IphLcnAsZ0cTOszGn
+ CG0O2ULf7Mp4Z54ZC9ZJ6cGt1zVvNLaoTpSZ2nN9PJWLBlwkLxW4XEWyF+vMoy5xTnIiwtZAr
+ 0mLGB5rLWkb0XftCL8EtiZGcY8Jd1PMGteTP6nYrz+el3CR9tCxUTx7hRUJ2ijUaE5NBAbZr1
+ GoY9HBWjFsn8JmPkH0L5bKvE7PdLwyQaJTGQ7ReFHo8XNl74Hovg47Cc8yR5vtDmCvmkB6CDf
+ GOQT8CZ2tY5+fikViKp/keuxj8kFBgZCxm5DX2ndDdkgJOfntl+Ydp3poRgq+DwqDFe5x8Z3b
+ HfBelvnt6WF1sFa/QbFdlGnI+IzqkrKO+2mQdzFb+heu3+F83z8tMTzhGYtgNME1JgVI8cIPl
+ C0zuVeq+gDJ6Kl7FUqIFau9OYfLQwhBbbkOEmyp9X8cWcFg7FAei+txROJoHi+BBYUsA3Qcs0
+ uFu08TVd3TUyxl/JvxzLZ0qVp0Q0Rk7ZfYoXXxQfiD7TWbTIZgxyzpCqFcZUGCA4yk/E5H8k2
+ 8Lyn7Ag66zXMU9ydJj5HC5DbaQ4kGjO6PL4s2Er+11zubEsjZuDkpj7jzHo69wl31TOg6efRP
+ cFrC0GlsfVMVSWsCOKWB5VJSBWw11rpqLx3ABhQ2B9OAFqSVquCiWYygFH18dLMoy/kXMHL8G
+ ivwwh1sDNgKVb9ocj5zIJvT8Y9i1hOWcSDHmGoQKEW25QqEAsvr4RTvquFX8TG5opxcAhtlmd
+ xjeUGCovKoYygmEqlIBp8cU2wOJ/LogqZIpsJnFMYJULX2nXx50njEOMbSa04wqWNNPpH8zVA
+ Q2YGLRGFLcYVmAMZ0Juw4PiKdrKJEODUNNYVdN7gHAgLrBI41KoE8pik4MtF35sWLDWSOAvNm
+ xuMOQRohkX93iUvthQ52zT/R8Ue+dFijH7qhiAZOT6asBpOLTA9g/VM8wutQkKzXyR4rTjSLR
+ tsyS5sJov0woYdhunOgbTVrbwl/WEY4RJf5hOj3d39MPr+RjN1L9+phY9r0bAOvXw12kAAorn
+ ACNgQmAgM4PWNbvzxPLO664Vd5tHfyFl+LpFcoecBg+Y9ZvB4aUqWaX8XV5CS+s/KtnZVo7mv
+ G56FwNqZ16tAOVXI0GcgBptef2dG5QnyeWggNWwnQnVNgQ==
 
-Start a slow scrub of one device and then a slow replace of the other one.
-After the scrub is done, interrupt the replace with a remount to read-only,
-and let the next mount resume it. Then read the data back from the new device
-only.
 
-On an unfixed kernel the scrub changes the progress of the replace, so the
-resumed replace skips data and metadata that was never copied, and the new
-device can't even be mounted alone. This is fixed by the following kernel
-patch:
 
-  btrfs: scrub: only update the replace cursor for a replace
+=E5=9C=A8 2026/12/27 18:11, Christoph Berliner =E5=86=99=E9=81=93:
+> Replace a missing device of a RAID1, and then a second device without
+> unmounting. On an unfixed kernel the second replace fails with -ENOSPC, =
+as
+> the space of the first new device is not taken into account.
+>=20
+> Also fill the filesystem before the missing device is replaced, and chec=
+k
+> that new data can be written after it.
+>=20
+> Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+> ---
+>   tests/btrfs/405     | 83 +++++++++++++++++++++++++++++++++++++++++++++
+>   tests/btrfs/405.out |  2 ++
+>   2 files changed, 85 insertions(+)
+>   create mode 100755 tests/btrfs/405
+>   create mode 100644 tests/btrfs/405.out
+>=20
+> diff --git a/tests/btrfs/405 b/tests/btrfs/405
+> new file mode 100755
+> index 00000000..bf60958c
+> --- /dev/null
+> +++ b/tests/btrfs/405
+> @@ -0,0 +1,83 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
+> +#
+> +# FS QA Test 405
+> +#
+> +# Replace a missing device of a RAID1, and then replace another device =
+without
+> +# unmounting. The second replace must be able to use the unallocated sp=
+ace of
+> +# the first new device. The same goes for new data, if the filesystem w=
+as full
+> +# before the missing device was replaced.
+> +#
+> +. ./common/preamble
+> +_begin_fstest auto quick raid replace volume enospc
+> +
+> +_cleanup()
+> +{
+> +	cd /
+> +	_scratch_unmount &> /dev/null
+> +	_btrfs_rescan_devices
+> +	rm -r -f $tmp.*
+> +}
+> +
+> +. ./common/filter
+> +
+> +_require_scratch_dev_pool 4
 
-The test also needs the following patch, as the interrupted replace could
-skip the rest of a chunk without it:
+> +_require_scratch_dev_pool_equal_size
+> +_require_scratch_size $((3 * 1024 * 1024))
+> +_require_non_zoned_device "$SCRATCH_DEV"	# the test needs a size of 300=
+M
+> +_require_btrfs_forget_or_module_loadable
+> +_require_command "$WIPEFS_PROG" wipefs
+> +_require_xfs_io_command "falloc"
+> +
+> +_fixed_by_kernel_commit xxxxxxxxxxxx \
+> +	"btrfs: update available space after replacing a missing device"
+> +
+> +_scratch_dev_pool_get 4
 
-  btrfs: dev-replace: only advance the cursor after a complete chunk
+Shouldn't we only get 2 at the mkfs time?
+And with _scratch_dev_pool_get 2, you can use _scratch_pool_mkfs().
 
-Signed-off-by: Christoph Berliner <caberliner@gmail.com>
----
-Changes in v2:
-- Unmount the scratch filesystem before the spare device is put back, and in
-  _cleanup() (found by Sashiko)
+> +devs=3D( $SCRATCH_DEV_POOL )
+> +
+> +# Create a RAID1, lose its third device and replace it.
+> +# The system chunk is on the first two devices. The first one stays sma=
+ll, so
+> +# there is not much space for RAID1 chunks while the third one is missi=
+ng.
+> +# $1: "fill" to use all of that space before the replace
+> +replace_missing()
+> +{
+> +	# The layout depends on these options, so ignore MKFS_OPTIONS.
+> +	$MKFS_BTRFS_PROG -f -b 300M -d raid1 -m raid1 ${devs[0]} ${devs[1]} \
+> +		>> $seqres.full 2>&1 || _fail "mkfs failed"
 
-v1: https://lore.kernel.org/linux-btrfs/20261223200800.1494604-1-caberliner@gmail.com/
+And we should use _scratch_pool_mkfs(), as the current command can=20
+easily override other mkfs options like sectorsize/nodesize and other=20
+unrelated features, causing less coverage.
 
- tests/btrfs/368     | 138 ++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/368.out |   2 +
- 2 files changed, 140 insertions(+)
- create mode 100755 tests/btrfs/368
- create mode 100644 tests/btrfs/368.out
+> +	_scratch_mount
+> +	_btrfs filesystem resize 2:max $SCRATCH_MNT
+> +	_btrfs device add -f ${devs[2]} $SCRATCH_MNT
+> +	_scratch_unmount
+> +
+> +	$WIPEFS_PROG -a ${devs[2]} >> $seqres.full
+> +	_btrfs_forget_or_module_reload
 
-diff --git a/tests/btrfs/368 b/tests/btrfs/368
-new file mode 100755
-index 00000000..321d5019
---- /dev/null
-+++ b/tests/btrfs/368
-@@ -0,0 +1,138 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
-+#
-+# FS QA Test 368
-+#
-+# Test that a scrub of one device that is already running when the replace of
-+# another device starts doesn't change the progress of the replace. Interrupt
-+# the replace after that scrub, resume it at the next mount, and verify the
-+# result by reading the data from the new device only.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick raid remount replace scrub volume
-+
-+_cleanup()
-+{
-+	cd /
-+	if [ -n "$scrub_pid$replace_pid" ]; then
-+		echo 0 > $devinfo/1/scrub_speed_max
-+		echo 0 > $devinfo/2/scrub_speed_max
-+		# Both do nothing if there is nothing to cancel.
-+		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
-+		$BTRFS_UTIL_PROG scrub cancel $SCRATCH_MNT &> /dev/null
-+		wait $scrub_pid $replace_pid &> /dev/null
-+	fi
-+	_scratch_unmount &> /dev/null
-+	rm -r -f $tmp.*
-+}
-+
-+. ./common/filter
-+
-+_require_scratch_dev_pool 3
-+_require_scratch_dev_pool_equal_size
-+# No check of the scratch device, its superblock is wiped in the end.
-+_require_scratch_size_nocheck $((4 * 1024 * 1024))
-+# No RAID1 for data without the raid-stripe-tree feature on zoned devices.
-+_require_non_zoned_device "$SCRATCH_DEV"
-+_require_btrfs_command inspect-internal dump-tree
-+_require_btrfs_command scrub start --limit
-+_require_command "$WIPEFS_PROG" wipefs
-+
-+# The status of a running scrub needs the progress file.
-+if [ -e /var/lib/btrfs ]; then
-+	test -w /var/lib/btrfs || _notrun "/var/lib/btrfs is not writable"
-+else
-+	test -w /var/lib || _notrun "/var/lib/btrfs cannot be created"
-+fi
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: scrub: only update the replace cursor for a replace"
-+# Without this one the resumed replace could skip the rest of a chunk.
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: dev-replace: only advance the cursor after a complete chunk"
-+
-+_scratch_dev_pool_get 2
-+_spare_dev_get
-+dev1=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $1 }')
-+dev2=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $2 }')
-+
-+_scratch_pool_mkfs "-m raid1 -d raid1" >> $seqres.full 2>&1 || _fail "mkfs failed"
-+_scratch_mount
-+
-+devinfo=/sys/fs/btrfs/$(_btrfs_get_fsid $SCRATCH_MNT)/devinfo
-+[ -f $devinfo/1/scrub_speed_max ] || _notrun "kernel can not limit the speed of a scrub"
-+
-+$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 200M" $SCRATCH_MNT/data >> $seqres.full
-+sync
-+md5sum $SCRATCH_MNT/data > $tmp.md5
-+
-+# A scrub can't be started while a replace is running, so start it first. Both
-+# need 20 seconds for the data with this limit.
-+echo 10M > $devinfo/2/scrub_speed_max
-+# Older btrfs-progs restore the previous limit too early, so set it here, too.
-+echo 10M > $devinfo/1/scrub_speed_max
-+$BTRFS_UTIL_PROG scrub start -B --limit 10M $dev1 >> $seqres.full 2>&1 &
-+scrub_pid=$!
-+while kill -0 $scrub_pid 2> /dev/null; do
-+	$BTRFS_UTIL_PROG scrub status $dev1 2>&1 | grep -q "running" && break
-+	sleep 0.1
-+done
-+# No trim of the new device, as the scrub could be done before that.
-+$BTRFS_UTIL_PROG replace start -B -K -f 2 $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 &
-+replace_pid=$!
-+# Wait until it started or gave up, it reaches the data soon after that.
-+while kill -0 $replace_pid 2> /dev/null; do
-+	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "% done" && break
-+	sleep 0.1
-+done
-+sleep 2
-+if ! kill -0 $scrub_pid 2> /dev/null; then
-+	wait $scrub_pid || _fail "scrub failed"
-+	_notrun "scrub finished before the replace started"
-+fi
-+if ! kill -0 $replace_pid 2> /dev/null; then
-+	wait $replace_pid || _fail "replace failed"
-+	_notrun "replace finished before the interruption"
-+fi
-+
-+# Let the scrub finish while the replace is still copying the data, and write
-+# the replace item.
-+echo 0 > $devinfo/1/scrub_speed_max
-+wait $scrub_pid || _fail "scrub failed"
-+unset scrub_pid
-+$BTRFS_UTIL_PROG filesystem sync $SCRATCH_MNT
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT >> $seqres.full
-+
-+# This stops the replace.
-+_scratch_remount ro || _fail "remount failed"
-+wait $replace_pid
-+unset replace_pid
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT > $tmp.status
-+cat $tmp.status >> $seqres.full
-+grep -q "finished" $tmp.status && _notrun "replace finished before the interruption"
-+# The limit survives the unmount and would slow down the resumed replace.
-+echo 0 > $devinfo/2/scrub_speed_max
-+_scratch_unmount
-+$BTRFS_UTIL_PROG inspect-internal dump-tree -t dev $dev1 | \
-+	grep -A 5 "DEV_REPLACE" >> $seqres.full
-+
-+# The mount resumes the replace, the status command waits until it is done.
-+_scratch_mount
-+$BTRFS_UTIL_PROG replace status $SCRATCH_MNT >> $seqres.full
-+$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "finished" || \
-+	_fail "resumed replace did not finish"
-+_scratch_unmount
-+
-+# Read the data from the new device.
-+$WIPEFS_PROG -a $dev1 $dev2 >> $seqres.full 2>&1 || _fail "wipefs failed"
-+_mount -o degraded $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 || \
-+	_fail "can not mount the new device alone"
-+md5sum -c --quiet $tmp.md5
-+
-+_scratch_unmount
-+_spare_dev_put
-+_scratch_dev_pool_put
-+
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
-new file mode 100644
-index 00000000..57f74658
---- /dev/null
-+++ b/tests/btrfs/368.out
-@@ -0,0 +1,2 @@
-+QA output created by 368
-+Silence is golden
+Are they overlapping in functionality? We only need to either wipe or=20
+forget.
 
-base-commit: 71641219a506ac62bfa231592394265ca812670e
-prerequisite-patch-id: 8d60badfa5cf6c40b0460760c14f3c61c410b354
--- 
-2.98.0
+> +	_btrfs device scan ${devs[1]}
+
+And IIRC if we wipe and wait for udev to settle, we do not need to rescan.
+
+> +	_scratch_mount -o degraded
+> +
+> +	if [ "$1" =3D=3D "fill" ]; then
+> +		for ((i =3D 0; i < 100; i++)); do
+> +			$XFS_IO_PROG -f -c "falloc 0 8M" $SCRATCH_MNT/old$i \
+> +				>> $seqres.full 2>&1 || break
+> +		done
+> +		[ $i -lt 100 ] || _fail "the filesystem is not full"
+> +	fi
+> +
+> +	_btrfs replace start -B -f 3 ${devs[2]} $SCRATCH_MNT
+> +	$BTRFS_UTIL_PROG filesystem usage -T $SCRATCH_MNT >> $seqres.full
+> +}
+> +
+> +replace_missing
+> +$BTRFS_UTIL_PROG replace start -B -f 2 ${devs[3]} $SCRATCH_MNT \
+> +	>> $seqres.full 2>&1 || echo "second replace failed"
+> +_scratch_unmount
+> +_check_scratch_fs
+> +
+> +replace_missing fill
+> +$XFS_IO_PROG -f -c "falloc 0 100M" $SCRATCH_MNT/new >> $seqres.full 2>&=
+1 || \
+> +	echo "no space after the replace"
+> +_scratch_unmount
+> +_scratch_dev_pool_put
+> +
+> +echo "Silence is golden"
+> +_exit 0
+> diff --git a/tests/btrfs/405.out b/tests/btrfs/405.out
+> new file mode 100644
+> index 00000000..bae761d2
+> --- /dev/null
+> +++ b/tests/btrfs/405.out
+> @@ -0,0 +1,2 @@
+> +QA output created by 405
+> +Silence is golden
 
