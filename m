@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469696;
-	b=mTnF7mGB6xIyfi1Q8++m/eHuyozQpnym4GJlV5+HkVtQqF0LRd4D5aARehAHB4iRis5L
-	 r1ArO4o1ooV6ol8W37m2nzMRfER4DsSHezbJ+8XK6l2GxUT33ORVjV5YqBPlYIQCxYpb9
-	 oCKf2RRBvZQqPdpe5dDv+FLwON03zkDnvQZzbNLMNTVLYj3PBm2RA6U0EzBSHYhRDbWdh
-	 IvwGmst3h5INsnx6FfEUYh07r+956fqJdxPqXXQxtetv7myMm7YctKhyOyNEGIKw2OTNg
-	 Q8vVmh1RlBnXQZD7UdZDpEz/BBiXze7uqPVhDaHAWrTE1EptnO8myTbgOKz6eMir5bA==
+	t=1798469702;
+	b=s7eXAQAgaVGnF4laaP32dPi9xx2cGnddTwr3BYyg+tw9Mc4YJ8VEB3Vt8G8EikXjZRqV
+	 TErYAngYibTKSHYUWcnaU9NDuY2PcX21BQXH7K25h0P5WmcGpt8zKG4tXjU5zjiYwZr4H
+	 5cwUBhuMok2C1mvw3dHXqYDSyiXVdsmVux+8n0vmjAosHzynIBMHnGiweWeS6v4fkZ6Tz
+	 7ckhnsUHz1F01IFCd2hYzRRmSTzOMmPS+5oLdgbA8kShWSc6MEMahEluuFMIG9ulSvUcI
+	 FRoHVKO1HtoCpMvbGgZDf/Jr4BWxtv8czX1rdfnkbaxNxZyaMly/n+QmEYO8N7t5zXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469702;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
-	b=JfeUUfGoAPlS5hTcaokzzMh+O1XjYVxPkQI8jVL1j0ehgx4/L2JrivWFMfU00fTLui4A
-	 t4c6QjG3uir9dgyQjBE343FccW92+FYN+qYnasxGDIMLpUirdeBpb2JaB0mDKYup3v3DZ
-	 WLxr1XZY+rTa01yQZEzi1xcLTvaqmx99WgwYf4zcqaxcHT2R2dtek9z1smWFXcg+oYY1z
-	 mxF73sGJkgUiZV7CgAaAv+soDLu2GOnXrmC7lvpaEddRpA/6rl09GRighmBihwMvLPe9H
-	 yZYog9hQGlqOTFV0oEKyITc7xbi2Z2d3fhujOFiY0Ni0b/DQu3gbytdGYQctnF2qRfA==
+	bh=fpcrKa2fd0PJu4dIFU+NfAPy/9TFGKWYHFn5reNi1O8=;
+	b=bf9LvhP7XLN2gZ8Q1turK8Egb3oNEwRuRli3j4qQIVrlphRe9W1Z/xPVIG4Zf0VVGEEi
+	 8bY+qZUf98X4aMYQtabdQSlxRMKT7S8I69rO8PlCJUZUtahaAbbqmVIOYo0dYLToxj6U3
+	 uIwjkiiVriaJHWa1DKg6IGV8DrtZBri2o6mWPGM8zWwaGS/MOZPsyJRCO4OsY/SZjoHAA
+	 ykmHykqW7awYoQmmuPOJr7l2GXd2xuDMYOxz6BmEybJIBkoAlcjD8yYydXIFlz1fEu6cr
+	 v7FIxrslmQTyH+JPgRc6Tq6t4gylW/QmeY7s4mVMILMp7CXelBbj09Vhl4PKKut2Lmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9p5lCD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8064606A684;
-	Mon, 28 Dec 2026 14:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C57606A69D;
+	Mon, 28 Dec 2026 14:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD071F000DA;
-	Mon, 28 Dec 2026 14:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9p5lCD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5621F00AEA;
+	Mon, 28 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469696;
-	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
+	s=k20260515; t=1798469702;
+	bh=fpcrKa2fd0PJu4dIFU+NfAPy/9TFGKWYHFn5reNi1O8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YiqwcAzTP2RfYrELtaLdoQn+KlBfNauA10ydl5RW+rVcHid7f9qS0oIoLu+jNXJJ4
-	 u2rVBSQYVaXOF1SNMhMuPgwLnF9iFtUYSJn4lPlabBdFvgKEYY7FRAT1B8CelvXU2g
-	 CGBkCYsMg8Cm6CP7OdEQPx5DZ1faHW+od6AbwhTgQupBomilc0El0+9P6BvGs+eXlZ
-	 U4BziQdVF4x2AqP1sxQOTF4DuRAu4ntc0B9Zy9ATsxlDC/bKMtEbJHt+kpsOXCkLVN
-	 aCpK/5LhMmuZEUwIVyrBh5SVMNhdibg8CuXAc31di8H377JblriMvhKLHJz7e6JR7M
-	 KgVGgaTr7thAw==
+	b=S9p5lCD80Sb492aly7f82JWeNYznAWY/fz+R9t/FaoxTAnHrvLD/MAWmtcqfr9mxh
+	 pXZJVu7AT800Bd1EyTBztQYEjZijRN+DXyhe0CiHZXFTrR4zh6MWHSKs0s8lf90ruT
+	 Kr9DaNbfyO1jlYoIhC/bINa1LdXQA05WzaQq7kX6Xl2g3IfFaVmFx/NFngRUqS5UUZ
+	 uUMgBWKRtVQpaET3t7TR9jBoQj+8dqcDHeGAxyOau5gf39I3pe8ydp0hpd9WMhQmRS
+	 o2JC84cmD/1pZyvAR+MFuN+clCO9OZmKekkHpRvodyHG0pwoICuqG+SIR/aUBWj/45
+	 utXbKeEaXFjtw==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:38 +0800
-Subject: [PATCH v4 02/19] fstests: introduce _create_cloned_loop_devs()
- helper
+Date: Mon, 28 Dec 2026 22:54:41 +0800
+Subject: [PATCH v4 05/19] fstests: add _require_fanotify_fid
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-2-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -63,102 +62,175 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3011; i=asj@kernel.org;
- h=from:subject:message-id; bh=GLB7IF9D58dELsLoeIL5L3Iq1+qrnCtPOjcFYFAr0uo=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkxu7O3YxBhy4TDPufbVWz+oSx+ds8Z9ruxutlu/W
- SOvfCwX6yhlYRDjYpAVU2SZ+9E4/l3PjEar8xNvwMxhZQIZwsDFKQATsTnB8N+NrcZe9Ctnwr03
- 9zyXz7p0jd1/+7ITWVsviYUq5DM9Zsph+Gcb27zP5+GsN1bsnq3zgp+1XCvKmjdn4b0XC6s1Y4U
- ZSpkB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3985; i=asj@kernel.org;
+ h=from:subject:message-id; bh=f/d1KAwxsShOKOKF9L4ri3hcJLoEjstr2cDRZfug8Ek=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkwPfj+qLGBza4fT5TUdM5gvBXpMmRc6q0lhq+Xzz
+ bt0bn9/1FHKwiDGxSArpsgy96Nx/LueGY1W5yfegJnDygQyhIGLUwAmsrSfkeFg8xLX/X/O+HDu
+ cLwZsGNWyLzukDrBrsgN1/4tf/dmS3Uiw//IOxP/Cb48Xmj5tbD8tRnLmwNdP+8tXKqVZWKzxNh
+ zZicvAA==
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Introduce _create_cloned_loop_devs() and _destroy_cloned_loop_devs to mkfs an
-image file and clone it to another image file, and attach a loop device to
-them. And its destroy part.
+fanotify fid support may not be compiled into the kernel or older
+kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
+fid is disabled / unsupported.
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ common/rc     | 16 ++++++++++++++++
+ src/Makefile  |  1 +
+ src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 60 insertions(+), 3 deletions(-)
 
 diff --git a/common/rc b/common/rc
-index e6d2acf84dc6..02d9a3562c3d 100644
+index 83a371fd7f48..31c4877fc141 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -1534,6 +1534,72 @@ _scratch_resvblks()
+@@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
  	esac
  }
  
-+# Create a small loop image, run an optional tuning function ($2) on it,
-+# clone it, and attach both to loop devices, returned in ($1).
-+# Args:
-+#   $1: Nameref to return the array of allocated loop devices [base, clone].
-+#   $2: Optional callback function to tune the base filesystem before cloning.
-+_create_cloned_loop_devs()
++# this test requires that the kernel supports fanotify FID
++_require_fanotify_fid()
 +{
-+	local -n _ret=$1
-+	local pre_clone_tune_func="$2"
-+	local img_file="$TEST_DIR/${seq}/orig.img"
-+	local img_file_clone="$TEST_DIR/${seq}/clone.img"
-+	local size=$(_small_fs_size_mb 128) # Smallest possible
-+	local temp_dev
-+	local loop_devs=()
-+
-+	# All current callers mount the original and the clone simultaneously.
-+	_require_clone_mount
-+
-+	# Since we copy the block device image, we keep its size small.
-+	_require_fs_space $TEST_DIR $((size * 1024 * 2))
-+
-+	_create_file_sized $((size * 1024 * 1024)) $img_file ||
-+				_fail "Failed: Create $img_file $size"
-+
-+	temp_dev="$(_create_loop_device_like_bdev $img_file ${TEST_DEV})"
-+	_mkfs_dev "${temp_dev}"
-+
-+	# Only execute if the function argument is not empty
-+	if [ -n "$pre_clone_tune_func" ]; then
-+		$pre_clone_tune_func "${temp_dev}"
-+	fi
-+
-+	# We are about to copy the loop device's backing file
-+	# Flush loop device's buffer cache
-+	blockdev --flushbufs "${temp_dev}"
-+	# Sync system's dirty pages including backing file's
-+	sync
-+	_destroy_loop_device "${temp_dev}"
-+
-+	cp $img_file $img_file_clone || _fail "Failed to copy cloned image"
-+
-+	loop_devs=("$(_create_loop_device_like_bdev $img_file ${TEST_DEV})")
-+	loop_devs+=("$(_create_loop_device_like_bdev $img_file_clone ${TEST_DEV})")
-+
-+	# Help debug
-+	losetup --list "${loop_devs[0]}" >> $seqres.full
-+	losetup --list "${loop_devs[1]}" >> $seqres.full
-+
-+	_ret=("${loop_devs[@]}")
++	$here/src/feature -F
++	case $? in
++	0)
++		;;
++	1)
++		_notrun "fanotify FID not supported"
++		;;
++	*)
++		_fail "unexpected error testing for fanotify FID support"
++		;;
++	esac
 +}
 +
-+# Teardown loop devices and delete their underlying backing image files.
-+# Accepts a list of loop device paths (e.g., /dev/loop0 /dev/loop1).
-+_destroy_cloned_loop_devs()
-+{
-+	for d in "$@"; do
-+		# Retrieve the path of the backing file
-+		local f=$(losetup --noheadings --output BACK-FILE $d)
-+
-+		# Detach the loop device from the backing file
-+		_destroy_loop_device "$d"
-+
-+		# Clean up the backing disk image file
-+		[ -n "$f" ] && rm -f "$f"
-+	done
-+}
+ _require_fanotify_ioerrors()
+ {
+ 	local x
+diff --git a/src/Makefile b/src/Makefile
+index a1fc38d88b8a..a6cfafd57878 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -108,6 +108,7 @@ endif
  
- # Repair scratch filesystem.  Returns 0 if the FS is good to go (either no
- # errors found or errors were fixed) and nonzero otherwise; also spits out
+ ifeq ($(HAVE_FANOTIFY_FID),yes)
+      LINUX_TARGETS += fs-monitor
++     LCFLAGS += -DHAVE_FANOTIFY_FID
+ endif
+ 
+ ifeq ($(HAVE_LIBBTRFSUTIL), true)
+diff --git a/src/feature.c b/src/feature.c
+index 7df36acf4caf..c3864ea4fbf3 100644
+--- a/src/feature.c
++++ b/src/feature.c
+@@ -19,6 +19,7 @@
+  *
+  * Test for machine features
+  *   -A  test whether AIO syscalls are available
++ *   -F  test whether fanotify FID syscalls are available
+  *   -r  test whether mount_setattr syscall is supported
+  *   -R  test whether IO_URING syscalls are available
+  *   -o  report a number of online cpus
+@@ -46,6 +47,10 @@
+ #include <liburing.h>
+ #endif
+ 
++#ifdef HAVE_FANOTIFY_FID
++#include <sys/fanotify.h>
++#endif
++
+ #include "vfs/missing.h"
+ 
+ #ifndef USRQUOTA
+@@ -68,7 +73,7 @@ usage(void)
+ 	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+ 	fprintf(stderr, "       feature [-v] -c <file>\n");
+ 	fprintf(stderr, "       feature [-v] -t <file>\n");
+-	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
++	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+ 	exit(1);
+ }
+ 
+@@ -224,6 +229,34 @@ check_aio_support(void)
+ #endif
+ }
+ 
++static int
++check_fanotify_fid_support(void)
++{
++#ifdef HAVE_FANOTIFY_FID
++	int fd;
++
++	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
++	if (fd >= 0) {
++		close(fd);
++		return 0;
++	}
++
++	/*
++	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
++	 * is not supported.
++	 */
++	if (errno == ENOSYS || errno == EINVAL)
++		return 1;
++
++	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
++		strerror(errno));
++	return 2;
++#else
++	/* fanotify FID support was unavailable at build time */
++	return 1;
++#endif
++}
++
+ static int
+ check_uring_support(void)
+ {
+@@ -279,6 +312,7 @@ main(int argc, char **argv)
+ {
+ 	int	c;
+ 	int	Aflag = 0;
++	int	Fflag = 0;
+ 	int	cflag = 0;
+ 	int	tflag = 0;
+ 	int	gflag = 0;
+@@ -295,11 +329,14 @@ main(int argc, char **argv)
+ 	int	oflag = 0;
+ 	char	*fs = NULL;
+ 
+-	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
++	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+ 		switch (c) {
+ 		case 'A':
+ 			Aflag++;
+ 			break;
++		case 'F':
++			Fflag++;
++			break;
+ 		case 'c':
+ 			cflag++;
+ 			break;
+@@ -355,7 +392,7 @@ main(int argc, char **argv)
+ 		if (optind != argc-1)	/* need a device */
+ 			usage();
+ 		fs = argv[argc-1];
+-	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
++	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+ 		if (optind != argc)
+ 			usage();
+ 	} else
+@@ -383,6 +420,9 @@ main(int argc, char **argv)
+ 	if (Aflag)
+ 		return(check_aio_support());
+ 
++	if (Fflag)
++		return(check_fanotify_fid_support());
++
+ 	if (rflag)
+ 		return(check_mount_setattr_support());
+ 
 
 -- 
 2.43.0
