@@ -1,53 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477037;
-	b=XicRHMH6/xzMJS6lqYEY3iDbpd2Q9ySSWbxv4tajaPt1k1jpy1g5MPHzm6lSFS2LDElb
-	 1aNOuSHEeGlipdLcKg9CbfBdEEn3bkw/VUC2og9t+10TWqWwnhCxh/xm1qVm2+XrhL/c5
-	 gAOi+/LeAXfYQi1rhpie5Jue7hD44zcT5/ippim5Ql+LCrOCYFGyQ788H1tgwTyRgiGX9
-	 Zhj4H4gvMOYBoZgxYGh7BU2Z71XkM6ZL5IK9fcCXZb766Sng/s+LT8CKuTb3SEqv7oVZq
-	 Ll2ORwBjV1c0QknKVh/8qboNvnfAjhgh1h2QOAob1EYVKUiNwEClina0BUKHjeNbh+Q==
+	t=1798505472;
+	b=4sRr6iM2gKLxCLU3bk+G50uIIUs5z6NzGUGcVoD7jnxRmsIXurwwTatPM4zlJ3FbvrOD
+	 XY0YgIVqPH3+t2h7sI03boR/5TWFwxgKROujevCdNricqcYE+AEpZdyW51QthG0CpdILW
+	 nxlx1wI3vvhZZNeOLqI/nTfq1T9PhOQKZjXWJ9N/dLn4JAC5iwdkOt3pI07t55uAan8SI
+	 4Vmi42UQCMr9Pymx8p+v5EGZXzj1A0C1cL2YDYkO4aG/coLlrJ5bYE+xArhonuYKgdMGr
+	 sGosNEy3YLELWSrBH5m+HndeYBXMVoiCAxiA81kgxNmdbHNf2oEFc5YXM/lS29zYi7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477037;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
-	b=DsC3yORQqscfYp3HzycK9mLWPauMo0ntEsJ8ec5UXDhRKsNqL2EV1I7GhfCR/85U347A
-	 bzXYZO0C/2kBrpWTEpR6Mutp9V1H2ARf7IlWbTb7/+8+/1ej4QysDneGihrvWlSwsRjzt
-	 9/VliSOgkzCJkhWB2NhhwPgHFqKMF3nIcTXVBWFQHY/MKaM/hRvySik8GELlly8bC1iaf
-	 CasEULj7EPtcmcpROhyHm0oxhJXC+5rqJLNo5w+Q8zb0u3CUbDtFiPXA8GPH9s1mnov71
-	 X5oMK4gy08FsmV90lVSNRD0LtktckdfdpyU38INetrx99U17Iop+kWR5wSEGRRAQP7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7LX4whJ7SDLArnVXUwonL4SGvv94oK7uH5FJL5hB7NI=;
+	b=DjOmUvrVPysDgyYwOKZMY+Ncp76Qufh9pnv1J2WvK4aCt4bppiKBydFl+OzLc00+Plhm
+	 +o5eR56oVIl1ObhTvYdZrvDLko0VpYHUTGU+Jro6bNSOp+/JJuQhFD3OhBCfb6NzH5het
+	 nhXRS+049KrGQ2vbBxu8DP0pTMPFWVVsOBve3AFtkkhouaVzxjPoEmufuPLUl1jUkavWW
+	 zmdGjVaypRdqbpI6yqvf/8IwuTLn5z5wA/HHUHrGVYjWfm5KP4L2zq3jFkZ7yLBDa0FbV
+	 GlFIM5LRwjBpTOaqYiPmqfdx0H/1G+nCo7Kt3rzgcRT5DeUEG2pGltP5pbpIiQkqQuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCMa7Vf1;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB096606A31F;
-	Mon, 28 Dec 2026 16:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440F6606A31F
+	for <fstests@vger.kernel.org>; Tue, 29 Dec 2026 00:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD181F000DA;
-	Mon, 28 Dec 2026 16:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477037;
-	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nHRkvrlXwy8jtuKF4SgoVZtK+WcqmECXX4Or4bIIjmG4WyT1Kuk4s40/397wvAn/6
-	 WsW7PkVdedMoYMAPxGSPwigU5YBfqgaA0A2/DLsn4A06OEdsR1cI3+9WTSAwHgiXYy
-	 ElCz0Vd+pveU35uxOQWoFtDnpzwcJqCpN/3rR46OWUrXAMs/bAZpjDqwtBgnVEIOS9
-	 dfjz6jO5GcNQWgDwxUUbb+ZWvEk2CaFohVC/LzburaCcd3wg/p5caII4Tm0UlJbZ/v
-	 XgKGgT070mSTgJcbndfsK9VgO1bFLx1XzqpsRwjUeTA8YqCzHxzp7tRs90TpzTVeIO
-	 SfVeGCNtFyAxQ==
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org
-Subject: [RFC PATCH 3/3] nfs: mounting with max_session_slots=1 must not hang
-Date: Tue, 29 Dec 2026 00:57:10 +0800
-Message-ID: <20261228165710.2851876-4-zlang@kernel.org>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261228165710.2851876-1-zlang@kernel.org>
-References: <20261228165710.2851876-1-zlang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCMa7Vf1
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so38221965e9.3
+        for <fstests@vger.kernel.org>; Mon, 28 Dec 2026 16:51:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798505471; x=1799110271; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7LX4whJ7SDLArnVXUwonL4SGvv94oK7uH5FJL5hB7NI=;
+        b=fCMa7Vf1/TliH30ZPksqOroXz0rH9hpmPBP30G+GqGwyPkYWnt08A0dyXiZ1cuJvhH
+         fo6vYstSPDWTNxaeNHCYz5XjSBPqaissr9r07LpLjx1mxKsm22w963nwvGJxvhMnuHYb
+         urYLhJLmog3WYfVi+3GVgm0iI8TLQ8xvO13ULdyffB72MvBJZwXK0Is7x8p72PYyTOPr
+         2pBZQuC1XXq79hUOpWTZe8bMRTAPW4TDrgMxFB/HzA3SArtiShD+CrzAl3hvm8WcfEiK
+         4WA5bIAqjPofeSEbdcGe9YQbGjcvO5s+byrIrYl1cTX6Ixg0J2Qnph6HrPLx4r4MfSaC
+         G1JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798505471; x=1799110271;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7LX4whJ7SDLArnVXUwonL4SGvv94oK7uH5FJL5hB7NI=;
+        b=SDF+LnlC66pWz7QXQ3k8wyHWxCNJZO1Xt0bA1iz5jfWaOwa071XnKpz6DdGEvWDgyz
+         RSrSRGL4zR2aMFn3FRgHDRIQ5yEhVIZU5Oi5dF0muzppjk9wAx2WN/fsWY1Bsrd88krk
+         xCnlrFv6rDFwOk9nttas4NB5DnSRbs20oYCAm5y0U7kzCGxX8BrVFAwTo8iPNh6AToGA
+         zOC2ZEhVGy4W3bh0n4zSvOL71Hu+HekiYGTHJ/OI4VSTRDwcoIJCv95QJ7d+zRr6zCdB
+         gZHF6wdwhKKBqzYlYgNhWPoGcXBLnz45DD8FN9aIKhyIdgS4CMihU8Am9fq4qPFkL/R0
+         ssLg==
+X-Gm-Message-State: AB4q+uHaS6VD5/vMwCHICZsN1cwrnCjBjd6ImcbBoIIwywS2iWs5dOrk
+	ZSOqFKvIJar4xA+cTYvxUXLYi783SpqLy9BMppAPOEJYyB0Bb2BRQ75r
+X-Gm-Gg: AZFdTZfPdkQx8oZoazVO+z5rXF4OAT37tm5EoNy8EYw89BDT5whVV1XJwH+xUyIbVGd
+	bnYKA8WTklOeanA2EGO07/dwlu4BOW/p5eMHw+r6SRSIjDsIyZ8vTlerfNf2vbT3fAKX7ogXvNP
+	29k0G7dVBA1rvx8DfmSjXUwQYLafLfKxDeJGlifKGdM4DiHJm+wETlDqJK05UGhFUEe+6jACYEb
+	YuQnKyftYwN2olv7mELjORaLbJZGM9S8M1R9t+SctgCv5yyOjNZqFHE4pRQ1KnPA698DHFMv46b
+	IyZNbp0xY0ski42cx5YvRWYzugpnWSiUZJY18EvqX1R0tgl1BmTNuR+WtVz35Vh7ql9dvmv6FFr
+	2XYJul0F5jvholQa9L6tyjpYKopHgjD9Wh4UOc1V59TOc5zDmK5B9yrz0rrFNkUzsUgDHKVFBZj
+	2rQmVmk9jiKvY/G32CVIyM9QYsv1CnUvTEC6myyi1Z/xOiHQrZLINZkmudbYdUsYTRL02j23Psg
+	7MwPNeN84vsyO7XLpH1hkT33hWaw/fWBmDKzkR1iBcYFGKUMeLEzx/DyDrBjQZ2DCLdyOFIF4tA
+	iD/i3o9mNIo6yK1NrXRoP2/tSSwERo28o68sRmR2BPhkkg==
+X-Received: by 2002:a05:600c:a00e:b0:4bd:98d7:bc3e with SMTP id 5b1f17b1804b1-4bdcf8b222bmr369041095e9.24.1798505470494;
+        Mon, 28 Dec 2026 16:51:10 -0800 (PST)
+Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm762326615e9.7.2026.12.28.16.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 16:51:10 -0800 (PST)
+From: koraynilay <koray.fra@gmail.com>
+To: Zorro Lang <zlang@kernel.org>
+Cc: fstests@vger.kernel.org,
+	koraynilay <koray.fra@gmail.com>
+Subject: [PATCH] generic: test changing inode attrs on verity-enabled files
+Date: Tue, 29 Dec 2026 01:51:00 +0100
+Message-ID: <20261229005100.2783023-1-koray.fra@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -59,132 +94,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A server may reject a CREATE_SESSION requesting a single forechannel
-slot, e.g. with NFS4ERR_TOOSMALL; a buggy client parks mount.nfs in
-D state in nfs_wait_client_init_complete() in that case, while a
-fixed client fails the mount immediately with EIO.  A server may
-also grant more slots than requested: RFC 8881 Section 18.36.3
-permits the server to change the forechannel ca_maxrequests value in
-either direction, e.g. raising a one-slot request to a two-slot
-minimum, and the mount must then succeed and unmount cleanly.
+Changing attributes like nodump with chattr or equivalent APIs should
+work also on files that have verity enabled.
 
-The test unmounts only the upper test mount (via the new
-_test_unmount_shallow) and then sets max_session_slots=1, so the
-mount below issues a fresh CREATE_SESSION on a regular test setup.
-It mounts with a kill timeout, since the client waits killably and
-SIGKILL makes the mount fail instead of leaving a stuck kernel
-client:
+Test this as it currently works on ext4 and f2fs but not on btrfs.
 
- - the mount succeeds: the server accepted the one-slot request or
-   granted more slots; unmount cleanly (pass)
- - the mount times out: the client hangs, which is the bug this
-   test catches (fail)
- - the mount fails within the timeout: the required clean failure
-   (pass)
-
-Signed-off-by: Zorro Lang <zlang@kernel.org>
+Signed-off-by: koraynilay <koray.fra@gmail.com>
 ---
- tests/nfs/003     | 81 +++++++++++++++++++++++++++++++++++++++++++++++
- tests/nfs/003.out |  2 ++
- 2 files changed, 83 insertions(+)
- create mode 100755 tests/nfs/003
- create mode 100644 tests/nfs/003.out
+The btrfs fix will be in a separate patch, please renumber the test as
+needed as this is the numbering from my other file_attr[1] tests.
 
-diff --git a/tests/nfs/003 b/tests/nfs/003
+Thanks,
+koraynilay
+
+[1]: https://github.com/koraynilay/xfstests/commits/patches-in-queue/
+
+
+ tests/generic/839     | 46 +++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/839.out |  9 +++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100755 tests/generic/839
+ create mode 100644 tests/generic/839.out
+
+diff --git a/tests/generic/839 b/tests/generic/839
 new file mode 100755
-index 00000000..4109970a
+index 00000000..f9b54206
 --- /dev/null
-+++ b/tests/nfs/003
-@@ -0,0 +1,81 @@
++++ b/tests/generic/839
+@@ -0,0 +1,46 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Zorro Lang. All Rights Reserved.
++# Copyright (c) 2026 koraynilay.  All Rights Reserved.
 +#
-+# FS QA Test No. 003
++# FS QA Test 839
 +#
-+# Mounting an NFSv4.1+ test device with max_session_slots=1 must
-+# never hang.  A server may reject the CREATE_SESSION, e.g. with
-+# NFS4ERR_TOOSMALL, and the client must fail the mount quickly
-+# instead of hanging forever in nfs_wait_client_init_complete().
-+# A server may also grant more slots than requested: RFC 8881
-+# Section 18.36.3 permits the server to change the forechannel
-+# ca_maxrequests value in either direction, e.g. raising a one-slot
-+# request to a two-slot minimum, and the mount must then succeed
-+# and unmount cleanly.  Only a hung mount or failed unmount fails
-+# the test.
++# Test that nodump can be toggled on an fs-verity file without failing or
++# losing verity.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick mount
++_begin_fstest auto quick ioctl verity
 +
-+# Override the default cleanup function.
 +_cleanup()
 +{
 +	cd /
-+	# Restore the module parameter first, so the test device is
-+	# remounted below with the original session size.
-+	if [ -n "$orig_slots" ]; then
-+		echo $orig_slots > $SLOTS_PARAM 2>/dev/null
-+	fi
-+	# Return a mounted test device to the framework, with a normal
-+	# (non single-slot) session.  Only unmount if still mounted, so
-+	# _unmount() does not record a spurious failure in $seqres.full.
-+	if [ "$test_unmounted" = "1" ]; then
-+		_nfs_is_mounted "$TEST_DIR" && _test_unmount_shallow
-+		_test_mount_shallow
-+	fi
-+	rm -r -f $tmp.*
++	_restore_fsverity_signatures
++	rm -f $tmp.*
 +}
 +
-+_fixed_by_fs_commit nfs xxxxxxxxxxxx \
-+	"NFSv4: fail cleanly when the server rejects a too-small session"
-+_require_test
-+# The forechannel slot minimum is an NFSv4.1+ session property.
-+_require_test_nfs_version 4.1+
-+_require_command "$TIMEOUT_PROG" timeout
++. ./common/verity
 +
-+SLOTS_PARAM=/sys/module/nfs/parameters/max_session_slots
-+[ -w "$SLOTS_PARAM" ] || _notrun "$SLOTS_PARAM is not writable"
++_require_scratch_verity
++_require_command "$LSATTR_PROG" lsattr
++_require_command "$CHATTR_PROG" chattr
++_require_xfs_io_command "chattr" "d"
++_require_file_attr
++_disable_fsverity_signatures
 +
-+orig_slots=$(cat $SLOTS_PARAM)
-+[ "$orig_slots" -gt 1 ] || _notrun "max_session_slots is already $orig_slots"
++_scratch_mkfs_verity >>$seqres.full 2>&1
++_scratch_mount
 +
-+# Unmount only the upper test mount: keep the base fs (and, for nfs,
-+# the export) alive, and drop the nfs_client so the mount below
-+# issues a fresh CREATE_SESSION.
-+_test_unmount_shallow || _fail "failed to unmount TEST_DIR"
-+test_unmounted=1
++file=$SCRATCH_MNT/verity_file
++_fsv_create_enable_file $file
 +
-+echo 1 > $SLOTS_PARAM
++$CHATTR_PROG +d $file
++$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
++$CHATTR_PROG -d $file
++$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
++$XFS_IO_PROG -F -r -c "chattr +d" $file
++$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
++$XFS_IO_PROG -F -r -c "chattr -d" $file
++$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
++$here/src/file_attr --set --set-nodump $SCRATCH_MNT ./verity_file
++$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
 +
-+# Kill on timeout: the client waits killably, so SIGKILL wakes it
-+# and the mount fails instead of leaving a stuck kernel client.
-+mount_opts=$(_test_dev_mount_options)
-+$TIMEOUT_PROG -s KILL 30 $MOUNT_PROG -t $FSTYP \
-+	$mount_opts "$TEST_DEV" "$TEST_DIR" >>$seqres.full 2>&1
-+rc=$?
-+
-+if [ $rc -eq 0 ]; then
-+	# The server accepted the one-slot request or granted more
-+	# slots than requested (RFC 8881 Section 18.36.3 permits the
-+	# server to change the forechannel value in either direction).
-+	_test_unmount_shallow || \
-+		_fail "umount after a max_session_slots=1 mount failed"
-+elif [ $rc -eq 124 -o $rc -eq 137 ]; then
-+	_fail "mount with max_session_slots=1 hung instead of failing cleanly"
-+fi
-+
-+# The mount either succeeded and unmounted cleanly or failed within
-+# the timeout: both are clean outcomes, as required.
-+echo "Silence is golden"
 +_exit 0
-diff --git a/tests/nfs/003.out b/tests/nfs/003.out
+diff --git a/tests/generic/839.out b/tests/generic/839.out
 new file mode 100644
-index 00000000..6895fc80
+index 00000000..6355785f
 --- /dev/null
-+++ b/tests/nfs/003.out
-@@ -0,0 +1,2 @@
-+QA output created by 003
-+Silence is golden
++++ b/tests/generic/839.out
+@@ -0,0 +1,9 @@
++QA output created by 839
++No_Dump
++Verity
++Verity
++No_Dump
++Verity
++Verity
++No_Dump
++Verity
 -- 
-2.52.1
+2.56.1
 
