@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536455;
-	b=n+vB3tAklJqmqahGdoFqgvPyt2J3hsLEF48JZFZxK9YQkBdBxerUZSLzmBXemxy0nuQC
-	 x70gOC0Qh9Xs9cuktQjupWOzWyGN4TxLru7VhcSMcTV8FFUGmxRYbG2cDdYWeutAg/EVV
-	 1PLn3Aqgk2pYyYZLphY8ICH58qqEh/4tZj/sUGakaAKrtJ+ot4rWmFTP9+MfYnNBcdKXL
-	 CIHCkgHZQODKs5UbcPvLV9gFIAyweLNxWRTN4FSzJ4NwWbKuz8Q7ucHcDnnjlmZ8KDuGQ
-	 SEkEO9WHOxUGa8xvFcOUuv0K0EK4xTu02gdhLvO5N1LA6G1YYtU5L4lu0Y6v71hPgkA==
+	t=1798657299;
+	b=xyD34OAWRJ2yMrSPxU08i8lBDqqIGZyx6PTRtvafHgnBMuhawczGGBohEAn2uAS/DBYD
+	 i608ZwrqbGtuvFHIUz/EHj+hY0uAxX6+yd3GT6MRbN0o9MBGv48Sy86+CZR6KbUPBdoPO
+	 Y/4rm+Ta2bDZOt2Feg9duVB+6+77vfll0Nydlg3F+6HEkkhZjCR/tawzvJ3JyfXfgLGFM
+	 cPgsCeBN1JNyPsuT7ZBwd6iR7MBa6jb68y1HH4wrVIJ0B+GPwqj43tvfH08SZMoD7kW8M
+	 zbplHIKvdWS4zutbCEIvH6t5qkjnhriecCkPPVHo1rTrwymB0zz+vEgwtagFmzF6TOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657299;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
-	b=lO+78Fve3y5QuK+pReAGu/lWTfOAmV6Zazojaby54HZ4TIhHv0G+F+optHv1GFivhlBg
-	 z+U9K8KtQ2a1xqVu73cg21AGEpO+n0cEEpjzsAwON7QMxp7jJOjgoEq9eaWP4lD0Q9Vba
-	 jHLqq4cgvdmEmDFKMzv3ai3Z2/eC7+0Miz3ClAu/dUv35VzeKMot8TpDb6He1nqBz7ZDj
-	 sXTOxJFY1dT7UmiPcrE1lSyV6b5ZvYitEKeIynC5S6OqhmuE8RhyI6RiNiBFVdhYBj59t
-	 Gt5Q5RCUb6lyEFcotev/un0mP8yihhznbieNoU6OmL3a4bLVyPhnn/PU6hD15MyIHBw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
+	b=tGFXYDw0gU96ZfCSKZdYGfKnneUtzSLznHsyRgggpNZstTSiE2XsLlnWHxMc/l+PJ1Ux
+	 pO2igrqsRACIRrDW1Z7hBRdfdUDDWY7hx5Q5yNnVskLyVZaOvp8zYiwkfsf6BsOGIo4Yd
+	 sva4lLI3mxh4uDp2dcq2AwuSL/BlE2ymAVDzwh14wB00TIquhnqfPSHJib/JqmvUtqqcd
+	 xDSaM7NtMeMPgR+juEPMdlqeL31IGaY7h9BWufnORioGesNpMxdfbw53pXQVdm5uVuwd5
+	 j1HBTL+mntSm3fNIXS9edjMDxh+rxV/N9CHgv07AhY8P3plo3QCGtIV7r5tQI4+NqSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76510606A31F;
-	Tue, 29 Dec 2026 09:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A922606A31F;
+	Wed, 30 Dec 2026 19:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F000D9;
-	Tue, 29 Dec 2026 09:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B041F000DB;
+	Wed, 30 Dec 2026 19:01:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536455;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
+	s=k20260515; t=1798657299;
+	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WRQVIPSv7zVam06HEnSlS9CznqLH9obz56bZyBnzB+jgUPP0DnKqVDiJFRNSBkLNk
-	 ulGXEhQeVCh0J1pTrywXLdPpnB74YLD3AOc1DNZDbjN1DaMvm/qGKvQj1Q65wY/YXu
-	 NCypFbtHbez3vsJxbbb47W5xRUqAeYG1GUCQz3PXvBvMdeX5W9kVJJlgcKnh9xA1aZ
-	 aRu3RrYjFxZVeCMQEaKq/w3urQ5+PqdAeKmeC4MwsMdCzpNPNPUbzIrz9hCnCpax1M
-	 Gb2DOF7E98GgoFwuz/W6q9zXpHHia3DhDBnCaYOvJBsXKBrHkIqt0wh1tMx8Nj/B9R
-	 ZZX4HI4eJjxBQ==
-Date: Tue, 29 Dec 2026 17:27:29 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Anand Jain <asj@kernel.org>
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-xfs@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] fstests: add _require_fanotify_fid
-Message-ID: <azN84llDlPwapbhz@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org
-References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
- <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+	b=TCz7mTi9xt47+H83Bs6CRUGcqVwlnl0OLpl3fNhn6dqpAg4QJZ+cbiqX7ZSvYXCct
+	 j4gdDdJKBY1U0dSBQQAMu1O1DO9KG9x66MSA1zLhAJ1TkCOm4r4LyCeynp1frp5Gs5
+	 EOIz1QE+/nnlhkFg3Xwy/38A909Xfy1dDZh8AbYXk5dPsebb7DB53O8OF7juyxlL4N
+	 zCNjzQQ5kSZZTCHFqeP3QvCpihIWGhP1DWjbUNxv0Vj1ky0mQHiZabMYf5TMsFP26x
+	 Z+Wr3hgXvvDG+sQjWlmRW/Wc6MtHjve4Ul1ivxoJQuw3Ycl+QVu0C05BN1KIDjnCRN
+	 2G0MjgE+pxsIw==
+Date: Wed, 30 Dec 2026 11:01:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: fstests@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH v3] generic/574: test mixed sparse-hole fs-verity reads
+Message-ID: <20261230190137.GD2498@sol>
+References: <20261225103910.2552752-1-shawnq1@163.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -64,174 +58,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+In-Reply-To: <20261225103910.2552752-1-shawnq1@163.com>
 
-On Mon, Dec 28, 2026 at 10:54:41PM +0800, Anand Jain wrote:
-> fanotify fid support may not be compiled into the kernel or older
-> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-> fid is disabled / unsupported.
+On Fri, Dec 25, 2026 at 10:39:10AM +0000, Shawn Shao wrote:
+> Add mixed sparse-hole layouts to generic/574. A leading data block followed
+> by a hole tests ext4's mapped-prefix path, and a later data block exercises
+> the generic fallback for an interior hole.
 > 
-> Signed-off-by: Anand Jain <asj@kernel.org>
-> ---
+> Corrupt the Merkle leaf hash for the hole and require reading that block to
+> fail with EIO. Use the digest length and supported fs-verity block size to
+> locate the hash.
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+Please add a blank line before Signed-off-by.
 
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 60 insertions(+), 3 deletions(-)
-> 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..31c4877fc141 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify FID
-> +_require_fanotify_fid()
+It would also help to briefly explain the high-level scenario in the
+commit message: when a folio contains both mapped blocks and holes, such
+as with fs_block_size < PAGE_SIZE or large folios, the filesystem must
+still verify the hole blocks rather than only verifying mapped ranges.
+
+> +mixed_sparse_hole_test()
 > +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "fanotify FID not supported"
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify FID support"
-> +		;;
-> +	esac
-> +}
+
+How about calling this from test_block_size() whenever block_size <=
+fs_block_size and the leaf hashes fit in a single Merkle tree block?
+
+That would also cover sub-fs-block Merkle tree block sizes and avoid
+changing tests/generic/574.out.
+
+> +	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
+> +	local verity_block_size=$FSV_BLOCK_SIZE
+> +	local file_len=$((fs_block_size * 4))
+> +	local hole_block=1
+> +	local hash_size
+> +	local hash_offset
+> +	local digest
+> +	local layout
 > +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..c3864ea4fbf3 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify FID syscalls are available
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
+> +	for layout in tail interior; do
+> +		rm -rf "${SCRATCH_MNT:?}"/*
+> +		echo "Testing $layout hole verification" >> "$seqres.full"
+> +		truncate -s "$file_len" "$fsv_file"
+> +		dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
+> +			seek=0 conv=notrunc status=none
+> +		if [[ $layout == interior ]]; then
+> +			dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
+> +				seek=2 conv=notrunc status=none
+> +		fi
+
+Consider writing non-zero bytes to the mapped blocks and verifying that
+reading the uncorrupted file after _scratch_cycle_mount succeeds and
+returns the expected contents.
+
+As proposed, the test never reads the uncorrupted file from disk.  So a
+filesystem bug that makes mixed sparse-hole verity reads always return
+EIO would result in the test still passing.
+
+A leading-hole layout where block 0 is a hole and block 1 is mapped
+would also be worth covering.
+
+> +		_fsv_enable "$fsv_file" --block-size=$verity_block_size
+> +		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
+> +		digest=${digest#*:}
+> +		hash_size=$((${#digest} / 2))
+> +		hash_offset=$((hole_block * fs_block_size / verity_block_size *
+> +			    hash_size))
+
+Calling _fsv_digest inside the loop re-hashes the file in userspace on
+every iteration just to get hash_size, and an error there would silently
+leave hash_offset=0.
+
+Passing --hash-alg=sha256 to _fsv_enable and setting hash_size=32, as
+generic/624 does, is simpler and safer.
+
 > +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,34 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_fid_support(void)
-> +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
-> +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-> +	 * is not supported.
-> +	 */
-> +	if (errno == ENOSYS || errno == EINVAL)
-> +		return 1;
-> +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify FID support was unavailable at build time */
-> +	return 1;
-> +#endif
-> +}
-> +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +312,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +329,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +392,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +420,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_fid_support());
-> +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
-> 
-> -- 
-> 2.43.0
-> 
+> +		# Four data blocks fit in one Merkle block; corrupt block 1's hash.
+
+Also, the comment above is inaccurate when fs_block_size >
+verity_block_size, where the file has more than four verity blocks and
+hash_offset is the first verity block of filesystem block 1.
+
+Please clarify the comment and check that the leaf level actually fits
+in one Merkle tree block so offset 0 is guaranteed to be level 0.
+
+> +		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
+> +			$hash_offset
+> +		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
+> +			status=none of=/dev/null 2>$tmp.err; then
+> +			echo "Unexpectedly read corrupted $layout hole"
+
+Starting the read at skip=$hole_block only includes block 0 in the same
+folio when fs_block_size < PAGE_SIZE. When fs_block_size == PAGE_SIZE,
+even with large folios enabled, starting at page index 1 skips block 0
+and cannot allocate an aligned multi-page folio covering blocks 0..3.
+
+Since only the hole's Merkle hash is corrupted, reading the full file
+from offset 0 with cat "$fsv_file" >/dev/null would exercise both
+sub-page blocks and multi-page readahead while still failing if and only
+if the hole is verified.
+
+Testing mmap via _mread and direct I/O as well, matching
+corruption_test(), would also make the coverage consistent with the rest
+of generic/574.
+
+- Eric
