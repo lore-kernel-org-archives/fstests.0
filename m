@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657299;
-	b=xyD34OAWRJ2yMrSPxU08i8lBDqqIGZyx6PTRtvafHgnBMuhawczGGBohEAn2uAS/DBYD
-	 i608ZwrqbGtuvFHIUz/EHj+hY0uAxX6+yd3GT6MRbN0o9MBGv48Sy86+CZR6KbUPBdoPO
-	 Y/4rm+Ta2bDZOt2Feg9duVB+6+77vfll0Nydlg3F+6HEkkhZjCR/tawzvJ3JyfXfgLGFM
-	 cPgsCeBN1JNyPsuT7ZBwd6iR7MBa6jb68y1HH4wrVIJ0B+GPwqj43tvfH08SZMoD7kW8M
-	 zbplHIKvdWS4zutbCEIvH6t5qkjnhriecCkPPVHo1rTrwymB0zz+vEgwtagFmzF6TOg==
+	t=1798657804;
+	b=p3SwZi73Q4sEevMqvwsCGcdcI50KcFdkKD9iWCqi3OLyLXou59HGKLX1cp0kYtXjA++0
+	 0JewwBXPkLUKMVdMZbSIK7NOUbH0bLntSUk/+hFxCy7TLe8XEiD3vBiJMqV4egeIGACnc
+	 +7LFsIENs4s+LSUcmMju6yL4AihxyyKnjpPK83SYjWKXx8wNRUS+Lvz929/MwudMGzH7O
+	 RjffbUF8yghcOG2DEUJHSrm5NPbcrec9IuClphXRD/n087RYtW8PjrOyVRqkSVo/4QLdI
+	 WRt8JKrvr7vb3kVngBeOwVwQKK2S523A4OrKJgyeQ8UpDJBZKLKV1uPE5TJJImTh9ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657804;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
-	b=tGFXYDw0gU96ZfCSKZdYGfKnneUtzSLznHsyRgggpNZstTSiE2XsLlnWHxMc/l+PJ1Ux
-	 pO2igrqsRACIRrDW1Z7hBRdfdUDDWY7hx5Q5yNnVskLyVZaOvp8zYiwkfsf6BsOGIo4Yd
-	 sva4lLI3mxh4uDp2dcq2AwuSL/BlE2ymAVDzwh14wB00TIquhnqfPSHJib/JqmvUtqqcd
-	 xDSaM7NtMeMPgR+juEPMdlqeL31IGaY7h9BWufnORioGesNpMxdfbw53pXQVdm5uVuwd5
-	 j1HBTL+mntSm3fNIXS9edjMDxh+rxV/N9CHgv07AhY8P3plo3QCGtIV7r5tQI4+NqSA==
+	bh=eKWDNbHpJWg/EBDslgl9fERG67kcXQup92EDBU4aEz0=;
+	b=NdoW2G8OYLOwnNzRo6hF4WC409psx/EdqopR6MVUvrHhBULN+JY/Uw3a+PPMkZ8BdUml
+	 Sd9oYtZd6af0wvCjTohHdjWeCma8wjJ6FCVMErHKLDYQGLJ6mmzBs81u4FJn3uRQ8o6rE
+	 FAOVEXU7nlQ+r9mBDheMU0tAxaSqU4XpBlxEIrP9lkFUvC+Kt0P8nW/RiqZgM+8Fum8wR
+	 3fl+jvwK7Nh+AFdO8bi/mFjc6pVRWGjY+wrAJfE0Jbr06S73klc/0TYv5l7C8Gop7oybX
+	 H38dnhdL7hba2xOR2vhcLWDaXEVXoffFpsF9nwGhE9ev+IQN/9zTg1KmToBnAZE7Kew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIh7uDmO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A922606A31F;
-	Wed, 30 Dec 2026 19:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CDC606A31F
+	for <fstests@vger.kernel.org>; Wed, 30 Dec 2026 19:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B041F000DB;
-	Wed, 30 Dec 2026 19:01:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIh7uDmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 548721F000DA;
+	Wed, 30 Dec 2026 19:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657299;
-	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
+	s=k20260515; t=1798657803;
+	bh=eKWDNbHpJWg/EBDslgl9fERG67kcXQup92EDBU4aEz0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TCz7mTi9xt47+H83Bs6CRUGcqVwlnl0OLpl3fNhn6dqpAg4QJZ+cbiqX7ZSvYXCct
-	 j4gdDdJKBY1U0dSBQQAMu1O1DO9KG9x66MSA1zLhAJ1TkCOm4r4LyCeynp1frp5Gs5
-	 EOIz1QE+/nnlhkFg3Xwy/38A909Xfy1dDZh8AbYXk5dPsebb7DB53O8OF7juyxlL4N
-	 zCNjzQQ5kSZZTCHFqeP3QvCpihIWGhP1DWjbUNxv0Vj1ky0mQHiZabMYf5TMsFP26x
-	 Z+Wr3hgXvvDG+sQjWlmRW/Wc6MtHjve4Ul1ivxoJQuw3Ycl+QVu0C05BN1KIDjnCRN
-	 2G0MjgE+pxsIw==
-Date: Wed, 30 Dec 2026 11:01:37 -0800
+	b=hIh7uDmOn2SBbDPP/S4bbHpaMvzDpym7t5YLzlBCYJbcAo8fX2MiGp5YB48tyK75e
+	 GvMs2lZV/hLntnaDZ4IsiE1WcTNLf8idzHF/0125lJDLKhKvX4/WXdPig5dnevpckq
+	 9aTEubEaSgr9E2WwUgn1pILWcDl10dcnXMiUKjeTpZPU1BuJyi/5LJMEFqPSDfkCHr
+	 AeYOHn2JFxilA8cpOcvR1IVRKeodm0TEVMsnAwoXTU5XZV2iPFrWARx1Q0F37dG1L/
+	 TAeMDDiAcEpMX5Os5a90opS+O/506/uNTwVCQNW3ff/JD0y4z3UzIbP1weoFr2zqLQ
+	 anoyy8LTJVOYQ==
+Date: Wed, 30 Dec 2026 11:10:02 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: fstests@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
-Subject: Re: [PATCH v3] generic/574: test mixed sparse-hole fs-verity reads
-Message-ID: <20261230190137.GD2498@sol>
-References: <20261225103910.2552752-1-shawnq1@163.com>
+To: koraynilay <koray.fra@gmail.com>
+Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Subject: Re: [PATCH] generic: test changing inode attrs on verity-enabled
+ files
+Message-ID: <20261230191002.GE2498@sol>
+References: <20261229005100.2783023-1-koray.fra@gmail.com>
 X-Mailing-List: fstests@vger.kernel.org
 List-Id: <fstests.vger.kernel.org>
 List-Post: <mailto:fstests@vger.kernel.org>
@@ -58,107 +58,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261225103910.2552752-1-shawnq1@163.com>
+In-Reply-To: <20261229005100.2783023-1-koray.fra@gmail.com>
 
-On Fri, Dec 25, 2026 at 10:39:10AM +0000, Shawn Shao wrote:
-> Add mixed sparse-hole layouts to generic/574. A leading data block followed
-> by a hole tests ext4's mapped-prefix path, and a later data block exercises
-> the generic fallback for an interior hole.
+On Tue, Dec 29, 2026 at 01:51:00AM +0100, koraynilay wrote:
+> Changing attributes like nodump with chattr or equivalent APIs should
+> work also on files that have verity enabled.
 > 
-> Corrupt the Merkle leaf hash for the hole and require reading that block to
-> fail with EIO. Use the digest length and supported fs-verity block size to
-> locate the hash.
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-
-Please add a blank line before Signed-off-by.
-
-It would also help to briefly explain the high-level scenario in the
-commit message: when a folio contains both mapped blocks and holes, such
-as with fs_block_size < PAGE_SIZE or large folios, the filesystem must
-still verify the hole blocks rather than only verifying mapped ranges.
-
-> +mixed_sparse_hole_test()
+> Test this as it currently works on ext4 and f2fs but not on btrfs.
+> 
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+> The btrfs fix will be in a separate patch, please renumber the test as
+> needed as this is the numbering from my other file_attr[1] tests.
+> 
+> Thanks,
+> koraynilay
+> 
+> [1]: https://github.com/koraynilay/xfstests/commits/patches-in-queue/
+> 
+> 
+>  tests/generic/839     | 46 +++++++++++++++++++++++++++++++++++++++++++
+>  tests/generic/839.out |  9 +++++++++
+>  2 files changed, 55 insertions(+)
+>  create mode 100755 tests/generic/839
+>  create mode 100644 tests/generic/839.out
+> 
+> diff --git a/tests/generic/839 b/tests/generic/839
+> new file mode 100755
+> index 00000000..f9b54206
+> --- /dev/null
+> +++ b/tests/generic/839
+> @@ -0,0 +1,46 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 koraynilay.  All Rights Reserved.
+> +#
+> +# FS QA Test 839
+> +#
+> +# Test that nodump can be toggled on an fs-verity file without failing or
+> +# losing verity.
+> +#
+> +. ./common/preamble
+> +_begin_fstest auto quick ioctl verity
+> +
+> +_cleanup()
 > +{
-
-How about calling this from test_block_size() whenever block_size <=
-fs_block_size and the leaf hashes fit in a single Merkle tree block?
-
-That would also cover sub-fs-block Merkle tree block sizes and avoid
-changing tests/generic/574.out.
-
-> +	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
-> +	local verity_block_size=$FSV_BLOCK_SIZE
-> +	local file_len=$((fs_block_size * 4))
-> +	local hole_block=1
-> +	local hash_size
-> +	local hash_offset
-> +	local digest
-> +	local layout
+> +	cd /
+> +	_restore_fsverity_signatures
+> +	rm -f $tmp.*
+> +}
 > +
-> +	for layout in tail interior; do
-> +		rm -rf "${SCRATCH_MNT:?}"/*
-> +		echo "Testing $layout hole verification" >> "$seqres.full"
-> +		truncate -s "$file_len" "$fsv_file"
-> +		dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
-> +			seek=0 conv=notrunc status=none
-> +		if [[ $layout == interior ]]; then
-> +			dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
-> +				seek=2 conv=notrunc status=none
-> +		fi
-
-Consider writing non-zero bytes to the mapped blocks and verifying that
-reading the uncorrupted file after _scratch_cycle_mount succeeds and
-returns the expected contents.
-
-As proposed, the test never reads the uncorrupted file from disk.  So a
-filesystem bug that makes mixed sparse-hole verity reads always return
-EIO would result in the test still passing.
-
-A leading-hole layout where block 0 is a hole and block 1 is mapped
-would also be worth covering.
-
-> +		_fsv_enable "$fsv_file" --block-size=$verity_block_size
-> +		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
-> +		digest=${digest#*:}
-> +		hash_size=$((${#digest} / 2))
-> +		hash_offset=$((hole_block * fs_block_size / verity_block_size *
-> +			    hash_size))
-
-Calling _fsv_digest inside the loop re-hashes the file in userspace on
-every iteration just to get hash_size, and an error there would silently
-leave hash_offset=0.
-
-Passing --hash-alg=sha256 to _fsv_enable and setting hash_size=32, as
-generic/624 does, is simpler and safer.
-
+> +. ./common/verity
 > +
-> +		# Four data blocks fit in one Merkle block; corrupt block 1's hash.
+> +_require_scratch_verity
+> +_require_command "$LSATTR_PROG" lsattr
+> +_require_command "$CHATTR_PROG" chattr
+> +_require_xfs_io_command "chattr" "d"
+> +_require_file_attr
+> +_disable_fsverity_signatures
 
-Also, the comment above is inaccurate when fs_block_size >
-verity_block_size, where the file has more than four verity blocks and
-hash_offset is the first verity block of filesystem block 1.
+Missing _require_chattr d.
 
-Please clarify the comment and check that the leaf level actually fits
-in one Merkle tree block so offset 0 is guaranteed to be level 0.
+> +$CHATTR_PROG +d $file
+> +$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
+> +$CHATTR_PROG -d $file
+> +$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
+> +$XFS_IO_PROG -F -r -c "chattr +d" $file
+> +$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
+> +$XFS_IO_PROG -F -r -c "chattr -d" $file
+> +$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
+> +$here/src/file_attr --set --set-nodump $SCRATCH_MNT ./verity_file
+> +$LSATTR_PROG -l $file | grep -oE 'No_Dump|Verity'
 
-> +		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
-> +			$hash_offset
-> +		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
-> +			status=none of=/dev/null 2>$tmp.err; then
-> +			echo "Unexpectedly read corrupted $layout hole"
-
-Starting the read at skip=$hole_block only includes block 0 in the same
-folio when fs_block_size < PAGE_SIZE. When fs_block_size == PAGE_SIZE,
-even with large folios enabled, starting at page index 1 skips block 0
-and cannot allocate an aligned multi-page folio covering blocks 0..3.
-
-Since only the hole's Merkle hash is corrupted, reading the full file
-from offset 0 with cat "$fsv_file" >/dev/null would exercise both
-sub-page blocks and multi-page readahead while still failing if and only
-if the hole is verified.
-
-Testing mmap via _mread and direct I/O as well, matching
-corruption_test(), would also make the coverage consistent with the rest
-of generic/574.
+Should probably run these through '_filter_scratch' before the grep.
+Otherwile the tests pass if $SCRATCH_MNT contains "Verity".
 
 - Eric
